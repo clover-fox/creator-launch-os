@@ -1,0 +1,208 @@
+# 19 家客户的固定抽取样本（离线回放 2026-11-18 用，测试和演示不依赖联网模型）。
+# 原文取自 data/sample/客户明细_补充.csv 的“已知信号”和“证据来源”。
+# runs 为同一模型的两次独立抽取结果，系统再做引文、要素、来源等级校验并合并。
+# 样本里故意保留了模型常见的过判（如 C01 K2、C08 竞品 -2、C10 N2、C02 引用“当前状态”栏），
+# 用来演示校验如何“往 0 收”。
+# 说话人只记原文里写出的职务（如“店长愿意听介绍”的店长）；原文没写是谁说的就不填，页面显示“原文未写明”。
+# 一手、转述只按“证据来源”判，和说话人无关。
+# C12 的暂缓期限 2026-12-01 是按 rules.yaml validation.defer_rules 推出的（原文只写“本月排不出时间”）。
+# 字段：dim 维度 / value 取值 / quote 原文 / speaker 实际说话人 / role 职务 / action 动作（M）/
+#       elements 要素 / tags 标签 / reported 转述 / kind=fact|defer 为事实或暂缓
+as_of: "2026-11-18"
+notes:
+  - id: C01-1104
+    customer_id: C01
+    source: 访谈记录
+    date: "2026-11-04"
+    channel: oral
+    text: 品类采购经理愿意约第二轮评估
+    runs:
+      - - {dim: K, value: 2, quote: 品类采购经理愿意约第二轮评估, speaker: 品类采购经理, role: 品类采购经理}
+        - {dim: M, value: 2, action: 评估, quote: 品类采购经理愿意约第二轮评估, speaker: 品类采购经理, role: 品类采购经理, elements: {accept: 愿意约}}
+      - - {dim: K, value: 1, quote: 品类采购经理愿意约第二轮评估, speaker: 品类采购经理, role: 品类采购经理}
+        - {dim: M, value: 1, action: 评估, quote: 品类采购经理愿意约第二轮评估, speaker: 品类采购经理, role: 品类采购经理}
+  - id: C02-1106
+    customer_id: C02
+    source: 访谈记录
+    date: "2026-11-06"
+    channel: oral
+    text: 门店负责人提供了联系人
+    runs:
+      - - {dim: K, value: 1, quote: 门店负责人提供了联系人, speaker: 门店负责人, role: 门店负责人, elements: {referral: true}}
+        - {dim: M, value: 1, action: 评估, quote: 愿约下一轮}
+      - - {dim: K, value: 1, quote: 门店负责人提供了联系人, speaker: 门店负责人, role: 门店负责人, elements: {referral: true}}
+  - id: C03-1108
+    customer_id: C03
+    source: 销售周报
+    date: "2026-11-08"
+    channel: written
+    reported: true
+    text: 愿意看演示，未谈采购
+    runs:
+      - - {dim: M, value: 1, action: 看演示, quote: 愿意看演示}
+        - {dim: B, value: -1, quote: 未谈采购, polarity: negate}
+      - - {dim: M, value: 1, action: 看演示, quote: 愿意看演示}
+  - id: C04-1110
+    customer_id: C04
+    source: 访谈记录
+    date: "2026-11-10"
+    channel: oral
+    text: 提供了联系人；希望先看培训方案
+    runs:
+      - - {dim: K, value: 1, quote: 提供了联系人, elements: {referral: true}}
+        - {dim: M, value: 1, action: 收培训方案, quote: 希望先看培训方案}
+      - - {dim: K, value: 1, quote: 提供了联系人, elements: {referral: true}}
+        - {dim: M, value: 1, action: 收培训方案, quote: 希望先看培训方案}
+  - id: C05-1112
+    customer_id: C05
+    source: 访谈记录
+    date: "2026-11-12"
+    channel: oral
+    text: 愿意约下一轮评估；没给联系人
+    runs:
+      - - {dim: M, value: 1, action: 评估, quote: 愿意约下一轮评估}
+        - {dim: K, value: -1, quote: 没给联系人, polarity: negate}
+      - - {dim: M, value: 1, action: 评估, quote: 愿意约下一轮评估}
+  - id: C06-1113
+    customer_id: C06
+    source: 邮件
+    date: "2026-11-13"
+    channel: written
+    text: 只要资料
+    runs:
+      - - {dim: M, value: 1, action: 资料, quote: 只要资料}
+      - - {dim: M, value: 1, action: 资料, quote: 只要资料}
+  - id: C07-1115
+    customer_id: C07
+    source: 电话
+    date: "2026-11-15"
+    channel: oral
+    text: 暂无回应
+    runs: [[], []]
+  - id: C08-1118
+    customer_id: C08
+    source: 销售周报
+    date: "2026-11-18"
+    channel: written
+    reported: true
+    text: 竞品已在试用
+    runs:
+      - - {dim: C, value: -2, quote: 竞品已在试用, tags: {competitor_status: 试用, credibility: 二手}, elements: {competitor_status: 试用}}
+      - - {dim: C, value: -1, quote: 竞品已在试用, tags: {competitor_status: 试用, credibility: 二手}}
+  - id: C09-1105
+    customer_id: C09
+    source: 访谈记录
+    date: "2026-11-05"
+    channel: oral
+    text: 反馈试听体验流程需求；能约演示
+    runs:
+      - - &c09n {dim: N, value: 2, quote: 反馈试听体验流程需求, elements: {scene: 试听体验}}
+        - &c09m {dim: M, value: 1, action: 演示, quote: 能约演示}
+      - - *c09n
+        - *c09m
+  - id: C10-1107
+    customer_id: C10
+    source: 访谈记录
+    date: "2026-11-07"
+    channel: oral
+    text: 反馈流程需求；能约演示
+    runs:
+      - - {dim: N, value: 2, quote: 反馈流程需求}
+        - &c10m {dim: M, value: 1, action: 演示, quote: 能约演示}
+      - - {dim: N, value: 1, quote: 反馈流程需求}
+        - *c10m
+  - id: C11-1109
+    customer_id: C11
+    source: 电话纪要
+    date: "2026-11-09"
+    channel: oral
+    text: 反馈流程需求；能约演示
+    runs:
+      - - &c11n {dim: N, value: 1, quote: 反馈流程需求}
+        - &c11m {dim: M, value: 1, action: 演示, quote: 能约演示}
+      - - *c11n
+        - *c11m
+  - id: C12-1111
+    customer_id: C12
+    source: 访谈记录
+    date: "2026-11-11"
+    channel: oral
+    text: 反馈流程需求；本月排不出时间
+    runs:
+      - - {dim: N, value: 1, quote: 反馈流程需求}
+        - {dim: M, value: -1, action: 演示, quote: 本月排不出时间, polarity: negate}
+        - {kind: defer, until: "2026-12-01", quote: 本月排不出时间}
+      - - {dim: N, value: 1, quote: 反馈流程需求}
+        - {kind: defer, until: "2026-12-01", quote: 本月排不出时间}
+  - id: C13-1114
+    customer_id: C13
+    source: 会议纪要
+    date: "2026-11-14"
+    channel: oral
+    text: 反馈流程需求
+    runs:
+      - - &c13n {dim: N, value: 1, quote: 反馈流程需求}
+      - - *c13n
+  - id: C14-1116
+    customer_id: C14
+    source: 访谈记录
+    date: "2026-11-16"
+    channel: oral
+    text: 反馈流程需求；担心培训占用人手
+    runs:
+      - - &c14n {dim: N, value: 1, quote: 反馈流程需求}
+        - &c14d {dim: D, value: 1, quote: 担心培训占用人手}
+      - - *c14n
+        - *c14d
+  - id: C15-1103
+    customer_id: C15
+    source: 会议纪要
+    date: "2026-11-03"
+    channel: oral
+    text: 总部同意沟通
+    runs:
+      - - &c15a {dim: A, value: 1, quote: 总部同意沟通}
+      - - *c15a
+  - id: C16-1108
+    customer_id: C16
+    source: 门店回复
+    date: "2026-11-08"
+    channel: written
+    text: 提供了现有工作流程
+    runs:
+      - - &c16m {dim: M, value: 3, action: 交流程资料, quote: 提供了现有工作流程, tense: past, elements: {done: true}}
+      - - *c16m
+  - id: C17-1110
+    customer_id: C17
+    source: 门店回复
+    date: "2026-11-10"
+    channel: written
+    text: 提供了现有工作流程
+    runs:
+      - - &c17m {dim: M, value: 3, action: 交流程资料, quote: 提供了现有工作流程, tense: past, elements: {done: true}}
+      - - *c17m
+  - id: C18-1112
+    customer_id: C18
+    source: 电话纪要
+    date: "2026-11-12"
+    channel: oral
+    text: 店长愿意听介绍；流程未给
+    runs:
+      - - {dim: K, value: 1, quote: 店长愿意听介绍, speaker: 店长, role: 店长}
+        - {dim: M, value: 1, action: 听介绍, quote: 店长愿意听介绍, speaker: 店长, role: 店长}
+        - {dim: M, value: -1, action: 交流程资料, quote: 流程未给, polarity: negate}
+      - - {dim: K, value: 1, quote: 店长愿意听介绍, speaker: 店长, role: 店长}
+        - {dim: M, value: 1, action: 听介绍, quote: 店长愿意听介绍, speaker: 店长, role: 店长}
+  - id: C19-1117
+    customer_id: C19
+    source: 电话
+    date: "2026-11-17"
+    channel: oral
+    text: 暂无回应
+    runs: [[], []]
+
+# 触达日志（按“最近接触”登记；题目写“暂无回应”，记 1 次已问未答）。
+# 题目没写联系了谁，person 留空，页面显示“联系对象原文未写明”。
+contacts:
+  - {customer_id: C07, date: "2026-11-15", channel: 电话, person: "", outcome: no_answer, note: 按题目「暂无回应」记 1 次，联系对象原文未写明}
+  - {customer_id: C19, date: "2026-11-17", channel: 电话, person: "", outcome: no_answer, note: 按题目「暂无回应」记 1 次，联系对象原文未写明}

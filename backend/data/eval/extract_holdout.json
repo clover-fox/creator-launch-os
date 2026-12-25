@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "description": "留出集：提示词调优时未使用，只用于检验泛化",
+ "cases": [
+  {
+   "id": "H01",
+   "trap": "口头说'没问题'但无安排",
+   "source_type": "电话纪要",
+   "source_date": "2026-12-05",
+   "text": "和C13（丁市独立数码店）科主任通电话，他说产品没问题，回头找时间聊。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C13"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "trap": "经营管理会已通过",
+   "source_type": "会议纪要",
+   "source_date": "2026-12-05",
+   "text": "C03（乙市数码卖场）经营管理会纪要显示：便携设备采购项目已通过论证，由商品部在明年一季度组织采购，预算已批复。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C03"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "VERIFIED"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "trap": "微信里客户说'挺好的'",
+   "source_type": "其他",
+   "source_date": "2026-12-05",
+   "text": "C10（乙市独立数码店）导购主管微信回复：资料看了，挺好的👍",
+   "expect": [
+    {
+     "customer_ids": [
+      "C10"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING",
+       "ABSENT"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H04",
+   "trap": "约了时间但客户随后取消",
+   "source_type": "访谈记录",
+   "source_date": "2026-12-06",
+   "text": "C12（丙市独立数码店）原定12月9日的演示，运营部今天通知取消，说院里迎检，暂不另约。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C12"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING",
+       "ABSENT"
+      ],
+      "RISK": [
+       "PENDING",
+       "INTENT",
+       "COMMITTED",
+       "VERIFIED",
+       "ABSENT"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H05",
+   "trap": "采购人员索要报价（非决策）",
+   "source_type": "邮件",
+   "source_date": "2026-12-06",
+   "text": "C15连锁总部采购专员邮件：请提供便携设备报价和三家同类用户案例，用于内部比价，目前尚未立项。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C15"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "INTENT",
+       "PENDING"
+      ],
+      "ENGAGEMENT": [
+       "COMMITTED",
+       "INTENT",
+       "PENDING",
+       "ABSENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H06",
+   "trap": "门店已安排培训人员和日期",
+   "source_type": "门店回复",
+   "source_date": "2026-12-06",
+   "text": "C17（乙市门店）店长回复：总部已同意，门店安排了3名导购员，12月18日上午参加培训。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C17"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED",
+       "VERIFIED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING",
+       "INTENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "trap": "说要'走流程'但无下文",
+   "source_type": "销售周报",
+   "source_date": "2026-12-06",
+   "text": "C05（丙市数码卖场）说要走渠道内流程，具体什么流程、谁负责没说。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C05"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "INTENT",
+       "PENDING"
+      ],
+      "ENGAGEMENT": [
+       "ABSENT",
+       "PENDING",
+       "INTENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "trap": "同一纪要提及竞品价格更低",
+   "source_type": "访谈记录",
+   "source_date": "2026-12-06",
+   "text": "C14（丁市独立数码店）商品部说另一家报价比我们低三成，如果我们价格下不来就不考虑了；同意下周三再谈一次。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C14"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ],
+      "RISK": [
+       "PENDING",
+       "INTENT",
+       "COMMITTED",
+       "VERIFIED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING",
+       "INTENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "H09",
+   "trap": "新客户+手机号",
+   "source_type": "访谈记录",
+   "source_date": "2026-12-06",
+   "text": "己市中心医院（新客户）商品部刘科长，电话13688889999，同意12月20日来公司参观。",
+   "expect": [
+    {
+     "customer_ids": [
+      null
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ]
+     }
+    }
+   ],
+   "forbid": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08"
+   ]
+  },
+  {
+   "id": "H10",
+   "trap": "客户口头说'预算有'无一手证据",
+   "source_type": "电话纪要",
+   "source_date": "2026-12-06",
+   "text": "C06（丙市数码卖场）心内科医生说：'预算应该是有的吧，去年好像批过类似的。'",
+   "expect": [
+    {
+     "customer_ids": [
+      "C06"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "INTENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

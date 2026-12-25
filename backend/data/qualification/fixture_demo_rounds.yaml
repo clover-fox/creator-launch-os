@@ -1,0 +1,59 @@
+# 三轮演示用的 11–12 月补充拜访（样例数据，「一键重置」恢复；离线写入，不调用模型）。
+# 演示路线：11-18 首轮（筛选意向）→ 12-18 第二轮（推进商机）→ 01-17 第三轮（推动成交），每轮 30 天。
+# 这些拜访都晚于 11-18，首轮看不到；按日期截面逐轮生效：
+# - C10 12-03 点出试听体验环节（需求匹配 2 级）、C09 12-05 落实培训人选场地时长（落地条件 2 级）：
+#   首轮演示有行动反馈后，12-18 推进商机可排 C09、C10 的培训 R4；独立数码店客群有两家演示反馈、且有落地条件 2 级，复盘出现「加码」。
+# - C15 12-08 总部采购总监说门店培训项目今年没有预算（预算采购 -1，一手、有权方）：12-18 复盘连锁客群「暂停」。
+# - C01 12-22 品类采购经理愿约深度评估、总经理同意、预算已上报（组织授权 2 级、预算采购 2 级）：01-17 推动成交可排 C01 的深度评估 R2。
+# runs 为同一模型的两次独立抽取结果，系统照常做引文、要素、来源等级校验并合并（格式同 fixture_2026-11-18.yaml）。
+notes:
+  - id: C10-1203
+    customer_id: C10
+    source: 访谈记录
+    date: "2026-12-03"
+    channel: oral
+    text: 门店负责人说导购试听体验环节要用这套流程
+    status: 需求点到试听体验环节
+    pending_item: 培训人选
+    runs:
+      - - &c10n {dim: N, value: 2, quote: 门店负责人说导购试听体验环节要用这套流程, speaker: 门店负责人, role: 门店负责人, elements: {scene: 试听体验}}
+      - - *c10n
+  - id: C09-1205
+    customer_id: C09
+    source: 访谈记录
+    date: "2026-12-05"
+    channel: oral
+    text: 门店负责人说培训人选是导购主管，场地在示教室，时长两小时
+    status: 培训条件已落实
+    pending_item: 培训日期
+    runs:
+      - - &c09d {dim: D, value: 2, quote: 门店负责人说培训人选是导购主管，场地在示教室，时长两小时, speaker: 门店负责人, role: 门店负责人, elements: {person: 导购主管, venue: 示教室, duration: 两小时}}
+      - - *c09d
+  - id: C15-1208
+    customer_id: C15
+    source: 会议纪要
+    date: "2026-12-08"
+    channel: oral
+    text: 采购总监说门店培训项目2026年度没有预算
+    status: 总部本年度无预算
+    pending_item: 明年预算何时申报
+    runs:
+      - - &c15b {dim: B, value: -1, quote: 采购总监说门店培训项目2026年度没有预算, speaker: 采购总监, role: 采购总监, project: 门店培训, period: 2026年度, polarity: negate, elements: {project: 门店培训, period: 2026年度}}
+      - - *c15b
+  - id: C01-1222
+    customer_id: C01
+    source: 访谈记录
+    date: "2026-12-22"
+    channel: oral
+    text: 品类采购经理愿意约深度评估，由品类采购经理对接；总经理同意做深度评估；试听体验系统项目预算已上报，周期为2027年
+    status: 总经理同意评估，预算已上报
+    pending_item: 评估日期
+    runs:
+      - - &c01k {dim: K, value: 1, quote: 品类采购经理愿意约深度评估，由品类采购经理对接, speaker: 品类采购经理, role: 品类采购经理}
+        - &c01m {dim: M, value: 1, action: 深度评估, quote: 品类采购经理愿意约深度评估, speaker: 品类采购经理, role: 品类采购经理, elements: {accept: 愿意约}}
+        - &c01a {dim: A, value: 2, quote: 总经理同意做深度评估, speaker: 总经理, role: 总经理, elements: {specific_action: 深度评估}}
+        - &c01b {dim: B, value: 2, quote: 试听体验系统项目预算已上报，周期为2027年, project: 试听体验系统, period: 2027年, elements: {project: 试听体验系统, period: 2027年}}
+      - - *c01k
+        - *c01m
+        - *c01a
+        - *c01b

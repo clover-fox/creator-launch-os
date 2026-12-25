@@ -1,0 +1,55 @@
+# 本机 IDE 与编辑器临时文件
+/.idea/*
+!/.idea/.gitignore
+/.vscode/settings.json
+*.iml
+.DS_Store
+._*
+*.swp
+*~
+
+# Python 虚拟环境、缓存和测试产物
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+/backend/build/
+/backend/dist/
+
+# 前端依赖、构建产物和日志
+node_modules/
+/frontend/dist/
+/frontend/.vite/
+/frontend/coverage/
+*.tsbuildinfo
+*.log
+
+# 各环境私有配置，保留配置示例和项目测试配置
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+/backend/config/*.yaml
+/backend/config/*.yml
+!/backend/config/*.example.yaml
+!/backend/config/*.example.yml
+!/backend/config/test.yaml
+/backend/config/*.bak*
+
+# SQLite 数据库、事务文件与本地备份，保留样例、规则和评测资料
+/backend/data/*.db
+/backend/data/*.db-*
+/backend/data/*.db.*
+/backend/data/*.sqlite*
+/backend/data/*.bak*
+/backend/data/backup/
+/backend/data/backups/

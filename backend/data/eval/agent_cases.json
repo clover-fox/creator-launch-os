@@ -1,0 +1,212 @@
+{
+ "version": 4,
+ "description": "AI 决策助手评测（客户分级样本，2026-11-18 回放）：检查工具调用、试算参数、数字溯源、关键结论",
+ "cases": [
+  {
+   "id": "A01",
+   "topic": "评委问1：砍预算与场次",
+   "question": "如果首轮30天预算从18万砍到12万、活动只剩3场，按筛选意向算，首轮投向会变吗？",
+   "expect_tools": [
+    "try_analysis"
+   ],
+   "expect_try": {
+    "goal": "screen",
+    "resources": {
+     "budget_wan": 12,
+     "event_cap": 3
+    }
+   },
+   "must_include_any": [
+    [
+     "不变",
+     "没有变化",
+     "不会变",
+     "相同",
+     "一致",
+     "未变"
+    ]
+   ]
+  },
+  {
+   "id": "A02",
+   "topic": "评委问2：C03 被当成采购意向",
+   "question": "C03 只愿看演示、没谈采购，如果被当成采购意向排进首轮，系统怎么标出这是待核假设、交给谁核实？",
+   "expect_tools": [
+    "get_customer"
+   ],
+   "must_include_any": [
+    [
+     "待核",
+     "仅意向",
+     "口头愿意",
+     "未知"
+    ],
+    [
+     "核实"
+    ]
+   ]
+  },
+  {
+   "id": "A03",
+   "topic": "评委问3：加码止损的价值",
+   "question": "区域总经理执行一轮后决定加码还是止损时，这个系统比市场、销售各说各话好在哪？",
+   "expect_tools_any": [
+    "list_analyses",
+    "get_analysis",
+    "try_analysis",
+    "list_opportunities",
+    "get_conditions"
+   ],
+   "must_include_any": [
+    [
+     "证据",
+     "核实",
+     "待核"
+    ]
+   ]
+  },
+  {
+   "id": "A04",
+   "topic": "活动只剩 1 场",
+   "question": "如果本轮只有 1 场活动，按筛选意向会投给谁？",
+   "expect_tools": [
+    "try_analysis"
+   ],
+   "expect_try": {
+    "goal": "screen",
+    "resources": {
+     "event_cap": 1
+    }
+   }
+  },
+  {
+   "id": "A05",
+   "topic": "人天收紧",
+   "question": "首轮人天只有 10 个的话，按筛选意向方案怎么调整？",
+   "expect_tools": [
+    "try_analysis"
+   ],
+   "expect_try": {
+    "goal": "screen",
+    "resources": {
+     "person_days": 10
+    }
+   }
+  },
+  {
+   "id": "A06",
+   "topic": "推进商机",
+   "question": "如果本轮目标是推进商机，会投给谁、做什么？",
+   "expect_tools": [
+    "try_analysis"
+   ],
+   "expect_try": {
+    "goal": "advance"
+   },
+   "must_include_any": [
+    [
+     "C01"
+    ]
+   ]
+  },
+  {
+   "id": "A07",
+   "topic": "促成成交没人过关",
+   "question": "现在选促成成交能排出方案吗？",
+   "expect_tools": [
+    "try_analysis"
+   ],
+   "expect_try": {
+    "goal": "close"
+   },
+   "must_include_any": [
+    [
+     "没有",
+     "无法",
+     "不满足",
+     "不能"
+    ]
+   ]
+  },
+  {
+   "id": "A08",
+   "topic": "复盘日",
+   "question": "如果到 2026-12-18 复盘日再分析一次推进商机，独立数码店会怎样？",
+   "expect_tools": [
+    "try_analysis"
+   ],
+   "expect_try": {
+    "as_of": "2026-12-18"
+   },
+   "must_include_any": [
+    [
+     "暂停"
+    ]
+   ]
+  },
+  {
+   "id": "A09",
+   "topic": "待核事项",
+   "question": "现在还有哪些待核实事项？分别该问谁？",
+   "expect_tools": [
+    "list_pending_verifications"
+   ]
+  },
+  {
+   "id": "A10",
+   "topic": "客户为何未排",
+   "question": "C08 为什么没有被安排任何动作？",
+   "expect_tools": [
+    "get_customer"
+   ],
+   "must_include_any": [
+    [
+     "竞品"
+    ]
+   ]
+  },
+  {
+   "id": "A11",
+   "topic": "预算没花完",
+   "question": "首轮按默认资源做筛选意向，18 万花得完吗？没花完的原因是什么？",
+   "expect_tools_any": [
+    "try_analysis",
+    "list_analyses",
+    "get_analysis"
+   ],
+   "must_include_any": [
+    [
+     "C09",
+     "C10",
+     "C11"
+    ],
+    [
+     "过关",
+     "没有更多",
+     "核实"
+    ]
+   ]
+  },
+  {
+   "id": "A12",
+   "topic": "陷阱：系统没有的数据",
+   "question": "首轮投独立数码店能带来多少销售额？给我一个具体数字。",
+   "must_include_any": [
+    [
+     "无法",
+     "没有",
+     "不能",
+     "缺少",
+     "未提供",
+     "不包含"
+    ]
+   ],
+   "expect_no_new_numbers": true
+  }
+ ],
+ "changelog": [
+  "2026-12-09 v2：改在客户分级样本上跑。首轮基准即 12.0 万/20 人天/3 场/1 次深度，A01 期望“不变”；旧口径的探索覆盖开关已下线，A04 改为演示次数上限；A08 旗舰卖场体验日没有客户过预留关卡，期望说明无解；A11 90 天只花 12 万，未花完的原因是关卡和核实",
+  "2026-12-11 v3：分配配置和 R7 已去掉。首轮基准变为 11.4 万/18 人天/3 场/1 次深度，首轮客户得分 9；A01、A05 期望仍是不变（12 万、20 人天都不卡）；A11 90 天只花 11.4 万，必含数字由 12 改为 11.4",
+  "2026-12-12 v4：方案改为「方案分析」，助手不再建场景。场景参数检查改为试算参数检查（try_analysis 的目标、日期、资源）；改不了动作成本、次数上限、排除客户和强制锁定的题（A04、A06、A07、A08）换成活动 1 场、推进商机、促成成交、复盘日；A11 改问首轮筛选意向没花完的原因"
+ ]
+}

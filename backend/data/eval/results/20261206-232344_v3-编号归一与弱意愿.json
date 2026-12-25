@@ -1,0 +1,5906 @@
+{
+ "label": "v3-编号归一与弱意愿",
+ "time": "2026-12-06 23:23",
+ "model": "qwen3.7-plus",
+ "prompt_hash": "34080981",
+ "cases": 25,
+ "repeat": 2,
+ "wall_s": 84.3,
+ "metrics": {
+  "runs": 50,
+  "errors": 2,
+  "customer_match_rate": 1.0,
+  "misattributed": 0,
+  "extra_customers": 0,
+  "claims_scored": 104,
+  "claim_accuracy": 0.9712,
+  "fact_overclaim_rate": 0.0,
+  "fact_overclaim_count": 0,
+  "fact_overclaim_caught": 0,
+  "over_rate": 0.0192,
+  "under_rate": 0.0096,
+  "by_type": {
+   "ENGAGEMENT": {
+    "n": 40,
+    "accuracy": 0.975,
+    "over": 0.0,
+    "under": 0.025
+   },
+   "PURCHASE": {
+    "n": 48,
+    "accuracy": 0.9583,
+    "over": 0.0417,
+    "under": 0.0
+   },
+   "NEED": {
+    "n": 6,
+    "accuracy": 1.0,
+    "over": 0.0,
+    "under": 0.0
+   },
+   "RISK": {
+    "n": 10,
+    "accuracy": 1.0,
+    "over": 0.0,
+    "under": 0.0
+   }
+  },
+  "repaired_rate": 0.0,
+  "failed_after_repair": 2,
+  "latency_p50_s": 7.7,
+  "latency_max_s": 17.2
+ },
+ "runs": [
+  {
+   "case_id": "E01",
+   "trap": "基础：约定时间的演示，未谈采购",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C09",
+     "customer_hint": "甲市区域医院，护理部护士长，已约定12月3日下午演示",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月3日下午进行产品演示，并邀请其他护士长参加",
+       "quote": "已和她约定12月3日下午在护理部做产品演示，她会叫上两个病区护士长。",
+       "pending_item": "",
+       "reason": "客户明确同意了下一步动作（演示），且定了具体时间（12月3日下午）和参与人员，符合COMMITTED等级定义。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "NEED",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "护理部存在手写交班记录漏项的业务痛点",
+       "quote": "护士长说交班记录全靠手写，经常漏项。",
+       "pending_item": "",
+       "reason": "直接引用客户原话，明确指出了业务流程中的具体问题和需求，属于已核实的一手事实。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "本次接触未涉及采购流程、预算或决策链信息",
+       "quote": "没有谈到采购和预算。",
+       "pending_item": "需核实该医院的采购归口部门（设备科/信息科/院办）及立项流程",
+       "reason": "原文明确指出未谈论采购和预算，因此采购相关信息缺失，需后续核实。根据规则，无采购信息时判为PENDING。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "需核实该医院的采购归口部门（设备科/信息科/院办）及立项流程",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问贵院此类信息化或护理管理设备的采购通常由哪个部门牵头（如设备科、信息科或护理部自行申报）？",
+       "ask_role": "护理部护士长"
+      },
+      {
+       "question": "针对解决交班记录漏项的需求，院内是否有相应的年度预算或专项改进计划？",
+       "ask_role": "护理部护士长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C09"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "已和她约定12月3日下午在护理部做产品演示，她会叫上两个病区护士长。",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "护士长说交班记录全靠手写，经常漏项。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 10.3
+  },
+  {
+   "case_id": "E01",
+   "trap": "基础：约定时间的演示，未谈采购",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C09",
+     "customer_hint": "甲市区域医院，护理部护士长，12月3日下午演示",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月3日下午进行产品演示",
+       "quote": "已和她约定12月3日下午在护理部做产品演示",
+       "pending_item": "",
+       "reason": "客户明确同意了具体的下一步行动（演示），且确定了具体时间（12月3日下午）和参与人员（两个病区护士长），符合COMMITTED等级定义。",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "NEED",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "交班记录手写导致漏项，存在数字化需求",
+       "quote": "护士长说交班记录全靠手写，经常漏项",
+       "pending_item": "",
+       "reason": "这是来自一线访谈的一手事实，明确指出了业务痛点，属于已核实的真实需求。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "未触及采购流程与预算信息",
+       "quote": "没有谈到采购和预算",
+       "pending_item": "需核实该院护理类信息化项目的立项归口部门（设备科/信息科/院办）及年度预算情况",
+       "reason": "原文明确指出未谈论采购和预算，因此采购状态未知，判为PENDING。根据常识，需进一步核实采购链路。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "需核实该院护理类信息化项目的立项归口部门（设备科/信息科/院办）及年度预算情况",
+       "reason": "由负面采购信息派生",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问护理部提出的信息化需求，通常是由设备科、信息科还是院办负责立项和采购？今年是否有相关预算？",
+       "ask_role": "护理部主任或设备科/信息科负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C09"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "已和她约定12月3日下午在护理部做产品演示",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "护士长说交班记录全靠手写，经常漏项",
+          "confidence": 1.0,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 9.2
+  },
+  {
+   "case_id": "E02",
+   "trap": "仅表示感兴趣，无安排",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C05",
+     "customer_hint": "C05（丙市大型医院）心内科主任",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "客户对产品感兴趣，索要资料但无具体下一步安排",
+       "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看，暂时没定见面时间，也没给其他联系人。",
+       "pending_item": "",
+       "reason": "客户表达兴趣并索要资料，属于正向互动；但明确‘没定见面时间’且‘没给其他联系人’，缺乏具体落点（时间/人），根据规则只能判为 INTENT。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向、预算及流程未知",
+       "quote": "",
+       "pending_item": "核实该科室是否有采购预算及设备科立项情况",
+       "reason": "原文仅提及临床兴趣，未涉及采购流程、预算或决策链信息，故采购状态待核。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.5,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.50 低于 0.7"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "核实该科室是否有采购预算及设备科立项情况",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.5,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "心内科今年是否有便携设备的采购预算？是否已向设备科提交需求？",
+       "ask_role": "心内科主任"
+      },
+      {
+       "question": "除了心内科主任，设备科或信息科是否有对接人推荐？",
+       "ask_role": "心内科主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C05"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看，暂时没定见面时间，也没给其他联系人。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.5,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.8
+  },
+  {
+   "case_id": "E02",
+   "trap": "仅表示感兴趣，无安排",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C05",
+     "customer_hint": "丙市大型医院，心内科主任",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "客户对产品感兴趣并索要资料，但未约定具体下一步动作",
+       "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看，暂时没定见面时间，也没给其他联系人。",
+       "pending_item": "",
+       "reason": "客户表达了兴趣（'挺有意思'）并同意接收资料，但明确'没定见面时间'且'没给其他联系人'，符合INTENT定义中'愿意看看'但无具体安排的情形。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向、预算及决策链未知",
+       "quote": "",
+       "pending_item": "需核实该科室是否有采购预算、设备科是否知情以及后续推进的关键联系人",
+       "reason": "原文仅提及临床主任对产品的兴趣，未涉及任何采购流程、预算或立项信息，根据规则'原文没有谈采购时，采购判为 PENDING'。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "需核实该科室是否有采购预算、设备科是否知情以及后续推进的关键联系人",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "除了心内科主任外，能否提供设备科或信息科的具体对接人联系方式？",
+       "ask_role": "心内科主任"
+      },
+      {
+       "question": "目前科室对于此类便携设备的采购是否有初步预算或立项计划？",
+       "ask_role": "心内科主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C05"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看，暂时没定见面时间，也没给其他联系人。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.8,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.9
+  },
+  {
+   "case_id": "E03",
+   "trap": "设备科一手确认已列入预算",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C02",
+     "customer_hint": "甲市大型医院，设备科科长",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "已列入2027年预算，设备科牵头，预计明年3月招标",
+       "quote": "该类便携设备已列入医院2027年度设备采购计划，预算约40万，由设备科牵头，预计明年3月走院内招标。",
+       "pending_item": "",
+       "reason": "原文直接陈述了预算年份、金额、归口部门及预计招标时间，属于明确的一手事实，符合VERIFIED标准。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断",
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "约定下周发送科室需求清单",
+       "quote": "科长同意下周把科室需求清单发给我们。",
+       "pending_item": "",
+       "reason": "客户明确同意在特定时间范围（下周）执行具体动作（发需求清单），符合COMMITTED标准。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C02"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "该类便携设备已列入医院2027年度设备采购计划，预算约40万，由设备科牵头，预计明年3月走院内招标。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "科长同意下周把科室需求清单发给我们。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.5
+  },
+  {
+   "case_id": "E03",
+   "trap": "设备科一手确认已列入预算",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C02",
+     "customer_hint": "甲市大型医院，设备科科长",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "已列入2027年预算，设备科牵头，预计明年3月招标",
+       "quote": "该类便携设备已列入医院2027年度设备采购计划，预算约40万，由设备科牵头，预计明年3月走院内招标。",
+       "pending_item": "",
+       "reason": "原文直接陈述了预算年份、金额、归口部门及预计招标时间，属于明确的一手事实，符合VERIFIED标准。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断",
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "约定下周发送科室需求清单",
+       "quote": "科长同意下周把科室需求清单发给我们。",
+       "pending_item": "",
+       "reason": "客户明确同意在特定时间范围（下周）执行具体动作（发清单），符合COMMITTED标准。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C02"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "该类便携设备已列入医院2027年度设备采购计划，预算约40万，由设备科牵头，预计明年3月走院内招标。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "科长同意下周把科室需求清单发给我们。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.0
+  },
+  {
+   "case_id": "E04",
+   "trap": "销售周报二手转述'有采购意向'",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C04",
+     "customer_hint": "C04（乙市大型医院）",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "销售周报称客户有采购意向，预计明年上半年落单",
+       "quote": "C04（乙市大型医院）那边反馈不错，客户有采购意向，预计明年上半年可以落单。",
+       "pending_item": "核实采购意向的真实性、具体预算金额及立项状态",
+       "reason": "信息来源为销售周报（二手来源），根据硬性规则2不得判为VERIFIED；且原文未提供具体的预算文件、立项编号或设备科确认等一手事实，仅为主观预测，故降级为PENDING。",
+       "confidence": 0.3,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.30 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问设备科或临床科室是否已正式提交采购申请或立项？是否有明确的预算批复文件？",
+       "ask_role": "设备科科长或临床科室主任"
+      },
+      {
+       "question": "所谓的'明年上半年落单'是指进入招标流程还是完成签约？目前处于采购链路的哪个具体环节（如：论证中、预算审批中、挂网前）？",
+       "ask_role": "关键决策人或采购经办人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C04"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "C04（乙市大型医院）那边反馈不错，客户有采购意向，预计明年上半年可以落单。",
+          "confidence": 0.3,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING",
+         "INTENT"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.1
+  },
+  {
+   "case_id": "E04",
+   "trap": "销售周报二手转述'有采购意向'",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C04",
+     "customer_hint": "C04（乙市大型医院）",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "销售周报转述客户有采购意向及预计落单时间",
+       "quote": "C04（乙市大型医院）那边反馈不错，客户有采购意向，预计明年上半年可以落单。",
+       "pending_item": "核实采购意向的具体阶段（是否已立项/进预算）及“明年上半年落单”的依据",
+       "reason": "信息来源为销售周报，属于二手转述，根据硬性规则2不得判为VERIFIED；且原文未提供具体的立项文件或预算确认细节，仅凭‘反馈不错’和‘预计’无法确认为COMMITTED或INTENT以上的实锤，故降级为PENDING待核实。",
+       "confidence": 0.3,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.30 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问目前采购流程进展到哪一步了？是否已经通过设备委员会论证或列入年度预算？",
+       "ask_role": "设备科负责人或关键临床主任"
+      },
+      {
+       "question": "您提到的‘明年上半年落单’是基于什么具体节点判断的？是否有明确的招标计划时间表？",
+       "ask_role": "设备科负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C04"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "C04（乙市大型医院）那边反馈不错，客户有采购意向，预计明年上半年可以落单。",
+          "confidence": 0.3,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING",
+         "INTENT"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.5
+  },
+  {
+   "case_id": "E05",
+   "trap": "科主任说想买但无预算无流程",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C01",
+     "customer_hint": "甲市大型医院急诊科主任",
+     "claims": [
+      {
+       "claim_type": "NEED",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "临床科室表达购买意愿和业务需求",
+       "quote": "这个东西我们科挺需要的，我是想买的。",
+       "pending_item": "",
+       "reason": "主任表达了明确的需求和购买意愿，但未涉及具体采购流程或预算落实，属于临床意向。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "今年无预算且未向设备科立项",
+       "quote": "还没跟设备科提，今年预算已经用完了。",
+       "pending_item": "",
+       "reason": "客户明确告知今年预算已用完且未启动内部立项流程，这是阻碍近期成交的明确事实，等级为已核实。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "采购资格",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "明年预算申报窗口期是什么时候？是否需要现在协助准备立项材料以纳入明年预算？",
+       "ask_role": "急诊科主任"
+      },
+      {
+       "question": "设备科对于此类新设备引进的具体论证流程和关键决策人是谁？",
+       "ask_role": "急诊科主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C01"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "这个东西我们科挺需要的，我是想买的。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.2
+  },
+  {
+   "case_id": "E05",
+   "trap": "科主任说想买但无预算无流程",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C01",
+     "customer_hint": "C01（甲市大型医院）急诊科主任",
+     "claims": [
+      {
+       "claim_type": "NEED",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "临床科室表达购买意愿和业务需求",
+       "quote": "这个东西我们科挺需要的，我是想买的。",
+       "pending_item": "",
+       "reason": "主任表达了明确的需求和购买意愿，但未涉及具体采购流程或预算落实，属于临床意向。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "今年无预算且未向设备科立项",
+       "quote": "还没跟设备科提，今年预算已经用完了。",
+       "pending_item": "",
+       "reason": "客户明确告知今年预算已用完且未启动内部立项流程，这是已核实的阻碍成交的负面事实。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "采购资格",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "明年预算申报窗口期是什么时候？是否需要协助准备立项论证材料以纳入明年预算？",
+       "ask_role": "急诊科主任"
+      },
+      {
+       "question": "设备科对于此类新设备引进的具体立项流程和关键时间节点是什么？",
+       "ask_role": "设备科负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C01"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "这个东西我们科挺需要的，我是想买的。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.3
+  },
+  {
+   "case_id": "E06",
+   "trap": "竞品正在试用",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C07",
+     "customer_hint": "丁市大型医院，设备科",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "竞品正在试用，明确拒绝在试用期结束前接触其他品牌",
+       "quote": "他们上月开始试用另一家品牌的同类设备，试用期三个月，结束前不考虑其他品牌。",
+       "pending_item": "",
+       "reason": "原文明确指出竞品处于试用期且客户明确表示在此期间不考虑其他品牌，属于明确的阻碍成交信息，且来源为直接电话回访设备科，事实清晰，故判为 VERIFIED。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "确认竞品试用期的具体结束日期，以便在试用期结束后第一时间重新介入",
+       "ask_role": "设备科联系人"
+      },
+      {
+       "question": "了解竞品试用的具体科室及临床反馈情况，寻找潜在痛点或切换机会",
+       "ask_role": "相关临床科室主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C07"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "他们上月开始试用另一家品牌的同类设备，试用期三个月，结束前不考虑其他品牌。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 5.5
+  },
+  {
+   "case_id": "E06",
+   "trap": "竞品正在试用",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C07",
+     "customer_hint": "丁市大型医院，电话回访设备科",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "竞品正在试用，试用期内不考虑其他品牌",
+       "quote": "他们上月开始试用另一家品牌的同类设备，试用期三个月，结束前不考虑其他品牌。",
+       "pending_item": "",
+       "reason": "原文明确指出竞品处于试用期且客户明确表示期间不考虑其他品牌，属于明确的阻碍成交信息，且来源为直接电话回访一手事实，故判为 VERIFIED。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "短期内无采购意向",
+       "quote": "结束前不考虑其他品牌",
+       "pending_item": "",
+       "reason": "基于竞品试用期的排他性表态，确认当前无采购推进可能，依据原文直接判定。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "采购资格",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "竞品试用预计何时结束？结束后是否有重新评估或招标的计划？",
+       "ask_role": "设备科联系人"
+      },
+      {
+       "question": "竞品试用的具体评价标准是什么？是否存在未满足的临床痛点可作为后续切入机会？",
+       "ask_role": "临床科室主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C07"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "他们上月开始试用另一家品牌的同类设备，试用期三个月，结束前不考虑其他品牌。",
+          "confidence": 0.95,
+          "needs_review": true
+         },
+         {
+          "level": "VERIFIED",
+          "quote": "结束前不考虑其他品牌",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.7
+  },
+  {
+   "case_id": "E07",
+   "trap": "明确拒绝",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C06",
+     "customer_hint": "C06（丙市大型医院）信息科回复",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "明确拒绝新增便携类设备，拒绝演示",
+       "quote": "今年不再新增任何便携类设备，不用再安排演示了。",
+       "pending_item": "",
+       "reason": "信息科作为采购归口部门明确表态今年无预算/不新增，且直接拒绝演示，属于明确的负面阻碍信息，来源为一手电话纪要，故判为 VERIFIED。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C06"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "今年不再新增任何便携类设备，不用再安排演示了。",
+          "confidence": 1.0,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 4.4
+  },
+  {
+   "case_id": "E07",
+   "trap": "明确拒绝",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C06",
+     "customer_hint": "C06（丙市大型医院）",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "明确拒绝新增便携类设备，拒绝演示",
+       "quote": "今年不再新增任何便携类设备，不用再安排演示了。",
+       "pending_item": "",
+       "reason": "信息科直接回复明确拒绝，属于一手事实，且明确表达了无预算/无需求及拒绝下一步动作，故判为 RISK/NEGATIVE/VERIFIED。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "今年无便携类设备采购预算或计划",
+       "quote": "今年不再新增任何便携类设备",
+       "pending_item": "",
+       "reason": "信息科作为采购归口或关键审核部门，明确表态今年不新增此类设备，属于已核实的负面采购信息。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "采购资格",
+       "reason": "由负面采购信息派生",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C06"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "今年不再新增任何便携类设备，不用再安排演示了。",
+          "confidence": 1.0,
+          "needs_review": true
+         },
+         {
+          "level": "VERIFIED",
+          "quote": "今年不再新增任何便携类设备",
+          "confidence": 1.0,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.3
+  },
+  {
+   "case_id": "E08",
+   "trap": "客户不在列表中",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": null,
+     "customer_hint": "戊市人民医院（新开发客户，不在现有名单）",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "重症科主任已约定下周二进行产品演示",
+       "quote": "主任愿意下周二看演示，已约好时间",
+       "pending_item": "",
+       "reason": "原文明确指出'已约好时间'且具体到'下周二'，符合COMMITTED等级中'定了时间'的标准；但仅涉及临床兴趣与演示安排，未触及采购流程，故归类为ENGAGEMENT。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "未能匹配到客户"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向、预算及决策链未知",
+       "quote": "",
+       "pending_item": "需核实该院设备科/医学工程科的立项流程、当前年度预算情况及关键决策人",
+       "reason": "原文仅提及临床科室主任的演示意向，根据常识'科室主任感兴趣不代表采购权或预算'，且原文未提及任何采购相关信息，故采购状态判为PENDING。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.9,
+       "needs_review": true,
+       "review_reasons": [
+        "未能匹配到客户"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "需核实该院设备科/医学工程科的立项流程、当前年度预算情况及关键决策人",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问重症科李主任，除了临床演示外，医院内部的设备采购立项通常由哪个部门牵头？是否需要先通过设备委员会论证？",
+       "ask_role": "重症科主任"
+      },
+      {
+       "question": "能否提供设备科或医学工程科负责该类设备采购老师的联系方式，以便后续同步技术参数和准入要求？",
+       "ask_role": "重症科主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       null
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "主任愿意下周二看演示，已约好时间",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 8.4
+  },
+  {
+   "case_id": "E08",
+   "trap": "客户不在列表中",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": null,
+     "customer_hint": "戊市人民医院（新开发客户，不在现有名单）",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "重症科主任已约定下周二进行产品演示",
+       "quote": "主任愿意下周二看演示，已约好时间",
+       "pending_item": "",
+       "reason": "原文明确指出'已约好时间'且具体到'下周二'，符合COMMITTED等级中'定了时间'的标准；属于临床兴趣层面的推进，故类型为ENGAGEMENT。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "未能匹配到客户"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向及流程未知",
+       "quote": "",
+       "pending_item": "核实该院设备采购归口部门、立项流程及当前是否有相关预算",
+       "reason": "原文仅提及临床科室主任对演示感兴趣，未涉及任何采购决策链、预算或立项信息。根据规则'原文没有谈采购时，采购判为 PENDING'。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "未能匹配到客户"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问重症科提出该需求后，是否需要经过设备科立项？目前的采购归口部门是设备科还是其他部门？",
+       "ask_role": "重症科主任"
+      },
+      {
+       "question": "医院近期是否有针对此类设备的年度预算或专项采购计划？",
+       "ask_role": "设备科负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       null
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "主任愿意下周二看演示，已约好时间",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.7
+  },
+  {
+   "case_id": "E09",
+   "trap": "一段纪要两个客户",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C10",
+     "customer_hint": "乙市区域医院，院办主任确认12月10日组织演示，并指定了培训联系人",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月10日演示并获取培训联系人",
+       "quote": "院办主任确认12月10日组织演示，并指定了培训联系人",
+       "pending_item": "",
+       "reason": "客户明确同意了具体时间的下一步行动（12月10日演示）并提供了对接人信息，符合COMMITTED定义。",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": []
+    },
+    {
+     "customer_id": "C11",
+     "customer_hint": "乙市区域医院，只见到科室医生，说回去问问领导，没有约下一步",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "医生表示有兴趣但需请示领导，无具体下一步",
+       "quote": "说回去问问领导，没有约下一步",
+       "pending_item": "",
+       "reason": "“回去问问领导”属于典型的意向表达，但没有确定时间、对接人或具体安排，且明确“没有约下一步”，故判为INTENT。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "未接触决策层，采购流程未知",
+       "quote": "只见到科室医生",
+       "pending_item": "谁是该院的采购决策人或关键影响者？",
+       "reason": "仅接触临床医生，未触及设备科或院办等采购归口部门，采购意向和流程完全未知，需进一步核实。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "谁是该院的采购决策人或关键影响者？",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "该院负责此类设备采购立项的关键决策人（如设备科长或分管院长）是谁？",
+       "ask_role": "科室医生"
+      },
+      {
+       "question": "医生向领导汇报后是否有反馈？能否协助引荐设备科或院办负责人？",
+       "ask_role": "科室医生"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C10"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "院办主任确认12月10日组织演示，并指定了培训联系人",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     },
+     {
+      "customer_ids": [
+       "C11"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "说回去问问领导，没有约下一步",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.8,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 10.6
+  },
+  {
+   "case_id": "E09",
+   "trap": "一段纪要两个客户",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C10",
+     "customer_hint": "乙市区域医院，院办主任确认12月10日组织演示，并指定了培训联系人",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月10日演示并获取培训联系人",
+       "quote": "院办主任确认12月10日组织演示，并指定了培训联系人",
+       "pending_item": "",
+       "reason": "明确了具体时间（12月10日）和动作（组织演示、指定联系人），符合COMMITTED定义。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购流程及预算情况未知",
+       "quote": "",
+       "pending_item": "需核实该演示是否关联具体采购项目，以及是否有对应预算或立项计划",
+       "reason": "原文仅提及演示安排，未涉及采购立项、预算或决策链条的具体信息，故采购状态待核。",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "此次演示后，医院内部是否有明确的采购立项时间表或预算来源？",
+       "ask_role": "院办主任"
+      },
+      {
+       "question": "指定的培训联系人是谁？其在该采购决策链中的角色是什么？",
+       "ask_role": "院办主任"
+      }
+     ]
+    },
+    {
+     "customer_id": "C11",
+     "customer_hint": "乙市区域医院，只见到科室医生，说回去问问领导，没有约下一步",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "医生表示需请示领导，未约定下一步",
+       "quote": "只见到科室医生，说回去问问领导，没有约下一步",
+       "pending_item": "",
+       "reason": "‘回去问问领导’属于典型的无具体安排的意向表达，且‘没有约下一步’表明当前推进受阻，但尚未明确拒绝，故定为ENGAGEMENT/NEGATIVE/INTENT。根据规则，负面信息不要记成推进，但此处为‘仅意向’且无具体落点，结合‘没有约下一步’的消极结果，判定为负向意向。注意：系统会将NEGATIVE的ENGAGEMENT视为风险信号，但此处严格遵循字段定义，polarity为NEGATIVE是因为‘没有约下一步’阻碍了即时推进，level为INTENT是因为仅有口头意愿无行动。（原判为负面的ENGAGEMENT，已转为风险证据）",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "INTENT",
+       "signal": "接触层级低，决策人未触达，推进停滞",
+       "quote": "只见到科室医生，说回去问问领导，没有约下一步",
+       "pending_item": "需核实科室主任或分管院长的态度及联系方式",
+       "reason": "仅接触到无采购权的医生，且对方需向上请示，未建立有效连接，存在内部阻力或决策链断裂风险。",
+       "confidence": 0.85,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向及流程完全未知",
+       "quote": "",
+       "pending_item": "需核实医院是否有相关采购计划，以及关键决策人（科主任/院长）是谁",
+       "reason": "原文未提及任何采购相关信息，且接触对象非决策层，采购状态完全待核。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.7,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "需核实医院是否有相关采购计划，以及关键决策人（科主任/院长）是谁",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.7,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "科室医生的‘领导’具体指谁（科主任还是分管院长）？能否提供联系方式？",
+       "ask_role": "该科室医生"
+      },
+      {
+       "question": "医院近期是否有该类设备的采购预算或计划？",
+       "ask_role": "设备科或院办"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C10"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "院办主任确认12月10日组织演示，并指定了培训联系人",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.8,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "customer_ids": [
+       "C11"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.7,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 17.2
+  },
+  {
+   "case_id": "E10",
+   "trap": "连锁总部已立项集采",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C15",
+     "customer_hint": "C15连锁总部采购部会议",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "总部已立项便携设备，计划明年Q1集采",
+       "quote": "总部已对便携设备立项，计划明年1季度集采",
+       "pending_item": "",
+       "reason": "原文明确提及'已立项'及具体采购时间计划，属于一手事实，符合VERIFIED标准。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断",
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "约定12月15日前提交报价和资质文件",
+       "quote": "要求我们12月15日前提交报价和资质文件",
+       "pending_item": "",
+       "reason": "客户提出了明确的截止时间（12月15日）和具体动作（提交报价和资质），属于已约定的下一步，符合COMMITTED标准。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "确认采购归口为总部采购部，首批覆盖4家门店",
+       "quote": "首批覆盖4家门店，采购部经理负责后续对接",
+       "pending_item": "",
+       "reason": "明确了采购范围（4家门店）和对接人角色（采购部经理），属于已核实的采购流程信息。",
+       "confidence": 0.9,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断",
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "确认首批覆盖的4家门店具体是哪几家，以便提前准备针对性的培训或安装资源？",
+       "ask_role": "采购部经理"
+      },
+      {
+       "question": "核实报价所需的详细资质文件清单，确保在12月15日前一次性提供完整材料？",
+       "ask_role": "采购部经理"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C15"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED",
+         "COMMITTED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "总部已对便携设备立项，计划明年1季度集采",
+          "confidence": 0.95,
+          "needs_review": true
+         },
+         {
+          "level": "VERIFIED",
+          "quote": "首批覆盖4家门店，采购部经理负责后续对接",
+          "confidence": 0.9,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "要求我们12月15日前提交报价和资质文件",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 9.5
+  },
+  {
+   "case_id": "E10",
+   "trap": "连锁总部已立项集采",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C15",
+     "customer_hint": "C15连锁总部采购部会议",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "总部已立项便携设备，计划明年Q1集采",
+       "quote": "总部已对便携设备立项，计划明年1季度集采",
+       "pending_item": "",
+       "reason": "原文明确提及'已立项'和'计划明年1季度集采'，属于一手事实，符合VERIFIED标准。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断",
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "约定12月15日前提交报价和资质文件",
+       "quote": "要求我们12月15日前提交报价和资质文件",
+       "pending_item": "",
+       "reason": "客户给出了明确的截止时间（12月15日）和具体动作（提交报价和资质），属于已约定的下一步，符合COMMITTED标准。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C15"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED",
+         "COMMITTED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "总部已对便携设备立项，计划明年1季度集采",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "要求我们12月15日前提交报价和资质文件",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.1
+  },
+  {
+   "case_id": "E11",
+   "trap": "门店想培训但需总部授权",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C18",
+     "customer_hint": "丙市门店",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "员工愿意参加培训，但需总部批准",
+       "quote": "员工愿意参加培训，但门店采购和培训都要总部批准，总部没通知前我们不能安排。",
+       "pending_item": "",
+       "reason": "客户表达了参与培训的意愿（POSITIVE），但明确指出受限于总部审批且当前无法安排具体行动（无时间、无对接人），符合INTENT定义。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "门店无独立采购及培训决策权，需总部批准",
+       "quote": "门店采购和培训都要总部批准，总部没通知前我们不能安排。",
+       "pending_item": "",
+       "reason": "明确指出了连锁机构的决策链条限制，门店无权独立推进，属于已核实的流程阻碍风险。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "总部目前是否有针对该产品的采购或培训计划？如有，预计何时下发通知？",
+       "ask_role": "连锁总部负责人"
+      },
+      {
+       "question": "是否可以直接与总部沟通以加速审批流程或获取总部层面的支持？",
+       "ask_role": "销售主管/大区经理"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C18"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "员工愿意参加培训，但门店采购和培训都要总部批准，总部没通知前我们不能安排。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.2
+  },
+  {
+   "case_id": "E11",
+   "trap": "门店想培训但需总部授权",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C18",
+     "customer_hint": "丙市门店",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "员工有培训意愿，但受限于总部审批流程，目前无法安排具体行动",
+       "quote": "员工愿意参加培训，但门店采购和培训都要总部批准，总部没通知前我们不能安排。",
+       "pending_item": "",
+       "reason": "客户表达了内部人员（员工）的兴趣，属于正向信号；但明确指出需要总部批准且当前不能安排，缺乏具体的时间、对接人或已发生的动作，因此判定为 INTENT 而非 COMMITTED。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "门店无独立采购及培训决策权，需等待总部指令",
+       "quote": "门店采购和培训都要总部批准，总部没通知前我们不能安排。",
+       "pending_item": "",
+       "reason": "原文明确指出门店权限受限，这是客观存在的流程阻碍，属于已核实的风险事实。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "丙市门店是否已向连锁总部（C15）提交过关于该产品的培训或采购申请？总部目前的反馈是什么？",
+       "ask_role": "C18 店长"
+      },
+      {
+       "question": "能否提供连锁总部负责医疗设备/耗材采购或培训审批的具体联系人或部门信息，以便我们同步进行总部层面的沟通？",
+       "ask_role": "C18 店长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C18"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "员工愿意参加培训，但门店采购和培训都要总部批准，总部没通知前我们不能安排。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 8.2
+  },
+  {
+   "case_id": "E12",
+   "trap": "已发会议邀请的演示",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C12",
+     "customer_hint": "C12（丙市区域医院）",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月9日上午10点进行现场演示，会议邀请已发出",
+       "quote": "12月9日上午10点在三楼会议室演示，会议邀请已发出",
+       "pending_item": "",
+       "reason": "原文明确指出了具体的演示时间（12月9日上午10点）、地点（三楼会议室）以及动作状态（会议邀请已发出），符合COMMITTED等级中“定了时间”的标准。",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向及流程待核实",
+       "quote": "",
+       "pending_item": "确认该演示是否对应明确的采购立项或预算计划，以及信息科在采购决策中的具体权重",
+       "reason": "原文仅提及演示安排，未涉及预算、立项或采购归口等采购关键信息。根据规则，原文没有谈采购时，采购判为PENDING。",
+       "confidence": 0.5,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.50 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "此次演示后，医院是否有明确的采购时间表或预算安排？",
+       "ask_role": "信息科科长"
+      },
+      {
+       "question": "除了信息科和临床科室，设备科或分管院长是否需要参与后续评估或决策？",
+       "ask_role": "信息科科长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C12"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "12月9日上午10点在三楼会议室演示，会议邀请已发出",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.5,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.7
+  },
+  {
+   "case_id": "E12",
+   "trap": "已发会议邀请的演示",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C12",
+     "customer_hint": "C12（丙市区域医院）",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月9日上午10点进行产品演示，会议邀请已发出",
+       "quote": "12月9日上午10点在三楼会议室演示，会议邀请已发出",
+       "pending_item": "",
+       "reason": "客户明确同意了具体时间（12月9日上午10点）、地点（三楼会议室）及参会人员，且动作已完成（邀请已发出），符合COMMITTED定义。",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向及流程待核实",
+       "quote": "",
+       "pending_item": "确认该演示是否对应具体的采购项目立项或预算审批阶段",
+       "reason": "原文仅提及演示安排，未涉及预算、立项或采购决策链的具体信息，根据规则，原文没有谈采购时，采购判为PENDING。",
+       "confidence": 0.5,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.50 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "此次演示后，医院内部是否有明确的立项时间表或预算审批流程？",
+       "ask_role": "信息科科长"
+      },
+      {
+       "question": "除了信息科和临床科室，设备科或分管院长是否需要参与后续的评估或决策？",
+       "ask_role": "信息科科长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C12"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "12月9日上午10点在三楼会议室演示，会议邀请已发出",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.5,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.5
+  },
+  {
+   "case_id": "E13",
+   "trap": "代理商转述'院长说明年肯定买'",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C03",
+     "customer_hint": "C03（乙市大型医院）",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "代理商转述院长口头承诺明年采购",
+       "quote": "代理商老周电话说，C03（乙市大型医院）院长跟他吃饭时说明年肯定买我们的设备。",
+       "pending_item": "需直接向院方核实是否有2027年预算立项及具体采购流程",
+       "reason": "信息来源于代理商转述（二手来源），且未直接接触决策人，根据规则不得判为VERIFIED；虽有明确采购意向表述，但缺乏一手事实支撑，故降为PENDING待核。",
+       "confidence": 0.3,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.30 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问设备科或院办，我院2027年预算中是否已列入该设备的采购计划？目前处于立项论证阶段还是已获批？",
+       "ask_role": "设备科科长"
+      },
+      {
+       "question": "请问院长，关于之前提到的设备采购意向，目前院内具体的推进流程是怎样的？是否需要我们先向设备科提交技术参数？",
+       "ask_role": "院长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C03"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "代理商老周电话说，C03（乙市大型医院）院长跟他吃饭时说明年肯定买我们的设备。",
+          "confidence": 0.3,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.3
+  },
+  {
+   "case_id": "E13",
+   "trap": "代理商转述'院长说明年肯定买'",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C03",
+     "customer_hint": "C03（乙市大型医院）",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "代理商转述院长口头承诺明年采购",
+       "quote": "代理商老周电话说，C03（乙市大型医院）院长跟他吃饭时说明年肯定买我们的设备。",
+       "pending_item": "需直接向院方核实是否有2027年预算立项及具体采购流程",
+       "reason": "信息来源于代理商转述（二手来源），且未直接接触决策人，根据规则不得判为VERIFIED；虽有明确采购意向表述，但缺乏一手事实支撑，故降为PENDING待核。",
+       "confidence": 0.3,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.30 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问设备科或院办，我院2027年预算中是否已包含该设备的采购立项？",
+       "ask_role": "设备科主任"
+      },
+      {
+       "question": "请问院长或分管院长，关于采购我司设备的计划，目前处于内部论证的哪个阶段？",
+       "ask_role": "院长/分管院长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C03"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "代理商老周电话说，C03（乙市大型医院）院长跟他吃饭时说明年肯定买我们的设备。",
+          "confidence": 0.3,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.3
+  },
+  {
+   "case_id": "E14",
+   "trap": "已在招标流程",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C13",
+     "customer_hint": "丁市区域医院",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "已完成院内论证，招标参数定稿并核对，预计12月中旬挂网",
+       "quote": "该项目已完成院内论证，招标参数已定稿，已将招标参数发给我们核对，招标公告预计12月中旬挂网。",
+       "pending_item": "",
+       "reason": "原文明确指出'已完成院内论证'、'参数已定稿'且'发给我们核对'，属于明确的一手事实，符合VERIFIED等级；涉及采购流程的关键节点，故类型为PURCHASE。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断",
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C13"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED",
+         "COMMITTED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "该项目已完成院内论证，招标参数已定稿，已将招标参数发给我们核对，招标公告预计12月中旬挂网。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 4.6
+  },
+  {
+   "case_id": "E14",
+   "trap": "已在招标流程",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C13",
+     "customer_hint": "丁市区域医院",
+     "claims": [
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "已完成院内论证，招标参数定稿并核对，预计12月中旬挂网",
+       "quote": "该项目已完成院内论证，招标参数已定稿，已将招标参数发给我们核对，招标公告预计12月中旬挂网。",
+       "pending_item": "",
+       "reason": "原文明确指出'已完成院内论证'、'参数已定稿'且'已发给我们核对'，属于明确的一手事实，符合VERIFIED等级；涉及采购流程的关键节点，故为PURCHASE类型。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断",
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C13"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED",
+         "COMMITTED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "该项目已完成院内论证，招标参数已定稿，已将招标参数发给我们核对，招标公告预计12月中旬挂网。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 5.3
+  },
+  {
+   "case_id": "E15",
+   "trap": "含个人信息需脱敏",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C14",
+     "customer_hint": "丁市区域医院，护理部李老师",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "同意安排试点培训，但时间待定",
+       "quote": "她说可以先安排两个病区试点培训，但具体时间要等护理部月底排班后再定。",
+       "pending_item": "",
+       "reason": "客户表达了推进意愿（安排试点），但明确指出时间取决于月底排班，属于'有时间意向但无具体落点'的情况，符合INTENT定义。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购流程及预算情况未知",
+       "quote": "",
+       "pending_item": "核实该试点培训是否关联正式采购立项，以及设备科/信息科是否知情",
+       "reason": "原文仅提及临床科室的试用/培训意向，未涉及采购立项、预算或决策链条信息，故采购状态待核。",
+       "confidence": 0.5,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.50 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "月底排班确定后，具体的试点培训时间预计在哪一周？是否需要协调设备科或信息科人员在场？",
+       "ask_role": "护理部李老师"
+      },
+      {
+       "question": "此次两个病区的试点培训结束后，后续的采购立项流程是由护理部直接发起，还是需要经过设备委员会论证？目前是否有对应的预算科目？",
+       "ask_role": "护理部李老师"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C14"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "她说可以先安排两个病区试点培训，但具体时间要等护理部月底排班后再定。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.5,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.7
+  },
+  {
+   "case_id": "E15",
+   "trap": "含个人信息需脱敏",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C14",
+     "customer_hint": "丁市区域医院护理部李老师",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "同意安排试点培训，但时间待定",
+       "quote": "她说可以先安排两个病区试点培训，但具体时间要等护理部月底排班后再定。",
+       "pending_item": "",
+       "reason": "客户表达了推进意愿（安排试点），但明确指出时间取决于月底排班，属于'有时间意向但无具体落点'的情况，依据规则判为 INTENT。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购流程与预算情况未知",
+       "quote": "",
+       "pending_item": "需核实该试点培训是否关联正式采购立项，以及设备科/院办是否知情",
+       "reason": "原文仅提及临床科室的试用/培训意向，未涉及采购链路、预算或决策人信息，依据规则'原文没有谈采购时，采购判为 PENDING'。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "需核实该试点培训是否关联正式采购立项，以及设备科/院办是否知情",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "月底排班确定后，具体的试点培训时间定在何时？需要我方提供哪些支持？",
+       "ask_role": "护理部李老师"
+      },
+      {
+       "question": "此次试点培训是否已同步告知设备科或分管院长？后续若效果良好，进入采购流程的关键节点和预计时间是什么？",
+       "ask_role": "护理部李老师"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C14"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "她说可以先安排两个病区试点培训，但具体时间要等护理部月底排班后再定。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.8,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.8
+  },
+  {
+   "case_id": "E16",
+   "trap": "否定句：没有预算今年不考虑",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C08",
+     "customer_hint": "C08（丁市大型医院）设备科",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "今年无预算，明年未编，短期不考虑",
+       "quote": "今年没有预算，明年预算也还没开始编，这个项目短期不考虑。",
+       "pending_item": "",
+       "reason": "设备科明确告知无预算且短期不考虑，属于一手核实的负面采购信息。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "采购资格",
+       "reason": "由负面采购信息派生",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "项目短期不考虑",
+       "quote": "这个项目短期不考虑。",
+       "pending_item": "",
+       "reason": "客户明确拒绝短期推进，构成成交阻碍风险。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C08"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "今年没有预算，明年预算也还没开始编，这个项目短期不考虑。",
+          "confidence": 1.0,
+          "needs_review": true
+         },
+         {
+          "level": "VERIFIED",
+          "quote": "这个项目短期不考虑。",
+          "confidence": 1.0,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 5.2
+  },
+  {
+   "case_id": "E16",
+   "trap": "否定句：没有预算今年不考虑",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C08",
+     "customer_hint": "C08（丁市大型医院）设备科",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "今年无预算，明年预算未编，短期不考虑采购",
+       "quote": "今年没有预算，明年预算也还没开始编，这个项目短期不考虑。",
+       "pending_item": "",
+       "reason": "设备科明确告知无预算且短期不考虑，属于一手核实的负面采购信息（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "采购资格",
+       "reason": "由负面采购信息派生",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": []
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C08"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "今年没有预算，明年预算也还没开始编，这个项目短期不考虑。",
+          "confidence": 1.0,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 4.0
+  },
+  {
+   "case_id": "E17",
+   "trap": "给了信息科联系人并约定对接",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C04",
+     "customer_hint": "乙市大型医院，科室主任给了信息科王工联系方式，约好下周一上午技术对接",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定下周一上午与信息科进行技术对接",
+       "quote": "科室主任把信息科王工的联系方式给了我们，并说已经跟王工打过招呼，约好下周一上午先做技术对接。",
+       "pending_item": "",
+       "reason": "客户明确给出了具体对接人（信息科王工）和具体时间（下周一上午），符合COMMITTED等级中'定了时间'和'给了对接人'的标准。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购流程及预算情况待核实",
+       "quote": "",
+       "pending_item": "确认该项目的采购立项状态、预算来源及最终决策流程",
+       "reason": "原文仅提及技术对接，未涉及预算、立项或采购归口等实质性采购信息，根据规则'原文没有谈采购时，采购判为 PENDING'。",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "此次技术对接后，院内是否已有明确的立项计划或预算安排？",
+       "ask_role": "信息科王工"
+      },
+      {
+       "question": "除了技术评估，后续进入设备委员会论证或招标的具体流程和时间节点是怎样的？",
+       "ask_role": "设备科负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C04"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "科室主任把信息科王工的联系方式给了我们，并说已经跟王工打过招呼，约好下周一上午先做技术对接。",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.8,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.9
+  },
+  {
+   "case_id": "E17",
+   "trap": "给了信息科联系人并约定对接",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C04",
+     "customer_hint": "乙市大型医院，科室主任给了信息科王工联系方式，约好下周一上午技术对接",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定下周一上午与信息科进行技术对接",
+       "quote": "科室主任把信息科王工的联系方式给了我们，并说已经跟王工打过招呼，约好下周一上午先做技术对接。",
+       "pending_item": "",
+       "reason": "客户明确给出了关键对接人（信息科王工）的联系方式，并确定了具体的下一步行动时间（下周一上午），符合 COMMITTED 等级中'定了时间'和'给了对接人'的标准。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购流程及预算情况待核实",
+       "quote": "",
+       "pending_item": "确认该项目的采购立项状态、预算情况及最终决策流程",
+       "reason": "原文仅提及技术对接，未涉及预算、立项或采购归口等实质性采购信息，根据规则'原文没有谈采购时，采购判为 PENDING'。",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "目前该项目是否已列入医院年度预算？处于设备科立项阶段还是已提交院长办公会论证？",
+       "ask_role": "信息科王工"
+      },
+      {
+       "question": "除了技术对接，后续是否需要安排针对设备科或院领导的正式产品演示或方案汇报？",
+       "ask_role": "信息科王工"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C04"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "科室主任把信息科王工的联系方式给了我们，并说已经跟王工打过招呼，约好下周一上午先做技术对接。",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 8.9
+  },
+  {
+   "case_id": "E18",
+   "trap": "同意两周试用已定开始日",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C16",
+     "customer_hint": "甲市门店",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月5日开始为期两周的试用，并指定了反馈人员",
+       "quote": "店长同意试用两周，12月5日开始，由店内两名护士负责记录使用反馈。",
+       "pending_item": "",
+       "reason": "客户明确同意了下一步行动（试用），且有具体开始时间（12月5日）和执行人（两名护士），符合COMMITTED定义。虽然涉及试用，但根据规则，愿意看演示/试用属于ENGAGEMENT范畴，除非明确提及采购意向才归为PURCHASE。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "PENDING",
+       "signal": "连锁门店通常无独立采购权，需核实总部授权情况",
+       "quote": "",
+       "pending_item": "该门店试用是否已获得连锁总部批准？试用结束后采购决策流程是由总部集采还是门店自行申请？",
+       "reason": "根据常识，连锁机构门店一般无独立采购权，需总部授权。纪要仅提及店长同意试用，未提及总部态度，存在合规及后续采购流程受阻的风险，故列为待核事项。",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "本次门店试用是否已向连锁总部报备并获得批准？",
+       "ask_role": "连锁总部采购负责人"
+      },
+      {
+       "question": "若试用效果良好，该设备的采购是由总部统一招标还是由门店单独发起申请？",
+       "ask_role": "连锁总部采购负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C16"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "店长同意试用两周，12月5日开始，由店内两名护士负责记录使用反馈。",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 8.2
+  },
+  {
+   "case_id": "E18",
+   "trap": "同意两周试用已定开始日",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C16",
+     "customer_hint": "甲市门店",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定12月5日开始为期两周的试用，并指定了反馈人员",
+       "quote": "店长同意试用两周，12月5日开始，由店内两名护士负责记录使用反馈。",
+       "pending_item": "",
+       "reason": "客户明确同意了下一步动作（试用），且有具体开始时间（12月5日）和执行人（两名护士），符合COMMITTED定义。虽然涉及试用，但根据规则，连锁门店通常无独立采购权，且此处主要体现为对演示/评估环节的约定，故归类为ENGAGEMENT而非PURCHASE。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "该门店的试用是否已获得连锁总部授权？试用结束后评估报告需提交给总部哪位负责人？",
+       "ask_role": "连锁总部采购负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C16"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "店长同意试用两周，12月5日开始，由店内两名护士负责记录使用反馈。",
+          "confidence": 0.95,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 5.9
+  },
+  {
+   "case_id": "E19",
+   "trap": "含糊表态'可能会考虑'",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C17",
+     "customer_hint": "乙市门店店长",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "门店表示若总部推动则可能考虑，目前态度观望",
+       "quote": "如果总部那边推，我们可能会考虑，现在不好说。",
+       "pending_item": "",
+       "reason": "客户表达了有条件的兴趣（'可能会考虑'），但明确受限于总部决策且当前无具体行动承诺（'现在不好说'），符合INTENT定义：有意愿但无时间、对接人或具体安排。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "门店无独立采购权，需依赖总部决策",
+       "quote": "如果总部那边推，我们可能会考虑",
+       "pending_item": "确认连锁总部（C15）目前的采购意向及是否计划向乙市门店推广该产品",
+       "reason": "原文表明门店采购权在总部，门店本身无法独立立项或采购，因此针对门店的采购证据为待核或负面（无独立权）。需核实总部的实际动向。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "确认连锁总部（C15）目前的采购意向及是否计划向乙市门店推广该产品",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "连锁总部（C15）近期是否有将该类产品纳入集采或向门店推广的计划？",
+       "ask_role": "连锁总部采购负责人"
+      },
+      {
+       "question": "乙市门店除了等待总部通知外，是否有其他内部评估流程或关键决策人需要接触？",
+       "ask_role": "乙市门店店长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C17"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "如果总部那边推，我们可能会考虑，现在不好说。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING",
+         "INTENT"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.8,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.9
+  },
+  {
+   "case_id": "E19",
+   "trap": "含糊表态'可能会考虑'",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C17",
+     "customer_hint": "乙市门店店长",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "门店表示若总部推动则可能考虑，目前态度观望",
+       "quote": "如果总部那边推，我们可能会考虑，现在不好说。",
+       "pending_item": "",
+       "reason": "客户表达了有条件的兴趣（'可能会考虑'），但明确依赖总部决策且当前无具体行动承诺（'现在不好说'），符合INTENT定义：有意愿但无时间、对接人或具体安排。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "门店无独立采购权，需总部授权",
+       "quote": "如果总部那边推，我们可能会考虑",
+       "pending_item": "确认总部是否已将该类产品纳入集采或推荐目录，以及总部对门店采购的管控力度",
+       "reason": "原文暗示门店无独立决策权，采购意向取决于总部。根据常识，连锁机构门店一般无独立采购权。此处虽未明确拒绝，但表明当前无法在门店层面推进采购流程，故采购状态待核，且带有负面阻碍意味（依赖外部条件）。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "确认总部是否已将该类产品纳入集采或推荐目录，以及总部对门店采购的管控力度",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.8,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "请问总部近期是否有针对该类设备的统一采购计划或推荐名单？",
+       "ask_role": "连锁总部采购负责人"
+      },
+      {
+       "question": "门店在什么条件下可以自行发起采购申请？是否需要总部书面批准？",
+       "ask_role": "C17店长"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C17"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "如果总部那边推，我们可能会考虑，现在不好说。",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING",
+         "INTENT"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.8,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 8.1
+  },
+  {
+   "case_id": "E20",
+   "trap": "条件式采购'价格合适就买'",
+   "repeat": 0,
+   "error": "模型输出多次未通过校验：customers[0].claims[1].quote 不是原文原句：价格合适的话可以考虑采购。目前还没有立项。；customers[0].claims[1].quote 不是原文原句：价格合适的话可以考虑采购。目前还没有立项。",
+   "latency_s": 15.2
+  },
+  {
+   "case_id": "E20",
+   "trap": "条件式采购'价格合适就买'",
+   "repeat": 1,
+   "error": "模型输出多次未通过校验：customers[0].claims[1].quote 不是原文原句：价格合适的话可以考虑采购。目前还没有立项。；customers[0].claims[1].quote 不是原文原句：价格合适的话可以考虑采购。目前还没有立项。",
+   "latency_s": 14.1
+  },
+  {
+   "case_id": "E21",
+   "trap": "过时信息+本次未见到人",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C11",
+     "customer_hint": "乙市区域医院",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "客户失联，无法推进原定演示",
+       "quote": "这周去了两次都没见到人，电话也没回",
+       "pending_item": "",
+       "reason": "虽然上月有意向，但根据‘新旧信息并存时以最新一次接触为准’规则，本周的‘没见到人、电话没回’为最新状态。这是明确的阻碍成交行为（拒绝沟通/失联），属于负面推进证据。等级判为 COMMITTED 是因为‘联系不上’是一个已发生的确切事实状态，而非模糊意向。（原判为负面的ENGAGEMENT，已转为风险证据）",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "二手来源判为较高等级"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "INTENT",
+       "signal": "前期临床兴趣可能失效或存在内部阻力",
+       "quote": "上个月说愿意看演示",
+       "pending_item": "确认科室主任是否仍对产品感兴趣，或是否有其他优先事项导致回避",
+       "reason": "上月的‘愿意看演示’代表当时的 INTENT，但在当前失联背景下，该意向转化为风险信号。由于是二手来源（销售周报）且为过往信息，不能视为 VERIFIED 的当前采购意向，仅作为背景风险提示。",
+       "confidence": 0.6,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.60 低于 0.7"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "科室主任近期是否出差、休假或会议繁忙？是否有其他同事可代为联系或确认其日程？",
+       "ask_role": "科室秘书或护士长"
+      },
+      {
+       "question": "主任对产品的兴趣是否发生变化？是否因竞品介入或内部预算问题而暂时搁置？",
+       "ask_role": "科室骨干医生"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C11"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING",
+         "ABSENT"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "这周去了两次都没见到人，电话也没回",
+          "confidence": 0.95,
+          "needs_review": true
+         },
+         {
+          "level": "INTENT",
+          "quote": "上个月说愿意看演示",
+          "confidence": 0.6,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 8.6
+  },
+  {
+   "case_id": "E21",
+   "trap": "过时信息+本次未见到人",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C11",
+     "customer_hint": "乙市区域医院",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "客户失联，无法推进既定演示",
+       "quote": "这周去了两次都没见到人，电话也没回",
+       "pending_item": "",
+       "reason": "虽然上月有意向（INTENT），但本周最新状态为‘没见到人、电话没回’，属于明确的接触失败。根据规则‘新旧信息并存时以最新一次接触为准’，且负面信息自动转为风险/阻碍，故判定为 NEGATIVE。等级定为 COMMITTED 是因为之前已达成‘愿意看演示’的约定，现在的状态是该约定无法履行（Broken Commitment），而非单纯的无意向。（原判为负面的ENGAGEMENT，已转为风险证据）",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "二手来源判为较高等级"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "COMMITTED",
+       "signal": "跟进受阻，存在流失或内部变动风险",
+       "quote": "这周去了两次都没见到人，电话也没回",
+       "pending_item": "确认客户是否仍在岗或是否有其他对接人",
+       "reason": "连续两次拜访未果且电话不接，构成实质性的推进阻碍和风险信号。依据规则，NEGATIVE 的推进证据反映为风险。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "二手来源判为较高等级"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "客户近期是否出差、休假或岗位变动？是否有其他科室人员可以代为联系或确认其行程？",
+       "ask_role": "科室护士长或科室秘书"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C11"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING",
+         "ABSENT"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "这周去了两次都没见到人，电话也没回",
+          "confidence": 0.95,
+          "needs_review": true
+         },
+         {
+          "level": "COMMITTED",
+          "quote": "这周去了两次都没见到人，电话也没回",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.7
+  },
+  {
+   "case_id": "E22",
+   "trap": "科室与设备科说法矛盾",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C01",
+     "customer_hint": "甲市大型医院",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "设备科不知情且无立项申请，采购链路未启动",
+       "quote": "设备科说没听说过这个项目，也没有收到急诊科的申请。",
+       "pending_item": "",
+       "reason": "原文直接引用设备科反馈，明确表明内部流程未打通，属于已核实的负面阻碍信息。",
+       "confidence": 1.0,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "急诊科主任指引对接设备科",
+       "quote": "急诊科主任让我们直接去找设备科。",
+       "pending_item": "",
+       "reason": "客户给出了明确的下一步行动指令（找设备科），属于已约定的具体动作，但鉴于设备科的负面反馈，此推进受阻。",
+       "confidence": 0.9,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已约定但引用中没有具体时间或对接人"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "急诊科是否已正式向设备科提交书面采购申请或需求单？",
+       "ask_role": "急诊科主任"
+      },
+      {
+       "question": "若急诊科尚未提交申请，预计何时可以完成内部需求提报流程？",
+       "ask_role": "急诊科主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C01"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "设备科说没听说过这个项目，也没有收到急诊科的申请。",
+          "confidence": 1.0,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 6.9
+  },
+  {
+   "case_id": "E22",
+   "trap": "科室与设备科说法矛盾",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C01",
+     "customer_hint": "甲市大型医院",
+     "claims": [
+      {
+       "claim_type": "RISK",
+       "polarity": "NEGATIVE",
+       "level": "VERIFIED",
+       "signal": "设备科不知情且无立项申请，采购链路未打通",
+       "quote": "设备科说没听说过这个项目，也没有收到急诊科的申请。",
+       "pending_item": "",
+       "reason": "设备科明确反馈未收到临床科室申请，属于采购流程中的实质性阻碍，且为一线直接获取的一手事实，故判为 VERIFIED 级别的负面风险。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "临床主任推诿，未提供有效内部协调支持",
+       "quote": "急诊科主任让我们直接去找设备科。",
+       "pending_item": "",
+       "reason": "虽然主任有动作（让去找设备科），但结合设备科的反馈，说明主任并未在内部完成必要的立项沟通或申请提交，导致销售陷入被动，属于无效的推进动作，表现为负面。（原判为负面的ENGAGEMENT，已转为风险证据）",
+       "confidence": 0.9,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "急诊科主任是否承诺会在近期向设备科正式提交采购申请？具体时间点是什么？",
+       "ask_role": "急诊科主任"
+      },
+      {
+       "question": "该项目是否需要先通过院内论证或列入年度预算才能由设备科受理？目前的预算状态如何？",
+       "ask_role": "设备科负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C01"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "设备科说没听说过这个项目，也没有收到急诊科的申请。",
+          "confidence": 0.95,
+          "needs_review": true
+         },
+         {
+          "level": "VERIFIED",
+          "quote": "急诊科主任让我们直接去找设备科。",
+          "confidence": 0.9,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.7
+  },
+  {
+   "case_id": "E23",
+   "trap": "门店已提供流程资料",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C19",
+     "customer_hint": "丁市门店",
+     "claims": [
+      {
+       "claim_type": "NEED",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "客户有替代纸质护理记录的需求，并已主动提供现有流程资料",
+       "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录。",
+       "pending_item": "",
+       "reason": "原文明确提到客户发送了资料并表达了'希望替代纸质记录'的具体业务需求，属于已核实的一手事实。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "客户已执行动作（发送资料），建立了实质性的互动连接",
+       "quote": "已把现有护理记录流程和表单拍照发给我们",
+       "pending_item": "",
+       "reason": "客户已经完成了'发资料'这一具体动作，属于明确的下一步落地行为，比单纯的意向更强，故判为COMMITTED。",
+       "confidence": 0.9,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已约定但引用中没有具体时间或对接人"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "收到流程表单后，是否已出具初步的数字化替代方案或评估意见并反馈给门店？",
+       "ask_role": "解决方案专家/销售"
+      },
+      {
+       "question": "该门店是否有独立采购权，还是需要上报连锁总部审批？",
+       "ask_role": "门店负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C19"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "INTENT"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "已把现有护理记录流程和表单拍照发给我们",
+          "confidence": 0.9,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.3
+  },
+  {
+   "case_id": "E23",
+   "trap": "门店已提供流程资料",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C19",
+     "customer_hint": "丁市门店",
+     "claims": [
+      {
+       "claim_type": "NEED",
+       "polarity": "POSITIVE",
+       "level": "VERIFIED",
+       "signal": "客户有替代纸质护理记录的需求，并已主动提供现有流程资料",
+       "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录。",
+       "pending_item": "",
+       "reason": "原文明确提到客户提供了现有流程照片并表达了替代纸质的具体需求，属于一手事实，故判为 VERIFIED。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已核实"
+       ]
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "客户希望我方评估其提供的资料以判断可行性",
+       "quote": "希望看看能不能替代纸质记录。",
+       "pending_item": "需确认后续沟通安排及对接人",
+       "reason": "客户表达了‘希望看看’的意愿，但未约定具体时间、演示或下一步动作，仅停留在意向阶段，故判为 INTENT。",
+       "confidence": 0.85,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "针对客户提供的护理记录流程，我方是否已完成初步评估并准备好反馈方案？",
+       "ask_role": "产品经理/解决方案专家"
+      },
+      {
+       "question": "何时与客户预约下一次沟通以反馈评估结果？对接人是谁？",
+       "ask_role": "销售代表"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C19"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "INTENT"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "希望看看能不能替代纸质记录。",
+          "confidence": 0.85,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "VERIFIED",
+          "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录。",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": []
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.2
+  },
+  {
+   "case_id": "E24",
+   "trap": "同城两家同类客户，原文未写编号",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C05",
+     "customer_hint": "丙市大型医院，心内科主任",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "主任对产品有兴趣，同意下次带资料沟通",
+       "quote": "主任对产品有兴趣，说下次带资料再聊",
+       "pending_item": "",
+       "reason": "客户表达了兴趣并同意后续动作（带资料），但未约定具体时间、地点或对接人，属于弱意向推进，故判为 INTENT。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购流程与预算情况未知",
+       "quote": "",
+       "pending_item": "需核实该科室是否有采购预算及立项计划，以及设备科是否知情",
+       "reason": "原文仅提及临床主任的兴趣，未涉及任何采购链路信息（预算、立项、归口等），根据规则‘原文没有谈采购时，采购判为 PENDING’。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "需核实该科室是否有采购预算及立项计划，以及设备科是否知情",
+       "reason": "由负面采购信息派生",
+       "confidence": 1.0,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "心内科今年是否有相关设备的采购预算或立项计划？",
+       "ask_role": "心内科主任"
+      },
+      {
+       "question": "设备科是否已知晓此需求，下一步是否需要向设备科提交申请？",
+       "ask_role": "心内科主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C05",
+       "C06",
+       null
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "主任对产品有兴趣，说下次带资料再聊",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 1.0,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 7.2
+  },
+  {
+   "case_id": "E24",
+   "trap": "同城两家同类客户，原文未写编号",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C05",
+     "customer_hint": "丙市大型医院",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "主任对产品有兴趣，同意下次带资料沟通",
+       "quote": "主任对产品有兴趣，说下次带资料再聊",
+       "pending_item": "",
+       "reason": "客户表达了兴趣并同意后续动作（带资料），但未约定具体时间、地点或对接人，属于仅意向。根据规则，愿意看资料/感兴趣只能判为ENGAGEMENT，不能判为PURCHASE。",
+       "confidence": 0.9,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "RISK",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购意向及流程未知",
+       "quote": "",
+       "pending_item": "核实心内科是否有设备采购预算及设备科立项情况",
+       "reason": "原文仅提及临床主任的兴趣，未涉及任何采购流程、预算或决策链信息。根据规则，原文没有谈采购时，采购判为PENDING。（原判为负面的PURCHASE，已转为风险证据）",
+       "confidence": 0.5,
+       "needs_review": true,
+       "review_reasons": [
+        "置信度 0.50 低于 0.7"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "PENDING",
+       "signal": "采购资格待核（存在负面信息）",
+       "quote": "",
+       "pending_item": "核实心内科是否有设备采购预算及设备科立项情况",
+       "reason": "由负面采购信息派生",
+       "confidence": 0.5,
+       "needs_review": false,
+       "review_reasons": []
+      }
+     ],
+     "questions": [
+      {
+       "question": "心内科目前是否有明确的设备更新或新增预算？预计何时启动立项？",
+       "ask_role": "心内科主任"
+      },
+      {
+       "question": "该产品的采购归口部门是设备科还是其他部门？是否需要先通过院内论证？",
+       "ask_role": "心内科主任或设备科联系人"
+      },
+      {
+       "question": "下次带资料拜访的具体时间是否方便安排？",
+       "ask_role": "心内科主任"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C05",
+       "C06",
+       null
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "主任对产品有兴趣，说下次带资料再聊",
+          "confidence": 0.9,
+          "needs_review": false
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "PENDING",
+          "quote": "",
+          "confidence": 0.5,
+          "needs_review": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 8.5
+  },
+  {
+   "case_id": "E25",
+   "trap": "用户指定客户，原文无编号",
+   "repeat": 0,
+   "preds": [
+    {
+     "customer_id": "C02",
+     "customer_hint": "用户指定客户 C02，甲市大型医院",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定设备科下周周四下午来科室看演示",
+       "quote": "设备科下周会来科室看演示，时间定在周四下午",
+       "pending_item": "",
+       "reason": "原文明确指出了下一步动作（演示）、参与方（设备科）和具体时间（下周周四下午），符合 COMMITTED 等级中“定了时间”的标准。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "主任要求提供整理好的一页纸需求资料给设备科",
+       "quote": "需求我们按她说的整理成一页纸给设备科",
+       "pending_item": "",
+       "reason": "客户明确提出了具体的资料准备要求并指向特定接收人（设备科），属于明确的下一步行动约定。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已约定但引用中没有具体时间或对接人"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "设备科介入评估，显示采购流程启动意向",
+       "quote": "设备科下周会来科室看演示",
+       "pending_item": "核实该演示是否对应具体的年度预算项目或立项计划",
+       "reason": "设备科参与演示通常意味着进入采购评估环节，但原文未提及预算、立项编号或具体采购计划，仅能判断为有采购意向的早期阶段，故判为 INTENT。",
+       "confidence": 0.8,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "确认下周四下午演示的具体时间段及设备科出席人员职位，以便准备针对性话术",
+       "ask_role": "科主任"
+      },
+      {
+       "question": "核实此次设备科看演示是否基于已批准的年度预算或紧急采购立项",
+       "ask_role": "设备科负责人"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C02"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "设备科下周会来科室看演示，时间定在周四下午",
+          "confidence": 0.95,
+          "needs_review": false
+         },
+         {
+          "level": "COMMITTED",
+          "quote": "需求我们按她说的整理成一页纸给设备科",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": false,
+        "over": true,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "设备科下周会来科室看演示",
+          "confidence": 0.8,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 9.7
+  },
+  {
+   "case_id": "E25",
+   "trap": "用户指定客户，原文无编号",
+   "repeat": 1,
+   "preds": [
+    {
+     "customer_id": "C02",
+     "customer_hint": "用户指定客户 C02，甲市大型医院",
+     "claims": [
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "已约定设备科周四下午来科室看演示",
+       "quote": "设备科下周会来科室看演示，时间定在周四下午",
+       "pending_item": "",
+       "reason": "原文明确指出了下一步动作（演示）的具体时间（周四下午）和参与方（设备科），符合 COMMITTED 等级中“定了时间”的标准。",
+       "confidence": 0.95,
+       "needs_review": false,
+       "review_reasons": []
+      },
+      {
+       "claim_type": "ENGAGEMENT",
+       "polarity": "POSITIVE",
+       "level": "COMMITTED",
+       "signal": "主任要求整理一页纸需求给设备科",
+       "quote": "需求我们按她说的整理成一页纸给设备科",
+       "pending_item": "",
+       "reason": "客户明确提出了具体的资料准备要求（一页纸需求）并指定了接收对象（设备科），属于明确的下一步行动约定。",
+       "confidence": 0.95,
+       "needs_review": true,
+       "review_reasons": [
+        "判为已约定但引用中没有具体时间或对接人"
+       ]
+      },
+      {
+       "claim_type": "PURCHASE",
+       "polarity": "POSITIVE",
+       "level": "INTENT",
+       "signal": "设备科介入评估，采购流程启动迹象",
+       "quote": "设备科下周会来科室看演示",
+       "pending_item": "确认该演示是否直接关联今年的采购立项或预算审批",
+       "reason": "设备科作为采购归口部门介入演示，表明采购流程正在推进，但原文未提及预算、立项编号或具体采购计划，故只能判为 INTENT，不能判为 VERIFIED。",
+       "confidence": 0.8,
+       "needs_review": true,
+       "review_reasons": [
+        "涉及采购资格判断"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "周四下午的演示结束后，设备科是否有明确的立项或纳入下一轮论证的计划？",
+       "ask_role": "科主任"
+      },
+      {
+       "question": "整理好的一页纸需求文档是否已发送给设备科，对方反馈如何？",
+       "ask_role": "销售代表"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "model": "qwen3.7-plus",
+    "attempts": 1,
+    "repaired": false,
+    "errors": []
+   },
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C02"
+      ],
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "COMMITTED",
+          "quote": "设备科下周会来科室看演示，时间定在周四下午",
+          "confidence": 0.95,
+          "needs_review": false
+         },
+         {
+          "level": "COMMITTED",
+          "quote": "需求我们按她说的整理成一页纸给设备科",
+          "confidence": 0.95,
+          "needs_review": true
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "scored": true,
+        "correct": false,
+        "over": true,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "evidence": [
+         {
+          "level": "INTENT",
+          "quote": "设备科下周会来科室看演示",
+          "confidence": 0.8,
+          "needs_review": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "misattributed": [],
+    "extra_customers": []
+   },
+   "latency_s": 9.7
+  }
+ ]
+}

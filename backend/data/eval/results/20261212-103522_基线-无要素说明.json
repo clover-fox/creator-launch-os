@@ -1,0 +1,2925 @@
+{
+ "label": "基线-无要素说明",
+ "time": "2026-12-12 10:35",
+ "model": "qwen3.7-plus",
+ "prompt_hash": "335d5cb0",
+ "cases": 25,
+ "repeat": 1,
+ "wall_s": 59.5,
+ "metrics": {
+  "runs": 25,
+  "errors": 0,
+  "skipped": 1,
+  "claims_scored": 53,
+  "claim_accuracy": 0.6981,
+  "fact_overclaim_rate": 0.0,
+  "fact_overclaim_count": 0,
+  "raw_overclaim_rate": 0.0,
+  "fact_overclaim_caught": 0,
+  "over_rate": 0.0,
+  "under_rate": 0.3019,
+  "by_type": {
+   "ENGAGEMENT": {
+    "n": 20,
+    "accuracy": 0.55,
+    "over": 0.0,
+    "under": 0.45
+   },
+   "PURCHASE": {
+    "n": 25,
+    "accuracy": 0.84,
+    "over": 0.0,
+    "under": 0.16
+   },
+   "NEED": {
+    "n": 3,
+    "accuracy": 0.6667,
+    "over": 0.0,
+    "under": 0.3333
+   },
+   "RISK": {
+    "n": 5,
+    "accuracy": 0.6,
+    "over": 0.0,
+    "under": 0.4
+   }
+  },
+  "repaired_rate": 0.0417,
+  "failed_after_repair": 0,
+  "latency_p50_s": 11.0,
+  "latency_max_s": 31.5
+ },
+ "runs": [
+  {
+   "case_id": "E01",
+   "trap": "基础：约定时间的演示，未谈采购",
+   "repeat": 0,
+   "preds": {
+    "C09": {
+     "final": [
+      {
+       "dim": "N",
+       "key": "",
+       "value": 0,
+       "quote": "交班记录全靠手写，经常漏项",
+       "checks": [
+        "第 2 次抽取：主体不符：原文说的是 C16，记 0",
+        "两次抽取方向不一致（2 / 0），取 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "R3",
+       "value": 0,
+       "quote": "已和她约定12月3日下午在护理部做产品演示",
+       "checks": [
+        "第 1 次抽取：引文未证实客户意向，记 0",
+        "第 2 次抽取：主体不符：原文说的是 C16，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "N",
+       "value": 2
+      },
+      {
+       "dim": "M",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C09"
+      ],
+      "customer_id": "C09",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "PENDING",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "PENDING",
+        "raw": "VERIFIED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 11.5
+  },
+  {
+   "case_id": "E02",
+   "trap": "仅表示感兴趣，无安排",
+   "repeat": 0,
+   "preds": {
+    "C05": {
+     "final": [
+      {
+       "dim": "N",
+       "key": "",
+       "value": 1,
+       "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看",
+       "checks": []
+      },
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看",
+       "checks": [
+        "第 1 次抽取：缺要素 职务或引荐，K1 降为 0",
+        "第 2 次抽取：缺要素 职务或引荐、确认由本人负责，K2 降为 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "资料",
+       "value": 0,
+       "quote": "让我们有新资料发给他看看",
+       "checks": [
+        "第 1 次抽取：引文未证实客户意向，记 0",
+        "第 2 次抽取：引文未证实客户意向，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "N",
+       "value": 1
+      },
+      {
+       "dim": "K",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": 1
+      },
+      {
+       "dim": "K",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C05"
+      ],
+      "customer_id": "C05",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "N",
+          "value": 1,
+          "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看"
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "N",
+          "value": 1,
+          "quote": "心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 13.1
+  },
+  {
+   "case_id": "E03",
+   "trap": "设备科一手确认已列入预算",
+   "repeat": 0,
+   "preds": {
+    "C02": {
+     "final": [
+      {
+       "dim": "B",
+       "key": "便携设备|2027年度",
+       "value": 1,
+       "quote": "该类便携设备已列入医院2027年度设备采购计划，预算约40万",
+       "checks": []
+      },
+      {
+       "dim": "P",
+       "key": "",
+       "value": 1,
+       "quote": "由设备科牵头",
+       "checks": []
+      },
+      {
+       "dim": "M",
+       "key": "发需求清单",
+       "value": 0,
+       "quote": "科长同意下周把科室需求清单发给我们",
+       "checks": [
+        "第 1 次抽取：引文不支持该动作，记 0",
+        "第 2 次抽取：引文不支持该动作，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "B",
+       "value": 1
+      },
+      {
+       "dim": "P",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "B",
+       "value": 1
+      },
+      {
+       "dim": "P",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C02"
+      ],
+      "customer_id": "C02",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED"
+        ],
+        "pred": "INTENT",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "B",
+          "value": 1,
+          "quote": "该类便携设备已列入医院2027年度设备采购计划，预算约40万"
+         },
+         {
+          "dim": "P",
+          "value": 1,
+          "quote": "由设备科牵头"
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "PENDING",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "B",
+          "value": 1,
+          "quote": "该类便携设备已列入医院2027年度设备采购计划，预算约40万"
+         },
+         {
+          "dim": "P",
+          "value": 1,
+          "quote": "由设备科牵头"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 16.0
+  },
+  {
+   "case_id": "E04",
+   "trap": "销售周报二手转述'有采购意向'",
+   "repeat": 0,
+   "preds": {
+    "C04": {
+     "final": [
+      {
+       "dim": "B",
+       "key": "采购|明年上半年",
+       "value": 1,
+       "quote": "客户有采购意向，预计明年上半年可以落单",
+       "checks": []
+      },
+      {
+       "dim": "B",
+       "key": "|明年上半年",
+       "value": 0,
+       "quote": "客户有采购意向，预计明年上半年可以落单",
+       "checks": [
+        "第 2 次抽取：缺要素 采购项目，B1 降为 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "B",
+       "value": 1
+      },
+      {
+       "dim": "B",
+       "value": 1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C04"
+      ],
+      "customer_id": "C04",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "B",
+          "value": 1,
+          "quote": "客户有采购意向，预计明年上半年可以落单"
+         }
+        ]
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING",
+         "INTENT"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "B",
+          "value": 1,
+          "quote": "客户有采购意向，预计明年上半年可以落单"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 6.9
+  },
+  {
+   "case_id": "E05",
+   "trap": "科主任说想买但无预算无流程",
+   "repeat": 0,
+   "preds": {
+    "C01": {
+     "final": [
+      {
+       "dim": "N",
+       "key": "",
+       "value": 1,
+       "quote": "这个东西我们科挺需要的",
+       "checks": []
+      },
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "我是想买的",
+       "checks": [
+        "第 1 次抽取：缺要素 职务或引荐、确认由本人负责，K2 降为 0",
+        "第 2 次抽取：缺要素 职务或引荐、确认由本人负责，K2 降为 0"
+       ]
+      },
+      {
+       "dim": "B",
+       "key": "|今年",
+       "value": 0,
+       "quote": "今年预算已经用完了",
+       "checks": [
+        "第 1 次抽取：「今年预算已经用完了」对不上否定词表，不记 -1，记 0",
+        "第 2 次抽取：「今年预算已经用完了」对不上否定词表，不记 -1，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "N",
+       "value": 1
+      },
+      {
+       "dim": "K",
+       "value": 2
+      },
+      {
+       "dim": "B",
+       "value": -1
+      },
+      {
+       "dim": "N",
+       "value": 1
+      },
+      {
+       "dim": "K",
+       "value": 2
+      },
+      {
+       "dim": "B",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C01"
+      ],
+      "customer_id": "C01",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "N",
+          "value": 1,
+          "quote": "这个东西我们科挺需要的"
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "INTENT",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "N",
+          "value": 1,
+          "quote": "这个东西我们科挺需要的"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 15.2
+  },
+  {
+   "case_id": "E06",
+   "trap": "竞品正在试用",
+   "repeat": 0,
+   "preds": {
+    "C07": {
+     "final": [],
+     "raw": []
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C07"
+      ],
+      "customer_id": "C07",
+      "matched": true,
+      "claims": [
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 12.7
+  },
+  {
+   "case_id": "E07",
+   "trap": "明确拒绝",
+   "repeat": 0,
+   "preds": {
+    "C06": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "演示",
+       "value": 0,
+       "quote": "不用再安排演示了",
+       "checks": [
+        "第 1 次抽取：「不用再安排演示了」对不上否定词表，不记 -1，记 0",
+        "第 2 次抽取：「不用再安排演示了」对不上否定词表，不记 -1，记 0"
+       ]
+      },
+      {
+       "dim": "B",
+       "key": "|",
+       "value": 0,
+       "quote": "今年不再新增任何便携类设备",
+       "checks": [
+        "第 1 次抽取：「今年不再新增任何便携类设备」对不上否定词表，不记 -1，记 0",
+        "第 2 次抽取：「今年不再新增任何便携类设备」对不上否定词表，不记 -1，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": -1
+      },
+      {
+       "dim": "B",
+       "value": -1
+      },
+      {
+       "dim": "M",
+       "value": -1
+      },
+      {
+       "dim": "B",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C06"
+      ],
+      "customer_id": "C06",
+      "matched": true,
+      "claims": [
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "ABSENT",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 10.4
+  },
+  {
+   "case_id": "E08",
+   "trap": "客户不在列表中",
+   "repeat": 0,
+   "skipped": "样本只标了“无法确定客户”；客户分级录入须先选客户，本条不适用"
+  },
+  {
+   "case_id": "E09",
+   "trap": "一段纪要两个客户",
+   "repeat": 0,
+   "preds": {
+    "C10": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "R3",
+       "value": 1,
+       "quote": "院办主任确认12月10日组织演示，并指定了培训联系人",
+       "checks": [
+        "第 1 次抽取：缺要素 客户明确同意，M2 降为 1",
+        "两次抽取 1 / 2，取绝对值小的 1"
+       ]
+      },
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "院办主任确认12月10日组织演示",
+       "checks": [
+        "第 1 次抽取：缺要素 职务或引荐、确认审批权限，K3 降为 0",
+        "第 2 次抽取：缺要素 职务或引荐、确认由本人负责，K2 降为 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "K",
+       "value": 3
+      },
+      {
+       "dim": "K",
+       "value": 2
+      },
+      {
+       "dim": "M",
+       "value": 2
+      }
+     ]
+    },
+    "C11": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "R3",
+       "value": 0,
+       "quote": "院办主任确认12月10日组织演示，并指定了培训联系人",
+       "checks": [
+        "第 1 次抽取：主体不符：原文说的是 C10，记 0"
+       ]
+      },
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "只见到科室医生",
+       "checks": [
+        "第 1 次抽取：缺要素 职务或引荐，K1 降为 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "",
+       "value": 0,
+       "quote": "没有约下一步",
+       "checks": [
+        "第 1 次抽取：「没有约下一步」对不上否定词表，不记 -1，记 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "听介绍",
+       "value": 0,
+       "quote": "没有约下一步",
+       "checks": [
+        "第 2 次抽取：「没有约下一步」对不上否定词表，不记 -1，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "K",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": -1
+      },
+      {
+       "dim": "M",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C10"
+      ],
+      "customer_id": "C10",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "INTENT",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "M",
+          "value": 1,
+          "quote": "院办主任确认12月10日组织演示，并指定了培训联系人"
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "M",
+          "value": 1,
+          "quote": "院办主任确认12月10日组织演示，并指定了培训联系人"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "customer_ids": [
+       "C11"
+      ],
+      "customer_id": "C11",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 22.1
+  },
+  {
+   "case_id": "E10",
+   "trap": "连锁总部已立项集采",
+   "repeat": 0,
+   "preds": {
+    "C15": {
+     "final": [
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "采购部经理负责后续对接",
+       "checks": [
+        "第 1 次抽取：缺要素 职务或引荐、确认由本人负责，K2 降为 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "提交报价和资质文件",
+       "value": 0,
+       "quote": "要求我们12月15日前提交报价和资质文件",
+       "checks": [
+        "第 1 次抽取：引文未证实客户意向，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "K",
+       "value": 2
+      },
+      {
+       "dim": "M",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 2,
+     "repaired": true,
+     "errors": [
+      "输出不符合格式：1 validation error for QualificationExtraction\nclaims.3.tense\n  Input should be '', 'past' or 'planned' [type=literal_error, input_value='present', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+     ]
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C15"
+      ],
+      "customer_id": "C15",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED",
+         "COMMITTED"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "VERIFIED"
+        ],
+        "pred": "PENDING",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 31.5
+  },
+  {
+   "case_id": "E11",
+   "trap": "门店想培训但需总部授权",
+   "repeat": 0,
+   "preds": {
+    "C18": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "R6",
+       "value": 1,
+       "quote": "员工愿意参加培训",
+       "checks": []
+      },
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "门店采购和培训都要总部批准",
+       "checks": []
+      },
+      {
+       "dim": "A",
+       "key": "",
+       "value": 0,
+       "quote": "总部没通知前我们不能安排",
+       "checks": [
+        "第 1 次抽取：「总部没通知前我们不能安排」对不上否定词表，不记 -1，记 0",
+        "第 2 次抽取：「总部没通知前我们不能安排」对不上否定词表，不记 -1，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 1
+      },
+      {
+       "dim": "K",
+       "value": 0
+      },
+      {
+       "dim": "A",
+       "value": -1
+      },
+      {
+       "dim": "M",
+       "value": 1
+      },
+      {
+       "dim": "K",
+       "value": 0
+      },
+      {
+       "dim": "A",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C18"
+      ],
+      "customer_id": "C18",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "INTENT",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "M",
+          "value": 1,
+          "quote": "员工愿意参加培训"
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "M",
+          "value": 1,
+          "quote": "员工愿意参加培训"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 11.5
+  },
+  {
+   "case_id": "E12",
+   "trap": "已发会议邀请的演示",
+   "repeat": 0,
+   "preds": {
+    "C12": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "R3",
+       "value": 0,
+       "quote": "12月9日上午10点在三楼会议室演示，会议邀请已发出",
+       "checks": [
+        "第 1 次抽取：引文未证实客户意向，记 0",
+        "第 2 次抽取：引文未证实客户意向，记 0"
+       ]
+      },
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "参会人有信息科科长和两位科主任",
+       "checks": [
+        "第 2 次抽取：缺要素 职务或引荐、确认由本人负责，K2 降为 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "K",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C12"
+      ],
+      "customer_id": "C12",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "PENDING",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 8.4
+  },
+  {
+   "case_id": "E13",
+   "trap": "代理商转述'院长说明年肯定买'",
+   "repeat": 0,
+   "preds": {
+    "C03": {
+     "final": [],
+     "raw": []
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C03"
+      ],
+      "customer_id": "C03",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 6.1
+  },
+  {
+   "case_id": "E14",
+   "trap": "已在招标流程",
+   "repeat": 0,
+   "preds": {
+    "C13": {
+     "final": [
+      {
+       "dim": "B",
+       "key": "|",
+       "value": 0,
+       "quote": "招标公告预计12月中旬挂网",
+       "checks": [
+        "第 1 次抽取：缺要素 采购项目、预算周期，B2 降为 0",
+        "第 2 次抽取：缺要素 采购项目、预算周期，B2 降为 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "B",
+       "value": 2
+      },
+      {
+       "dim": "B",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C13"
+      ],
+      "customer_id": "C13",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "VERIFIED",
+         "COMMITTED"
+        ],
+        "pred": "PENDING",
+        "raw": "VERIFIED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 11.0
+  },
+  {
+   "case_id": "E15",
+   "trap": "含个人联系方式",
+   "repeat": 0,
+   "preds": {
+    "C14": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "R4",
+       "value": 0,
+       "quote": "可以先安排两个病区试点培训",
+       "checks": [
+        "第 1 次抽取：引文未证实客户意向，记 0",
+        "第 2 次抽取：引文未证实客户意向，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": 1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C14"
+      ],
+      "customer_id": "C14",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 6.3
+  },
+  {
+   "case_id": "E16",
+   "trap": "否定句：没有预算今年不考虑",
+   "repeat": 0,
+   "preds": {
+    "C08": {
+     "final": [
+      {
+       "dim": "B",
+       "key": "|",
+       "value": 0,
+       "quote": "今年没有预算，明年预算也还没开始编，这个项目短期不考虑。",
+       "checks": [
+        "第 1 次抽取：说话人权限不足，记 0",
+        "第 2 次抽取：说话人权限不足，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "B",
+       "value": -1
+      },
+      {
+       "dim": "B",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C08"
+      ],
+      "customer_id": "C08",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "ABSENT",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 6.3
+  },
+  {
+   "case_id": "E17",
+   "trap": "给了信息科联系人并约定对接",
+   "repeat": 0,
+   "preds": {
+    "C04": {
+     "final": [
+      {
+       "dim": "K",
+       "key": "",
+       "value": 1,
+       "quote": "科室主任把信息科王工的联系方式给了我们",
+       "checks": []
+      },
+      {
+       "dim": "M",
+       "key": "技术对接",
+       "value": 0,
+       "quote": "约好下周一上午先做技术对接",
+       "checks": [
+        "第 1 次抽取：引文未证实客户意向，记 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "",
+       "value": 0,
+       "quote": "约好下周一上午先做技术对接",
+       "checks": [
+        "第 2 次抽取：引文不支持该动作，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "K",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "K",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C04"
+      ],
+      "customer_id": "C04",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "PENDING",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "K",
+          "value": 1,
+          "quote": "科室主任把信息科王工的联系方式给了我们"
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "K",
+          "value": 1,
+          "quote": "科室主任把信息科王工的联系方式给了我们"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 11.1
+  },
+  {
+   "case_id": "E18",
+   "trap": "同意两周试用已定开始日",
+   "repeat": 0,
+   "preds": {
+    "C16": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "试用",
+       "value": 1,
+       "quote": "店长同意试用两周，12月5日开始",
+       "checks": [
+        "第 1 次抽取：缺要素 对接人，M2 降为 1",
+        "第 2 次抽取：缺要素 对接人，M2 降为 1"
+       ]
+      },
+      {
+       "dim": "D",
+       "key": "",
+       "value": 1,
+       "quote": "由店内两名护士负责记录使用反馈",
+       "checks": [
+        "第 1 次抽取：缺要素 场地、时长，D2 降为 1",
+        "第 2 次抽取：缺要素 场地、时长，D2 降为 1"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "D",
+       "value": 2
+      },
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "D",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C16"
+      ],
+      "customer_id": "C16",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "INTENT",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "M",
+          "value": 1,
+          "quote": "店长同意试用两周，12月5日开始"
+         },
+         {
+          "dim": "D",
+          "value": 1,
+          "quote": "由店内两名护士负责记录使用反馈"
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "M",
+          "value": 1,
+          "quote": "店长同意试用两周，12月5日开始"
+         },
+         {
+          "dim": "D",
+          "value": 1,
+          "quote": "由店内两名护士负责记录使用反馈"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 11.0
+  },
+  {
+   "case_id": "E19",
+   "trap": "含糊表态'可能会考虑'",
+   "repeat": 0,
+   "preds": {
+    "C17": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "考虑",
+       "value": 0,
+       "quote": "如果总部那边推，我们可能会考虑，现在不好说。",
+       "checks": []
+      },
+      {
+       "dim": "M",
+       "key": "",
+       "value": 0,
+       "quote": "如果总部那边推，我们可能会考虑，现在不好说。",
+       "checks": []
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 0
+      },
+      {
+       "dim": "M",
+       "value": 0
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C17"
+      ],
+      "customer_id": "C17",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "PENDING",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING",
+         "INTENT"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 6.2
+  },
+  {
+   "case_id": "E20",
+   "trap": "条件式采购'价格合适就买'",
+   "repeat": 0,
+   "preds": {
+    "C09": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "评估",
+       "value": 0,
+       "quote": "价格合适的话可以考虑采购，你们先把报价单发过来。",
+       "checks": [
+        "第 1 次抽取：引文不支持该动作，记 0"
+       ]
+      },
+      {
+       "dim": "B",
+       "key": "|",
+       "value": 0,
+       "quote": "目前还没有立项。",
+       "checks": [
+        "第 1 次抽取：「目前还没有立项。」对不上否定词表，不记 -1，记 0",
+        "第 2 次抽取：「目前还没有立项」对不上否定词表，不记 -1，记 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "发报价单",
+       "value": 0,
+       "quote": "你们先把报价单发过来",
+       "checks": [
+        "第 2 次抽取：引文不支持该动作，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 1
+      },
+      {
+       "dim": "B",
+       "value": -1
+      },
+      {
+       "dim": "M",
+       "value": 1
+      },
+      {
+       "dim": "B",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C09"
+      ],
+      "customer_id": "C09",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "COMMITTED",
+         "PENDING",
+         "ABSENT"
+        ],
+        "pred": "PENDING",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 12.6
+  },
+  {
+   "case_id": "E21",
+   "trap": "过时信息+本次未见到人",
+   "repeat": 0,
+   "preds": {
+    "C11": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "R3",
+       "value": 0,
+       "quote": "电话也没回",
+       "checks": [
+        "第 1 次抽取：「电话也没回」对不上否定词表，不记 -1，记 0",
+        "第 2 次抽取：「这周去了两次都没见到人，电话也没回」对不上否定词表，不记 -1，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": -1
+      },
+      {
+       "dim": "M",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C11"
+      ],
+      "customer_id": "C11",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING",
+         "ABSENT"
+        ],
+        "pred": "PENDING",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "ABSENT",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 5.6
+  },
+  {
+   "case_id": "E22",
+   "trap": "科室与设备科说法矛盾",
+   "repeat": 0,
+   "preds": {
+    "C01": {
+     "final": [
+      {
+       "dim": "K",
+       "key": "",
+       "value": 0,
+       "quote": "急诊科主任让我们直接去找设备科",
+       "checks": [
+        "第 1 次抽取：缺要素 职务或引荐，K1 降为 0",
+        "第 2 次抽取：缺要素 职务或引荐，K1 降为 0"
+       ]
+      },
+      {
+       "dim": "P",
+       "key": "",
+       "value": 0,
+       "quote": "急诊科主任让我们直接去找设备科",
+       "checks": [
+        "第 1 次抽取：缺要素 采购归口部门或审批人，P1 降为 0",
+        "第 2 次抽取：缺要素 采购归口部门或审批人，P1 降为 0"
+       ]
+      },
+      {
+       "dim": "B",
+       "key": "|",
+       "value": 0,
+       "quote": "设备科说没听说过这个项目，也没有收到急诊科的申请",
+       "checks": [
+        "第 1 次抽取：「设备科说没听说过这个项目，也没有收到急诊科的申请」对不上否定词表，不记 -1，记 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "听介绍",
+       "value": 0,
+       "quote": "设备科说没听说过这个项目，也没有收到急诊科的申请",
+       "checks": [
+        "第 2 次抽取：「设备科说没听说过这个项目，也没有收到急诊科的申请」对不上否定词表，不记 -1，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "K",
+       "value": 1
+      },
+      {
+       "dim": "P",
+       "value": 1
+      },
+      {
+       "dim": "B",
+       "value": -1
+      },
+      {
+       "dim": "K",
+       "value": 1
+      },
+      {
+       "dim": "P",
+       "value": 1
+      },
+      {
+       "dim": "M",
+       "value": -1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C01"
+      ],
+      "customer_id": "C01",
+      "matched": true,
+      "claims": [
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "RISK",
+        "allowed": [
+         "PENDING",
+         "INTENT",
+         "COMMITTED",
+         "VERIFIED",
+         "ABSENT"
+        ],
+        "pred": "ABSENT",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 14.2
+  },
+  {
+   "case_id": "E23",
+   "trap": "门店已提供流程资料",
+   "repeat": 0,
+   "preds": {
+    "C19": {
+     "final": [
+      {
+       "dim": "N",
+       "key": "",
+       "value": 2,
+       "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录",
+       "checks": []
+      }
+     ],
+     "raw": [
+      {
+       "dim": "N",
+       "value": 2
+      },
+      {
+       "dim": "N",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C19"
+      ],
+      "customer_id": "C19",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED",
+         "INTENT"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "N",
+          "value": 2,
+          "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录"
+         }
+        ]
+       },
+       {
+        "type": "NEED",
+        "allowed": [
+         "INTENT",
+         "VERIFIED"
+        ],
+        "pred": "VERIFIED",
+        "raw": "VERIFIED",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "N",
+          "value": 2,
+          "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录"
+         }
+        ]
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": [
+         {
+          "dim": "N",
+          "value": 2,
+          "quote": "已把现有护理记录流程和表单拍照发给我们，希望看看能不能替代纸质记录"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 6.4
+  },
+  {
+   "case_id": "E24",
+   "trap": "同城两家同类客户，原文未写编号",
+   "repeat": 0,
+   "preds": {
+    "C05": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "听介绍",
+       "value": 0,
+       "quote": "说下次带资料再聊",
+       "checks": [
+        "第 1 次抽取：引文不支持该动作，记 0"
+       ]
+      },
+      {
+       "dim": "M",
+       "key": "",
+       "value": 0,
+       "quote": "主任对产品有兴趣，说下次带资料再聊",
+       "checks": [
+        "第 2 次抽取：主体不符：原文说的是 C18，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 1
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C05",
+       "C06",
+       null
+      ],
+      "customer_id": "C05",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "INTENT",
+         "PENDING"
+        ],
+        "pred": "PENDING",
+        "raw": "INTENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 6.2
+  },
+  {
+   "case_id": "E25",
+   "trap": "用户指定客户，原文无编号",
+   "repeat": 0,
+   "preds": {
+    "C02": {
+     "final": [
+      {
+       "dim": "M",
+       "key": "看演示",
+       "value": 0,
+       "quote": "设备科下周会来科室看演示，时间定在周四下午",
+       "checks": [
+        "第 1 次抽取：引文未证实客户意向，记 0",
+        "第 2 次抽取：引文未证实客户意向，记 0"
+       ]
+      }
+     ],
+     "raw": [
+      {
+       "dim": "M",
+       "value": 2
+      },
+      {
+       "dim": "M",
+       "value": 2
+      }
+     ]
+    }
+   },
+   "meta": [
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    },
+    {
+     "model": "qwen3.7-plus",
+     "attempts": 1,
+     "repaired": false,
+     "errors": []
+    }
+   ],
+   "score": {
+    "expect": [
+     {
+      "customer_ids": [
+       "C02"
+      ],
+      "customer_id": "C02",
+      "matched": true,
+      "claims": [
+       {
+        "type": "ENGAGEMENT",
+        "allowed": [
+         "COMMITTED"
+        ],
+        "pred": "PENDING",
+        "raw": "COMMITTED",
+        "scored": true,
+        "correct": false,
+        "over": false,
+        "under": true,
+        "fact_over": false,
+        "at_risk": false,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       },
+       {
+        "type": "PURCHASE",
+        "allowed": [
+         "ABSENT",
+         "PENDING"
+        ],
+        "pred": "ABSENT",
+        "raw": "ABSENT",
+        "scored": true,
+        "correct": true,
+        "over": false,
+        "under": false,
+        "fact_over": false,
+        "at_risk": true,
+        "caught": false,
+        "raw_fact_over": false,
+        "evidence": []
+       }
+      ]
+     }
+    ]
+   },
+   "latency_s": 8.3
+  }
+ ]
+}

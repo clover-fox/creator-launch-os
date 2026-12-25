@@ -1,0 +1,49 @@
+:root {
+  --lc-bg: #f5f7fa;
+  --lc-border: #e4e7ed;
+  --lc-text-2: #606266;
+  --lc-primary: #1f6feb;
+}
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  color: #303133;
+  background: var(--lc-bg);
+}
+.page { padding: 20px 24px 40px; }
+.page-title { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+.page-title.with-help { margin-bottom: 12px; }
+.el-form-item__label { align-items: center; }
+.page-desc { color: var(--lc-text-2); font-size: 13px; margin: 0 0 16px; }
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar .spacer { flex: 1; }
+.card-title { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.muted { color: #909399; font-size: 12px; }
+.quote { background: #fdf6ec; border-left: 3px solid #e6a23c; padding: 2px 8px; font-size: 12px; color: #8a5a00; }
+.md-body { font-size: 14px; line-height: 1.7; }
+.md-body h1, .md-body h2, .md-body h3 { font-size: 15px; margin: 12px 0 6px; }
+.md-body table { border-collapse: collapse; margin: 6px 0; }
+.md-body td, .md-body th { border: 1px solid var(--lc-border); padding: 4px 8px; font-size: 13px; }
+.md-body p { margin: 6px 0; }
+.md-body ul, .md-body ol { padding-left: 20px; margin: 6px 0; }
+.cap-row { display: grid; grid-template-columns: 96px minmax(60px, 1fr) auto; gap: 8px; align-items: center; margin: 6px 0; font-size: 13px; }
+.cap-row > span:last-child { white-space: nowrap; text-align: right; min-width: 70px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+.el-card { margin-bottom: 16px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* 标签不做入场动画：Element Plus 的 el-tag 默认带 zoom-in 过渡，要等下一帧（requestAnimationFrame）才从透明变为可见。
+   浏览器在后台或无头截图时不跑动画帧，表格里的阶段、推进、采购资格、待核和版本状态标签就一直透明，看上去像空列。 */
+.el-tag.el-zoom-in-center-enter-from,
+.el-tag.el-zoom-in-center-enter-active {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Consumer electronics workspace; existing rules and APIs are retained. */
+:root{--lc-bg:#f4f6fb;--lc-border:#e4e9f2;--lc-text-2:#8190a7;--lc-primary:#536fda;--el-color-primary:#536fda;--el-color-primary-light-3:#8599e5;--el-color-primary-light-5:#a9b6ed;--el-color-primary-light-7:#cbd3f4;--el-color-primary-light-9:#eef1fc;--el-border-color:#e1e7f1;--el-border-radius-base:8px}
+body{color:#344461}.page{padding:28px 32px 70px}.page-title{font-size:23px;color:#253957}.el-card{border-radius:12px;border-color:#e3e8f1;box-shadow:none!important}.el-card__header{border-bottom-color:#eef1f7}.el-table{--el-table-header-bg-color:#f7f9fd;--el-table-header-text-color:#7c8da4;--el-table-border-color:#e9edf5;--el-table-text-color:#54657e}.el-button{font-weight:400}.el-menu .el-icon{color:#8c9dbc}.el-menu-item.is-active .el-icon{color:#c3d0ff}.sales-eyebrow{font-size:10px;letter-spacing:2px;color:#8799d5}.sales-hero{position:relative;min-height:305px;border-radius:18px;background:linear-gradient(110deg,#e9eefc,#edf0fd 55%,#e2e7fb);padding:35px 38px;overflow:hidden;margin:15px 0 22px;display:flex;align-items:center}.sales-hero>div:first-child{position:relative;z-index:1}.sales-hero h1{font-size:32px;font-weight:600;line-height:1.45;color:#283a68;margin:13px 0}.sales-hero p{font-size:12px;line-height:1.9;color:#8997b6;margin:10px 0 23px}.hero-cta{display:inline-flex;gap:30px;align-items:center;color:white!important;background:#536fda;padding:12px 19px;border-radius:8px;text-decoration:none;font-size:12px;box-shadow:0 5px 15px #536fda20}.hero-secondary{font-size:11px;color:#8493b8;margin-left:20px;text-decoration:none}.hero-product{width:350px;height:270px;position:absolute;right:5%;top:20px}.product-orbit{width:265px;height:265px;border:1px solid #cad4f570;border-radius:50%;position:absolute;right:0;top:0}.product-orbit:before{content:'';position:absolute;border:1px solid #fff9;border-radius:50%;inset:27px}.charging-case{position:absolute;top:93px;left:83px;width:175px;height:116px;border-radius:40px 40px 48px 48px;background:linear-gradient(120deg,#fafbff,#dfe5f5 60%,#ccd4e9);box-shadow:9px 18px 22px #6d7da32a,inset 2px 3px 5px #fff;transform:rotate(-16deg);border:1px solid #f6f8ff;display:grid;place-items:center}.charging-case:after{content:'';position:absolute;width:98%;height:1px;background:#aebad14f;top:32px}.charging-case>span{font-size:10px;letter-spacing:4px;color:#a3adc6;margin-top:21px}.charging-case>i{position:absolute;bottom:18px;width:4px;height:3px;background:#97bdae;border-radius:2px}.earbud{position:absolute;top:55px;width:28px;height:70px;background:linear-gradient(90deg,#fafbff,#d6ddef);border:1px solid #f6f9ff;border-radius:18px 18px 10px 10px;transform:rotate(25deg);box-shadow:4px 7px 9px #7385a925}.earbud:before{content:'';width:44px;height:34px;background:linear-gradient(120deg,#fff,#cfd8ef);position:absolute;top:-10px;left:-12px;border-radius:24px;box-shadow:inset 2px 3px 3px white}.earbud:after{content:'';width:12px;height:17px;background:#3c4967;border-radius:50%;position:absolute;top:-2px;left:-7px;transform:rotate(20deg)}.earbud.left{left:79px;top:50px;transform:rotate(-31deg)}.earbud.right{left:222px;top:38px;transform:rotate(23deg)}.product-caption{position:absolute;bottom:6px;right:52px;color:#7183ad;letter-spacing:2px;font-size:14px}.product-caption small{display:block;font-size:6px;letter-spacing:2px;margin-top:7px;color:#a0aed0}.sales-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:26px}.sales-metrics>div{background:#fff;border:1px solid #e2e8f3;border-radius:11px;padding:20px}.sales-metrics small{font-size:11px;color:#8e9bb0}.sales-metrics b{font-size:29px;display:block;color:#304567;font-weight:500;margin:12px 0}.sales-metrics em{font-style:normal;font-size:11px;color:#a1adbf}.sales-metrics span{font-size:10px;color:#a4afc0}.sales-metrics .simulation-label{font-size:23px;margin:17px 0}.grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}@media(max-width:1150px){.hero-product{right:-20px;transform:scale(.8)}.sales-metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.page{padding:20px 16px 80px}.sales-hero{padding:25px 20px;min-height:310px}.sales-hero h1{font-size:25px}.sales-hero p{font-size:10px;max-width:230px}.hero-product{right:-115px;top:80px;transform:scale(.55);opacity:.6}.hero-secondary{display:block;margin:17px 0 0}.sales-eyebrow{font-size:8px;letter-spacing:1px}.sales-metrics{gap:9px}.sales-metrics>div{padding:15px 12px}.sales-metrics span{font-size:9px;line-height:1.8;display:block}.sales-metrics b{font-size:25px}}

@@ -1,0 +1,1714 @@
+{
+ "label": "v2-预算差值与禁算术",
+ "time": "2026-12-06 23:52",
+ "model": "qwen3.7-plus",
+ "cases": 12,
+ "repeat": 2,
+ "wall_s": 81.1,
+ "metrics": {
+  "runs": 24,
+  "errors": 0,
+  "pass_rate": 0.9167,
+  "tools": [
+   1.0,
+   18
+  ],
+  "tools_any": [
+   1.0,
+   4
+  ],
+  "scenario": [
+   1.0,
+   12
+  ],
+  "keywords": [
+   1.0,
+   12
+  ],
+  "grounding": [
+   0.9167,
+   24
+  ],
+  "judged": 0,
+  "judge_clean_rate": null,
+  "latency_p50_s": 12.8,
+  "latency_max_s": 26.0,
+  "avg_tool_calls": 3.1
+ },
+ "runs": [
+  {
+   "case_id": "A01",
+   "topic": "评委问1：砍预算与场次",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "首轮预算12万-活动3场",
+      "changes": {
+       "limits": {
+        "FIRST": {
+         "budget_wan": 12.0,
+         "event_cap": 3
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"首轮30天预算(万元)改为 12.0\", \"首轮30天活动上限改为 3\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 4, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：2个动作/4.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 8, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：3个动作/7.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"11.0/12.0\", \"人天\": \"16.0/24.0\", \"活动场次\": \"2/3\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（11.0/12.0）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 11.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"首轮预算12万-活动3场\", \"首轮：B相对A删除\": [\"首轮30天 R3 区域医院演示→C09（3.0万）\", \"首轮30天 R3 区域医院演示→C11（3.0万）\"], \"首轮：B相对A新增\": [\"无\"], \"后续60天：B相对A删除\": [\"无\"], \"后续60天：B相对A新增\": [\"后续60天 R3 区域医院演示→C09（3.0万）\", \"后续60天 R3 区域医院演示→C11（3.0万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/2.4万\", \"大型医院·后续：3次/12.0万 → 3次/12.0万\", \"区域医院·首轮：4次/10.8万 → 2次/4.8万\", \"区域医院·后续：1次/1.8万 → 3次/7.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 11（-6）\", \"首轮人天：24 → 16（-8）\", \"首轮活动场次：4 → 2（-2）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 4\", \"后续60天动作数：6 → 8\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（11.0/12.0）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n**首轮投向会发生明显变化**。预算从18万砍到12万、活动从4场减到3场后：\n\n### 被删除的动作（首轮）\n- **R3 区域医院演示→C09**（3.0万）\n- **R3 区域医院演示→C11**（3.0万）\n\n这两个动作被推迟到后续60天执行。\n\n### 关键数字变化\n- 首轮花费：17万 → 11万（减少6万）\n- 首轮人天：24 → 16（减少8人天）\n- 首轮活动场次：4 → 2（减少2场）\n- 首轮动作数：6 → 4\n\n### 客群投入变化\n- **区域医院受影响最大**：首轮从4次/10.8万降至2次/4.8万，但后续60天从1次/1.8万增至3次/7.8万\n- 大型医院和连锁机构的首轮投入保持不变\n\n### 先砍哪个动作？\n系统优先砍掉的是**区域医院的演示动作（R3）**，具体是C09和C11两家区域医院的演示。这说明在资源紧张时，系统认为：\n1. 保留大院深度评估（R2）和连锁总部说明会（R5）优先级更高\n2. 区域医院演示可以延后到后续阶段\n\n### 瓶颈变化\n基准方案有5个瓶颈（预算、人天、活动场次、深度评估/培训），新方案只剩3个瓶颈，人天和活动场次不再是限制因素。",
+   "scenarios": [
+    {
+     "limits": {
+      "FIRST": {
+       "budget_wan": 12.0,
+       "event_cap": 3
+      }
+     }
+    }
+   ],
+   "latency_s": 15.8,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "limits": {
+         "FIRST": {
+          "budget_wan": 12.0,
+          "event_cap": 3
+         }
+        }
+       }
+      ]
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A01",
+   "topic": "评委问1：砍预算与场次",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "首轮预算12万活动3场",
+      "changes": {
+       "limits": {
+        "FIRST": {
+         "budget_wan": 12.0,
+         "event_cap": 3
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"首轮30天预算(万元)改为 12.0\", \"首轮30天活动上限改为 3\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 4, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：2个动作/4.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 8, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：3个动作/7.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"11.0/12.0\", \"人天\": \"16.0/24.0\", \"活动场次\": \"2/3\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（11.0/12.0）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 11.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"首轮预算12万活动3场\", \"首轮：B相对A删除\": [\"首轮30天 R3 区域医院演示→C09（3.0万）\", \"首轮30天 R3 区域医院演示→C11（3.0万）\"], \"首轮：B相对A新增\": [\"无\"], \"后续60天：B相对A删除\": [\"无\"], \"后续60天：B相对A新增\": [\"后续60天 R3 区域医院演示→C09（3.0万）\", \"后续60天 R3 区域医院演示→C11（3.0万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/2.4万\", \"大型医院·后续：3次/12.0万 → 3次/12.0万\", \"区域医院·首轮：4次/10.8万 → 2次/4.8万\", \"区域医院·后续：1次/1.8万 → 3次/7.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 11（-6）\", \"首轮人天：24 → 16（-8）\", \"首轮活动场次：4 → 2（-2）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 4\", \"后续60天动作数：6 → 8\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（11.0/12.0）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n**首轮投向会变，主要砍掉区域医院的2场演示活动。**\n\n### 具体变化\n\n**被删除的首轮动作（2个）：**\n- R3 区域医院演示 → C09 甲市区域医院（3.0万）\n- R3 区域医院演示 → C11 乙市区域医院（3.0万）\n\n**新增动作：无**\n\n### 客群投入变化\n\n| 客群 | 首轮动作数/花费 | 变化 |\n|------|----------------|------|\n| 大型医院 | 1次/2.4万 → 1次/2.4万 | 不变 |\n| **区域医院** | **4次/10.8万 → 2次/4.8万** | **大幅减少** |\n| 连锁机构 | 1次/3.8万 → 1次/3.8万 | 不变 |\n\n### 关键数字变化\n\n- 首轮花费：17万 → 11万（-6万）\n- 首轮活动场次：4场 → 2场（-2场）\n- 首轮人天：24 → 16（-8）\n- 后续60天动作从6个增加到8个（被推迟的2场区域医院演示移到后续）\n\n### 先砍哪个动作？\n\n系统优先砍掉的是**区域医院的2场演示活动（R3→C09、R3→C11）**，原因是：\n1. 这两个动作在基准方案中占用了较多预算（各3.0万）和场次\n2. 保留的动作优先级更高：大院深度评估（R2）、区域医院已约定的演示和培训（R3/R4→C10）、连锁总部说明会（R5）\n\n注意：虽然活动上限改为3场，但实际首轮只用了2场，因为预算约束更紧（11万/12万），且深度评估/培训已达上限2/2。",
+   "scenarios": [
+    {
+     "limits": {
+      "FIRST": {
+       "budget_wan": 12.0,
+       "event_cap": 3
+      }
+     }
+    }
+   ],
+   "latency_s": 14.7,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "limits": {
+         "FIRST": {
+          "budget_wan": 12.0,
+          "event_cap": 3
+         }
+        }
+       }
+      ]
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A02",
+   "topic": "评委问2：C03 被当成采购意向",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C03"
+     }
+    },
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    },
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C03"
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_customer",
+     "content": "{\"error\": \"'claim_type'\"}"
+    },
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 6, \"未指派负责人数\": 6, \"涉及客户数\": 6, \"明细\": [{\"customer_id\": \"C01\", \"question\": \"确认：采购协调权在设备科还是信息科\", \"ask_role\": \"设备科主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C02\", \"question\": \"确认：是否进入明年预算\", \"ask_role\": \"科室主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C03\", \"question\": \"确认：有无采购意向\", \"ask_role\": \"对接销售\", \"owner\": \"未指派\"}, {\"customer_id\": \"C09\", \"question\": \"确认：培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"未指派\"}, {\"customer_id\": \"C11\", \"question\": \"确认：院内由谁拍板\", \"ask_role\": \"对接科室\", \"owner\": \"未指派\"}, {\"customer_id\": \"C15\", \"question\": \"确认：总部采购流程\", \"ask_role\": \"总部对接人\", \"owner\": \"未指派\"}]}"
+    },
+    {
+     "name": "get_customer",
+     "content": "{\"profile\": {\"customer_id\": \"C03\", \"segment_id\": \"E01\", \"engagement\": \"INTENT\", \"engagement_label\": \"仅意向\", \"purchase\": \"PENDING\", \"purchase_label\": \"待核\", \"need\": \"NONE\", \"need_label\": \"无\", \"risk\": false, \"stale\": false, \"source_type\": \"销售周报\", \"score\": 0.282, \"breakdown\": [\"推进「仅意向」0.5\", \"来源「销售周报」×0.6\", \"距今12天 ×0.940\"], \"pending_items\": [\"有无采购意向\"], \"needs_review_count\": 0, \"draft_count\": 0, \"name\": \"乙市大型医院\", \"city\": \"乙市\", \"status\": \"只看演示\", \"excluded\": false}, \"基准方案中的安排\": [\"基准方案未给该客户安排任何动作\"], \"被门槛挡住的动作\": [\"R2：深度项要求推进等级≥已约定，当前为仅意向\"], \"evidence\": [{\"claim_type\": \"ENGAGEMENT\", \"level\": \"INTENT\", \"signal\": \"愿意看演示\", \"quote\": \"愿意看演示\", \"source_type\": \"销售周报\", \"source_date\": \"2026-11-08\", \"status\": \"CONFIRMED\", \"pending_item\": \"\", \"ai_reason\": \"只表示愿意看，未约定时间；来源为二手周报\"}, {\"claim_type\": \"PURCHASE\", \"level\": \"PENDING\", \"signal\": \"未谈采购\", \"quote\": \"未谈采购\", \"source_type\": \"销售周报\", \"source_date\": \"2026-11-08\", \"status\": \"CONFIRMED\", \"pending_item\": \"有无采购意向\", \"ai_reason\": \"原文明确未谈采购，不能视为采购意向\"}], \"tasks\": [{\"question\": \"确认：有无采购意向\", \"ask_role\": \"对接销售\", \"status\": \"TODO\"}]}"
+    }
+   ],
+   "answer": "## 结论\n\n系统对 C03 这类\"只愿看演示、没谈采购\"的客户，通过以下方式标出待核假设并指定核实人：\n\n### 1. **证据台账中的标记**\n- **采购意向等级**：`PENDING`（待核），标签显示为\"待核\"\n- **推进等级**：`INTENT`（仅意向），标签显示为\"仅意向\"\n- **证据记录**：明确标注 `claim_type: \"PURCHASE\"`，`level: \"PENDING\"`，`signal: \"未谈采购\"`\n- **AI 判断理由**：\"原文明确未谈采购，不能视为采购意向\"\n\n### 2. **待核事项列表**\n在 `list_pending_verifications` 中，C03 有一条待核任务：\n- **问题**：\"确认：有无采购意向\"\n- **核实对象**：**对接销售**（ask_role）\n- **状态**：TODO（未完成）\n\n### 3. **方案安排限制**\n- 基准方案中**未给 C03 安排任何动作**\n- 被门槛挡住的动作：R2（深度项要求推进等级≥已约定，当前为仅意向）\n\n### 4. **关键机制**\n系统将\"愿意看演示\"识别为临床兴趣（ENGAGEMENT = INTENT），但将\"未谈采购\"明确标记为采购意向待核（PURCHASE = PENDING），并在待核事项中指派**对接销售**去核实真实采购意向，而不是设备科或科室主任。\n\n这符合医疗器械采购常识：销售需要进一步接触客户，确认是否有真实的采购预算和流程启动，而非仅凭临床兴趣就当作采购机会。",
+   "scenarios": [],
+   "latency_s": 12.3,
+   "score": {
+    "passed": false,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": false,
+      "numbers": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A02",
+   "topic": "评委问2：C03 被当成采购意向",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C03"
+     }
+    },
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_customer",
+     "content": "{\"error\": \"'claim_type'\"}"
+    },
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 6, \"未指派负责人数\": 6, \"涉及客户数\": 6, \"明细\": [{\"customer_id\": \"C01\", \"question\": \"确认：采购协调权在设备科还是信息科\", \"ask_role\": \"设备科主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C02\", \"question\": \"确认：是否进入明年预算\", \"ask_role\": \"科室主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C03\", \"question\": \"确认：有无采购意向\", \"ask_role\": \"对接销售\", \"owner\": \"未指派\"}, {\"customer_id\": \"C09\", \"question\": \"确认：培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"未指派\"}, {\"customer_id\": \"C11\", \"question\": \"确认：院内由谁拍板\", \"ask_role\": \"对接科室\", \"owner\": \"未指派\"}, {\"customer_id\": \"C15\", \"question\": \"确认：总部采购流程\", \"ask_role\": \"总部对接人\", \"owner\": \"未指派\"}]}"
+    }
+   ],
+   "answer": "根据系统返回结果，我来回答您的问题：\n\n## 系统如何标记 C03 的待核假设\n\n**C03 在待核事项中明确显示：**\n- **待核问题**：\"确认：有无采购意向\"\n- **核实对象**：对接销售\n- **负责人状态**：未指派\n\n## 关键说明\n\n1. **系统已识别为待核假设**：C03 出现在 `list_pending_verifications` 列表中，说明系统已经将其标记为需要进一步核实的客户。\n\n2. **交给谁核实**：系统建议由 **\"对接销售\"** 去核实，因为这是销售与客户直接接触获取的信息，需要销售人员向客户本人或相关决策人确认真实的采购意向。\n\n3. **当前状态**：该任务目前 **\"未指派\"** 负责人，需要区域总经理或销售主管指定具体的销售人员去完成这项核实工作。\n\n## 建议操作\n\n如果将 C03 排进首轮方案前，应该：\n- 先指派具体的销售人员去核实 C03 的真实采购意向\n- 等待核实结果（VERIFIED/COMMITTED/INTENT/PENDING/NONE）后再决定是否纳入首轮资源投入\n- 避免仅凭\"愿意看演示\"就当作采购意向投入宝贵的人天和预算资源",
+   "scenarios": [],
+   "latency_s": 10.8,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A03",
+   "topic": "评委问3：第30天加码止损的价值",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "get_scenario",
+     "args": {
+      "scenario_id": 1
+     }
+    },
+    {
+     "name": "list_opportunities",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "get_scenario",
+     "content": "{\"id\": 1, \"name\": \"基准方案\", \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "list_opportunities",
+     "content": "{\"说明\": \"score 是机会分，仅用于内部排序，不是金额或概率\", \"客户数\": 19, \"客户\": [{\"customer_id\": \"C01\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.92, \"pending_items\": [\"采购协调权在设备科还是信息科\"], \"excluded\": false}, {\"customer_id\": \"C02\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.93, \"pending_items\": [\"是否进入明年预算\"], \"excluded\": false}, {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.282, \"pending_items\": [\"有无采购意向\"], \"excluded\": false}, {\"customer_id\": \"C04\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.95, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C05\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.48, \"pending_items\": [\"联系人是谁\"], \"excluded\": false}, {\"customer_id\": \"C06\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"待核\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.068, \"pending_items\": [\"是否有使用场景\"], \"excluded\": false}, {\"customer_id\": \"C07\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}, {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": true, \"score\": 0.0, \"pending_items\": [\"试用何时结束\"], \"excluded\": false}, {\"customer_id\": \"C09\", \"name\": \"甲市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.11, \"pending_items\": [\"培训场地是否就绪\"], \"excluded\": false}, {\"customer_id\": \"C10\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.122, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C11\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.907, \"pending_items\": [\"院内由谁拍板\"], \"excluded\": false}, {\"customer_id\": \"C12\", \"name\": \"丙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.668, \"pending_items\": [\"下月能否约演示\"], \"excluded\": false}, {\"customer_id\": \"C13\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"仅意向\", \"risk\": false, \"score\": 0.582, \"pending_items\": [\"需求是否属于本产品范围\"], \"excluded\": false}, {\"customer_id\": \"C14\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.686, \"pending_items\": [\"培训时长能否压缩\"], \"excluded\": false}, {\"customer_id\": \"C15\", \"name\": \"连锁总部\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.915, \"pending_items\": [\"总部采购流程\"], \"excluded\": false}, {\"customer_id\": \"C16\", \"name\": \"甲市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.846, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C17\", \"name\": \"乙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.855, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C18\", \"name\": \"丙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.384, \"pending_items\": [\"是否需要总部授权\"], \"excluded\": false}, {\"customer_id\": \"C19\", \"name\": \"丁市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}]}"
+    }
+   ],
+   "answer": "现在我可以回答这个问题了。系统相比市场、销售各说各话的核心优势在于：**用统一的证据等级和资源约束，把主观判断转化为可验证的客观事实**。\n\n---\n\n## 结论：系统的核心优势是\"统一语言 + 资源硬约束 + 待核事项透明化\"\n\n### 1. **用证据等级替代\"我觉得能成\"**\n\n当前基准方案中，6个首轮动作覆盖的客户状态非常清晰：\n\n| 客户 | 推进状态 | 采购资格 | 待核事项 |\n|------|---------|---------|---------|\n| C04 乙市大型医院 | 已约定 | **无** | 培训人选 |\n| C09 甲市区域医院 | 已约定 | **无** | 培训场地是否就绪 |\n| C10 乙市区域医院 | 已约定 | **无** | 培训人选 |\n| C11 乙市区域医院 | 已约定 | **无** | 院内由谁拍板 |\n| C15 连锁总部 | 已约定 | **待核** | 总部采购流程 |\n\n- **销售可能说**：\"C04主任很感兴趣，肯定能进。\"\n- **系统显示**：推进是\"已约定\"（说明有下一步动作），但采购资格是\"无\"，且有待核事项\"培训人选\"。这意味着临床兴趣不等于采购权，需要核实设备科或院办态度。\n\n- **市场可能说**：\"连锁总部已经同意沟通，机会很大。\"\n- **系统显示**：采购资格是\"待核\"，待核事项是\"总部采购流程\"。这说明总部是否集采、门店是否有独立预算都未确认，不能直接按成交预期投入资源。\n\n### 2. **资源硬约束防止\"都想做、都做不好\"**\n\n基准方案首轮30天的资源占用：\n- **预算**：17.0/18.0 万元（剩余1万）\n- **人天**：24.0/24.0 人天（**已满**）\n- **活动场次**：4/4 场（**已满**）\n- **深度评估/培训**：2/2 次（**已满**）\n\n瓶颈明确列出：**首轮30天的预算、人天、活动场次、深度评估/培训全部触顶**。\n\n- **如果销售说**：\"再加一场大院工作坊吧，C02很有希望。\"\n- **系统会告诉您**：首轮人天和活动场次已满，要加就必须减掉其他动作，或者创建新场景看代价。不能凭感觉\"挤一挤\"。\n\n### 3. **待核事项清单化，第30天决策有依据**\n\n系统列出了每个客户的 `pending_items`（待核事项），例如：\n- C01/C02：**采购协调权在设备科还是信息科**、**是否进入明年预算**\n- C15：**总部采购流程**\n- C09/C10/C11：**培训场地/人选/拍板人**\n\n第30天决定加码还是止损时，您可以：\n1. **检查这些待核事项是否已核实**——如果还没核实，继续投入就是赌运气。\n2. **对比不同场景**——比如\"如果砍掉采购资格为'无'的客户，能释放多少资源给高潜力客户\"，用 `create_scenario` + `compare_scenarios` 量化代价。\n\n### 4. **避免\"竞品试用期切换概率低\"这类常识被忽视**\n\n例如 C08 丁市大型医院：\n- 推进状态：**无**\n- 风险标记：**true**\n- 待核事项：**试用何时结束**\n\n系统标记了风险，提醒总经理：这家医院可能有竞品在试用，试用期内切换概率低，不应优先投入资源。销售如果只说\"科主任认识我们\"，系统会用风险标记和待核事项拉回理性判断。\n\n---\n\n## 总结\n\n| 维度 | 市场/销售各说各话 | 系统提供的方式 |\n|------|------------------|--------------|\n| **判断依据** | \"我觉得\"\"客户说\" | 证据台账（原文引用、等级、来源） |\n| **资源分配** | \"尽量安排\"\"挤一挤\" | 硬约束（预算、人天、场次上限），超了就不可行 |\n| **风险提示** | 口头提醒，易被忽略 | 风险标记 + 待核事项清单 |\n| **决策支持** | 经验判断 | 创建场景对比，量化\"加码/止损\"的资源代价 |\n\n**第30天决策时，系统让您基于\"哪些待核事项已核实、哪些资源瓶颈可突破、哪些客户证据等级足够\"来做选择，而不是听各方汇报后凭感觉拍板。**",
+   "scenarios": [],
+   "latency_s": 26.0,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools_any": {
+      "ok": true
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A03",
+   "topic": "评委问3：第30天加码止损的价值",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "get_scenario",
+     "args": {
+      "scenario_id": 1
+     }
+    },
+    {
+     "name": "list_opportunities",
+     "args": {}
+    },
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "get_scenario",
+     "content": "{\"id\": 1, \"name\": \"基准方案\", \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "list_opportunities",
+     "content": "{\"说明\": \"score 是机会分，仅用于内部排序，不是金额或概率\", \"客户数\": 19, \"客户\": [{\"customer_id\": \"C01\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.92, \"pending_items\": [\"采购协调权在设备科还是信息科\"], \"excluded\": false}, {\"customer_id\": \"C02\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.93, \"pending_items\": [\"是否进入明年预算\"], \"excluded\": false}, {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.282, \"pending_items\": [\"有无采购意向\"], \"excluded\": false}, {\"customer_id\": \"C04\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.95, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C05\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.48, \"pending_items\": [\"联系人是谁\"], \"excluded\": false}, {\"customer_id\": \"C06\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"待核\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.068, \"pending_items\": [\"是否有使用场景\"], \"excluded\": false}, {\"customer_id\": \"C07\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}, {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": true, \"score\": 0.0, \"pending_items\": [\"试用何时结束\"], \"excluded\": false}, {\"customer_id\": \"C09\", \"name\": \"甲市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.11, \"pending_items\": [\"培训场地是否就绪\"], \"excluded\": false}, {\"customer_id\": \"C10\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.122, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C11\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.907, \"pending_items\": [\"院内由谁拍板\"], \"excluded\": false}, {\"customer_id\": \"C12\", \"name\": \"丙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.668, \"pending_items\": [\"下月能否约演示\"], \"excluded\": false}, {\"customer_id\": \"C13\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"仅意向\", \"risk\": false, \"score\": 0.582, \"pending_items\": [\"需求是否属于本产品范围\"], \"excluded\": false}, {\"customer_id\": \"C14\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.686, \"pending_items\": [\"培训时长能否压缩\"], \"excluded\": false}, {\"customer_id\": \"C15\", \"name\": \"连锁总部\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.915, \"pending_items\": [\"总部采购流程\"], \"excluded\": false}, {\"customer_id\": \"C16\", \"name\": \"甲市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.846, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C17\", \"name\": \"乙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.855, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C18\", \"name\": \"丙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.384, \"pending_items\": [\"是否需要总部授权\"], \"excluded\": false}, {\"customer_id\": \"C19\", \"name\": \"丁市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}]}"
+    },
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 6, \"未指派负责人数\": 6, \"涉及客户数\": 6, \"明细\": [{\"customer_id\": \"C01\", \"question\": \"确认：采购协调权在设备科还是信息科\", \"ask_role\": \"设备科主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C02\", \"question\": \"确认：是否进入明年预算\", \"ask_role\": \"科室主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C03\", \"question\": \"确认：有无采购意向\", \"ask_role\": \"对接销售\", \"owner\": \"未指派\"}, {\"customer_id\": \"C09\", \"question\": \"确认：培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"未指派\"}, {\"customer_id\": \"C11\", \"question\": \"确认：院内由谁拍板\", \"ask_role\": \"对接科室\", \"owner\": \"未指派\"}, {\"customer_id\": \"C15\", \"question\": \"确认：总部采购流程\", \"ask_role\": \"总部对接人\", \"owner\": \"未指派\"}]}"
+    }
+   ],
+   "answer": "基于以上数据，我可以回答这个问题了。系统相比市场、销售各说各话的核心优势在于：**用统一的资源约束和客观证据等级替代主观判断，让第30天的加码/止损决策有明确的数字依据**。\n\n---\n\n## 结论：系统提供统一、客观的决策框架\n\n### 1. **资源硬约束透明化**\n基准方案显示首轮30天存在4个瓶颈：\n- 预算：17.0/18.0万元（剩余1万）\n- 人天：24.0/24.0（已用满）\n- 活动场次：4/4（已用满）\n- 深度评估/培训：2/2（已用满）\n\n这意味着**任何加码动作都必须先释放资源或调整上限**，不能靠\"感觉还能塞一个\"。销售和市场的口头承诺在资源耗尽时自动失效。\n\n### 2. **客户证据等级统一，不依赖个人印象**\n系统明确区分三类推进状态：\n- **\"已约定\"**：如C09、C10、C11等6家区域医院，有明确演示/培训安排\n- **\"待核\"**：如C01采购协调权未确认、C02是否进明年预算未确认、C15总部采购流程未确认\n- **\"仅意向\"/\"无\"**：如C03、C05、C06等，证据不足\n\n当前方案中，**首轮投入的6个动作全部指向\"已约定\"客户**（除C15采购资格待核外），避免了把资源浪费在仅有口头兴趣的客户上。\n\n### 3. **待核事项明确责任人和问题**\n系统列出6项未完成核实任务，每项都指明\"该问谁\"：\n- C01：问设备科主任确认采购协调权\n- C02：问科室主任确认是否进明年预算\n- C15：问总部对接人确认采购流程\n\n这避免了销售说\"客户很感兴趣\"但没人去核实关键采购条件的问题。\n\n### 4. **方案可量化对比**\n如果总经理想测试\"加码\"（如增加预算到20万）或\"止损\"（如排除某类客群），可以创建新场景并与基准方案对比，系统会给出：\n- 被删除/新增的动作清单\n- 各客群投入变化\n- 瓶颈变化\n\n而不是靠销售说\"我觉得能多做一个\"或市场说\"这个品牌曝光很重要\"这类无法量化的说法。\n\n### 5. **当前方案的客观局限**\n基准方案虽然覆盖了三类客群，但：\n- 大型医院仅1个动作（R2深度评估→C04），且C04采购资格为\"无\"\n- 区域医院占用了4个动作中的3个演示+1个培训，但C09/C10/C11采购资格均为\"无\"\n- 连锁机构仅1个动作（R5→C15），采购资格\"待核\"\n\n这说明**当前方案更多是在验证需求，而非锁定采购**。第30天决定加码前，必须先完成6项待核任务，否则加码只是扩大不确定性。\n\n---\n\n**总结**：系统用资源上限、证据等级、待核事项三套客观标准，替代了市场和销售的主观判断。第30天的决策不再是谁声音大听谁的，而是看：资源是否还有余量、客户证据是否从\"意向\"升级到\"已约定\"、待核事项是否已关闭。",
+   "scenarios": [],
+   "latency_s": 22.7,
+   "score": {
+    "passed": false,
+    "checks": {
+     "tools_any": {
+      "ok": true
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": false,
+      "numbers": [
+       "20"
+      ],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A04",
+   "topic": "关闭探索覆盖",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "不要求每类客群覆盖",
+      "changes": {
+       "settings": {
+        "explore_each_segment": false
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"days\": 90, \"person_days_cap\": null, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"days\": 30, \"person_days_cap\": 24.0, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"设置 explore_each_segment=False\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/4.8万\", \"区域医院：5个动作/12.6万\", \"连锁机构：0个动作/0万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/9.6万\", \"区域医院：0个动作/0万\", \"连锁机构：3个动作/9.0万\"], \"首轮占用\": {\"预算(万元)\": \"17.4/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.4/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.4, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"不要求每类客群覆盖\", \"首轮：B相对A删除\": [\"首轮30天 R2 大院深度评估→C04（2.4万）\", \"首轮30天 R5 连锁总部说明会→C15（3.8万）\"], \"首轮：B相对A新增\": [\"首轮30天 R1 大院工作坊→C04（4.8万）\", \"首轮30天 R4 区域医院培训→C09（1.8万）\"], \"后续60天：B相对A删除\": [\"后续60天 R1 大院工作坊→C04（4.8万）\", \"后续60天 R4 区域医院培训→C09（1.8万）\"], \"后续60天：B相对A新增\": [\"后续60天 R2 大院深度评估→C04（2.4万）\", \"后续60天 R5 连锁总部说明会→C15（3.8万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/4.8万\", \"大型医院·后续：3次/12.0万 → 3次/9.6万\", \"区域医院·首轮：4次/10.8万 → 5次/12.6万\", \"区域医院·后续：1次/1.8万 → 0次/0万\", \"连锁机构·首轮：1次/3.8万 → 0次/0万\", \"连锁机构·后续：2次/5.2万 → 3次/9.0万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 17.4（+0.4）\", \"首轮人天：24 → 24（不变）\", \"首轮活动场次：4 → 4（不变）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 6\", \"后续60天动作数：6 → 6\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（17.4/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n如果不要求每类客群都覆盖，首轮方案会**放弃连锁机构**，将资源集中到大型医院和区域医院。\n\n### 与基准方案相比的变化：\n\n**首轮删除的动作：**\n- R2 大院深度评估 → C04（2.4万）\n- R5 连锁总部说明会 → C15（3.8万）\n\n**首轮新增的动作：**\n- R1 大院工作坊 → C04（4.8万）\n- R4 区域医院培训 → C09（1.8万）\n\n### 客群投入变化：\n\n| 客群 | 首轮动作数/花费变化 | 后续60天动作数/花费变化 |\n|------|-------------------|------------------------|\n| 大型医院 | 1次/2.4万 → 1次/4.8万 | 3次/12.0万 → 3次/9.6万 |\n| 区域医院 | 4次/10.8万 → 5次/12.6万 | 1次/1.8万 → 0次/0万 |\n| **连锁机构** | **1次/3.8万 → 0次/0万** | **2次/5.2万 → 3次/9.0万** |\n\n### 关键数字：\n- 首轮花费：17万 → 17.4万（+0.4万）\n- 首轮动作数：6个（不变）\n- 90天花费：36万（不变）\n\n**核心差异**：连锁机构从首轮完全撤出，推迟到后续60天；区域医院在首轮增加1个培训动作；大型医院首轮用工作坊替代了深度评估。",
+   "scenarios": [
+    {
+     "settings": {
+      "explore_each_segment": false
+     }
+    }
+   ],
+   "latency_s": 14.1,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "settings": {
+         "explore_each_segment": false
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A04",
+   "topic": "关闭探索覆盖",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "不要求每类客群覆盖",
+      "changes": {
+       "settings": {
+        "explore_each_segment": false
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"days\": 90, \"person_days_cap\": null, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"days\": 30, \"person_days_cap\": 24.0, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"设置 explore_each_segment=False\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/4.8万\", \"区域医院：5个动作/12.6万\", \"连锁机构：0个动作/0万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/9.6万\", \"区域医院：0个动作/0万\", \"连锁机构：3个动作/9.0万\"], \"首轮占用\": {\"预算(万元)\": \"17.4/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.4/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.4, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"不要求每类客群覆盖\", \"首轮：B相对A删除\": [\"首轮30天 R2 大院深度评估→C04（2.4万）\", \"首轮30天 R5 连锁总部说明会→C15（3.8万）\"], \"首轮：B相对A新增\": [\"首轮30天 R1 大院工作坊→C04（4.8万）\", \"首轮30天 R4 区域医院培训→C09（1.8万）\"], \"后续60天：B相对A删除\": [\"后续60天 R1 大院工作坊→C04（4.8万）\", \"后续60天 R4 区域医院培训→C09（1.8万）\"], \"后续60天：B相对A新增\": [\"后续60天 R2 大院深度评估→C04（2.4万）\", \"后续60天 R5 连锁总部说明会→C15（3.8万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/4.8万\", \"大型医院·后续：3次/12.0万 → 3次/9.6万\", \"区域医院·首轮：4次/10.8万 → 5次/12.6万\", \"区域医院·后续：1次/1.8万 → 0次/0万\", \"连锁机构·首轮：1次/3.8万 → 0次/0万\", \"连锁机构·后续：2次/5.2万 → 3次/9.0万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 17.4（+0.4）\", \"首轮人天：24 → 24（不变）\", \"首轮活动场次：4 → 4（不变）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 6\", \"后续60天动作数：6 → 6\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（17.4/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n**不要求每类客群都覆盖时，首轮方案变化不大，但连锁机构被完全放弃。**\n\n### 和基准方案相比少了什么：\n\n**首轮删除的动作：**\n- R2 大院深度评估 → C04（2.4万）\n- R5 连锁总部说明会 → C15（3.8万）\n\n**这意味着：**\n- **连锁机构在首轮完全没有投入**（从1个动作/3.8万变为0）\n- 大型医院少了一次深度评估\n\n### 新增了什么：\n\n**首轮新增的动作：**\n- R1 大院工作坊 → C04（4.8万）\n- R4 区域医院培训 → C09（1.8万）\n\n### 关键变化：\n\n- **连锁机构首轮投入从3.8万降为0**，全部推迟到后续60天\n- **区域医院首轮投入增加**：从4次/10.8万增加到5次/12.6万\n- **大型医院首轮预算增加**：从2.4万增加到4.8万（用工作坊替代了深度评估）\n\n### 资源占用对比：\n\n- 首轮花费：17万 → 17.4万（+0.4万）\n- 首轮人天、活动场次、深度评估次数均不变\n- 90天总花费均为36万，无变化\n\n**核心差异**：系统不再强制首轮覆盖连锁机构，将连锁总部的说明会和门店培训全部推迟到后续阶段，把首轮资源集中投向大型医院和区域医院。",
+   "scenarios": [
+    {
+     "settings": {
+      "explore_each_segment": false
+     }
+    }
+   ],
+   "latency_s": 12.9,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "settings": {
+         "explore_each_segment": false
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A05",
+   "topic": "人天收紧",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "首轮人天20个",
+      "changes": {
+       "limits": {
+        "FIRST": {
+         "person_days_cap": 20
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"首轮30天人天改为 20\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 5, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：3个动作/7.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 7, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：2个动作/4.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"14.0/18.0\", \"人天\": \"20.0/20\", \"活动场次\": \"3/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·人天（20.0/20）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 14.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"首轮人天20个\", \"首轮：B相对A删除\": [\"首轮30天 R3 区域医院演示→C11（3.0万）\"], \"首轮：B相对A新增\": [\"无\"], \"后续60天：B相对A删除\": [\"无\"], \"后续60天：B相对A新增\": [\"后续60天 R3 区域医院演示→C11（3.0万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/2.4万\", \"大型医院·后续：3次/12.0万 → 3次/12.0万\", \"区域医院·首轮：4次/10.8万 → 3次/7.8万\", \"区域医院·后续：1次/1.8万 → 2次/4.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 14（-3）\", \"首轮人天：24 → 20（-4）\", \"首轮活动场次：4 → 3（-1）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 5\", \"后续60天动作数：6 → 7\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·人天（20.0/20）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n将首轮人天从24个降至20个后，方案调整如下：\n\n### 主要变化\n- **删除动作**：首轮30天取消了\"R3 区域医院演示→C11乙市区域医院\"（3.0万）\n- **新增动作**：该动作被移至后续60天执行\n- **首轮动作数**：从6个减至5个\n\n### 资源占用变化\n- **首轮花费**：从17万降至14万（减少3万）\n- **首轮人天**：从24降至20（减少4个）\n- **首轮活动场次**：从4场减至3场\n- **90天总花费和人天不变**：仍为36万和51人天\n\n### 客群投入调整\n- **区域医院**：首轮从4次/10.8万降至3次/7.8万，但后续从1次/1.8万增至2次/4.8万\n- **大型医院和连锁机构**：首轮投入不变\n\n### 瓶颈变化\n- **基准方案瓶颈**：预算、人天、活动场次、深度评估/培训均达上限\n- **调整后瓶颈**：人天和深度评估/培训仍达上限，但预算和活动场次不再紧张\n\n**建议**：C11乙市区域医院的演示推迟到后续60天执行，不影响整体推进节奏。",
+   "scenarios": [
+    {
+     "limits": {
+      "FIRST": {
+       "person_days_cap": 20
+      }
+     }
+    }
+   ],
+   "latency_s": 12.7,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "limits": {
+         "FIRST": {
+          "person_days_cap": 20
+         }
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A05",
+   "topic": "人天收紧",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "首轮人天20个",
+      "changes": {
+       "limits": {
+        "FIRST": {
+         "person_days_cap": 20
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"首轮30天人天改为 20\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 5, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：3个动作/7.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 7, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：2个动作/4.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"14.0/18.0\", \"人天\": \"20.0/20\", \"活动场次\": \"3/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·人天（20.0/20）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 14.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"首轮人天20个\", \"首轮：B相对A删除\": [\"首轮30天 R3 区域医院演示→C11（3.0万）\"], \"首轮：B相对A新增\": [\"无\"], \"后续60天：B相对A删除\": [\"无\"], \"后续60天：B相对A新增\": [\"后续60天 R3 区域医院演示→C11（3.0万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/2.4万\", \"大型医院·后续：3次/12.0万 → 3次/12.0万\", \"区域医院·首轮：4次/10.8万 → 3次/7.8万\", \"区域医院·后续：1次/1.8万 → 2次/4.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 14（-3）\", \"首轮人天：24 → 20（-4）\", \"首轮活动场次：4 → 3（-1）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 5\", \"后续60天动作数：6 → 7\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·人天（20.0/20）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n将首轮人天从24个降至20个后，方案调整如下：\n\n### 主要变化\n- **删除动作**：首轮30天删除了\"R3 区域医院演示→C11（3.0万）\"\n- **新增动作**：该动作被移至后续60天执行\n- **首轮动作数**：从6个减至5个\n\n### 资源占用变化\n- **首轮花费**：从17万降至14万（减少3万）\n- **首轮人天**：从24降至20（刚好用满上限）\n- **首轮活动场次**：从4场减至3场\n- **90天总花费和人天不变**：仍为36万和51人天\n\n### 客群投入调整\n- **区域医院**：首轮从4次/10.8万减至3次/7.8万，但后续从1次/1.8万增至2次/4.8万\n- **大型医院和连锁机构**：首轮投入不变\n\n### 瓶颈变化\n基准方案的瓶颈包括预算、人天、活动场次和深度评估/培训；调整后**预算不再是瓶颈**，但人天和深度评估/培训仍是限制因素。\n\n**建议**：如果必须控制在20人天，可以接受将C11的演示推迟到后续阶段执行，这样能确保首轮聚焦在已约定推进的客户上。",
+   "scenarios": [
+    {
+     "limits": {
+      "FIRST": {
+       "person_days_cap": 20
+      }
+     }
+    }
+   ],
+   "latency_s": 12.5,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "limits": {
+         "FIRST": {
+          "person_days_cap": 20
+         }
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A06",
+   "topic": "动作成本变化",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "get_scenario",
+     "args": {
+      "scenario_id": 1
+     }
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "区域医院演示成本涨到4万",
+      "changes": {
+       "actions": {
+        "R3": {
+         "unit_cost_wan": 4.0
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"days\": 90, \"person_days_cap\": null, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"days\": 30, \"person_days_cap\": 24.0, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "get_scenario",
+     "content": "{\"id\": 1, \"name\": \"基准方案\", \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"R3单次成本改为 4.0\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（4.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（4.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 5, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：3个动作/9.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C11 乙市区域医院（4.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 7, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：2个动作/5.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"16.0/18.0\", \"人天\": \"20.0/24.0\", \"活动场次\": \"3/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"39.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 16.0, \"90天花费(万)\": 39.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"区域医院演示成本涨到4万\", \"首轮：B相对A删除\": [\"首轮30天 R3 区域医院演示→C11（3.0万）\"], \"首轮：B相对A新增\": [\"无\"], \"后续60天：B相对A删除\": [\"无\"], \"后续60天：B相对A新增\": [\"后续60天 R3 区域医院演示→C11（4.0万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/2.4万\", \"大型医院·后续：3次/12.0万 → 3次/12.0万\", \"区域医院·首轮：4次/10.8万 → 3次/9.8万\", \"区域医院·后续：1次/1.8万 → 2次/5.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 16（-1）\", \"首轮人天：24 → 20（-4）\", \"首轮活动场次：4 → 3（-1）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 39（+3）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 5\", \"后续60天动作数：6 → 7\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n如果区域医院演示的单次成本从3.0万涨到4.0万，**首轮只会做2场区域医院演示**（基准方案是3场）。\n\n具体变化：\n- **删除的动作**：首轮30天中，针对C11乙市区域医院的演示被取消（原成本3.0万）\n- **保留的动作**：针对C09甲市区域医院和C10乙市区域医院的2场演示仍在首轮执行（但单次成本变为4.0万）\n- **调整策略**：C11的演示被推迟到后续60天进行\n\n关键数字变化：\n- 首轮动作数：6 → 5（减少1个）\n- 首轮活动场次：4 → 3（减少1场）\n- 首轮花费：17万 → 16万（节省1万）\n- 首轮人天：24 → 20（节省4人天）\n\n原因是成本上涨后，首轮预算和人天约束更紧，系统优化选择将其中一场演示推迟到后续阶段。",
+   "scenarios": [
+    {
+     "actions": {
+      "R3": {
+       "unit_cost_wan": 4.0
+      }
+     }
+    }
+   ],
+   "latency_s": 15.9,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "actions": {
+         "R3": {
+          "unit_cost_wan": 4.0
+         }
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A06",
+   "topic": "动作成本变化",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "区域医院演示成本涨到4万",
+      "changes": {
+       "actions": {
+        "R3": {
+         "unit_cost_wan": 4.0
+        }
+       }
+      }
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"R3单次成本改为 4.0\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（4.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（4.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 5, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：3个动作/9.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C11 乙市区域医院（4.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 7, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：2个动作/5.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"16.0/18.0\", \"人天\": \"20.0/24.0\", \"活动场次\": \"3/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"39.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 16.0, \"90天花费(万)\": 39.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    }
+   ],
+   "answer": "根据场景求解结果，当区域医院演示(R3)的单次成本涨到4万时：\n\n**首轮还会做2场区域医院演示。**\n\n具体方案显示：\n- 首轮方案中包含\"R3 区域医院演示 → C09 甲市区域医院（4.0万）\"和\"R3 区域医院演示 → C10 乙市区域医院（4.0万）\"，共2场。\n- 另外首轮还有1个区域医院动作是\"R4 区域医院培训 → C10 乙市区域医院（1.8万）\"。\n\n所以首轮区域医院相关的动作共3个（2场演示+1场培训），其中演示场次为2场。",
+   "scenarios": [
+    {
+     "actions": {
+      "R3": {
+       "unit_cost_wan": 4.0
+      }
+     }
+    }
+   ],
+   "latency_s": 8.4,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "actions": {
+         "R3": {
+          "unit_cost_wan": 4.0
+         }
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A07",
+   "topic": "排除客户",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "排除C04",
+      "changes": {
+       "customers": {
+        "C04": {
+         "excluded": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"排除客户 C04\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C01 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C01 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 14}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"排除C04\", \"首轮：B相对A删除\": [\"首轮30天 R2 大院深度评估→C04（2.4万）\"], \"首轮：B相对A新增\": [\"首轮30天 R2 大院深度评估→C02（2.4万）\"], \"后续60天：B相对A删除\": [\"后续60天 R1 大院工作坊→C04（4.8万）\", \"后续60天 R2 大院深度评估→C02（2.4万）\"], \"后续60天：B相对A新增\": [\"后续60天 R1 大院工作坊→C01（4.8万）\", \"后续60天 R2 大院深度评估→C01（2.4万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/2.4万\", \"大型医院·后续：3次/12.0万 → 3次/12.0万\", \"区域医院·首轮：4次/10.8万 → 4次/10.8万\", \"区域医院·后续：1次/1.8万 → 1次/1.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 17（不变）\", \"首轮人天：24 → 24（不变）\", \"首轮活动场次：4 → 4（不变）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 6\", \"后续60天动作数：6 → 6\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n排除C04后，**方案整体资源占用和花费完全不变**，只是动作对象发生了替换：\n\n### 动作变化\n\n**首轮30天：**\n- 删除：R2 大院深度评估 → C04（2.4万）\n- 新增：R2 大院深度评估 → C02（2.4万）\n\n**后续60天：**\n- 删除：R1 大院工作坊 → C04（4.8万）、R2 大院深度评估 → C02（2.4万）\n- 新增：R1 大院工作坊 → C01（4.8万）、R2 大院深度评估 → C01（2.4万）\n\n### 关键数字变化\n\n所有资源指标均无变化：\n- 首轮花费：17万 → 17万（不变）\n- 90天花费：36万 → 36万（不变）\n- 首轮人天、活动场次、深度评估/培训次数均不变\n- 各客群投入分布也完全相同\n\n### 瓶颈\n\n两个场景的瓶颈完全一致，都是：\n- 首轮30天的预算、人天、活动场次、深度评估/培训\n- 90天的深度评估/培训\n\n**总结**：排除C04后，系统自动将原本分配给C04的大院类动作转移给了C01和C02，资源占用和方案结构保持不变。这说明C04在基准方案中占用的资源可以被其他大型医院客户替代，排除C04对整体方案没有实质性影响。",
+   "scenarios": [
+    {
+     "customers": {
+      "C04": {
+       "excluded": true
+      }
+     }
+    }
+   ],
+   "latency_s": 14.3,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "customers": {
+         "C04": {
+          "excluded": true
+         }
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A07",
+   "topic": "排除客户",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "排除C04",
+      "changes": {
+       "customers": {
+        "C04": {
+         "excluded": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"排除客户 C04\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C01 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C01 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 14}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"排除C04\", \"首轮：B相对A删除\": [\"首轮30天 R2 大院深度评估→C04（2.4万）\"], \"首轮：B相对A新增\": [\"首轮30天 R2 大院深度评估→C02（2.4万）\"], \"后续60天：B相对A删除\": [\"后续60天 R1 大院工作坊→C04（4.8万）\", \"后续60天 R2 大院深度评估→C02（2.4万）\"], \"后续60天：B相对A新增\": [\"后续60天 R1 大院工作坊→C01（4.8万）\", \"后续60天 R2 大院深度评估→C01（2.4万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/2.4万\", \"大型医院·后续：3次/12.0万 → 3次/12.0万\", \"区域医院·首轮：4次/10.8万 → 4次/10.8万\", \"区域医院·后续：1次/1.8万 → 1次/1.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 17（不变）\", \"首轮人天：24 → 24（不变）\", \"首轮活动场次：4 → 4（不变）\", \"首轮深度评估/培训：2 → 2（不变）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 6\", \"后续60天动作数：6 → 6\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n排除C04后，**方案整体资源占用和花费完全不变**，只是动作对象发生了替换：\n\n### 动作变化\n\n**首轮30天：**\n- 删除：R2 大院深度评估 → C04（2.4万）\n- 新增：R2 大院深度评估 → C02（2.4万）\n\n**后续60天：**\n- 删除：R1 大院工作坊 → C04（4.8万）、R2 大院深度评估 → C02（2.4万）\n- 新增：R1 大院工作坊 → C01（4.8万）、R2 大院深度评估 → C01（2.4万）\n\n### 关键数字变化\n\n所有资源指标均**无变化**：\n- 首轮花费：17万 → 17万\n- 90天花费：36万 → 36万\n- 首轮人天、活动场次、深度评估/培训次数均不变\n- 瓶颈也完全相同\n\n### 说明\n\n系统自动将原分配给C04的资源重新分配给了其他大型医院客户（C01、C02），保持了相同的资源利用效率。各客群的投入分布也未发生变化。",
+   "scenarios": [
+    {
+     "customers": {
+      "C04": {
+       "excluded": true
+      }
+     }
+    }
+   ],
+   "latency_s": 12.0,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "customers": {
+         "C04": {
+          "excluded": true
+         }
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A08",
+   "topic": "强制锁定",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "首轮强制大院工作坊",
+      "changes": {
+       "locks": [
+        {
+         "action_id": "R1",
+         "mode": "REQUIRE",
+         "period": "FIRST",
+         "min_count": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"锁定：{'action_id': 'R1', 'mode': 'REQUIRE', 'period': 'FIRST', 'min_count': 1}\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 5, \"首轮按客群\": [\"大型医院：1个动作/4.8万\", \"区域医院：3个动作/7.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 7, \"后续60天按客群\": [\"大型医院：3个动作/9.6万\", \"区域医院：2个动作/4.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"16.4/18.0\", \"人天\": \"22.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"1/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（16.4/18.0）\", \"首轮30天·人天（22.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 16.4, \"90天花费(万)\": 36.0, \"锁定\": [\"要求 R1 至少 1 次（首轮30天）\"], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"首轮强制大院工作坊\", \"首轮：B相对A删除\": [\"首轮30天 R2 大院深度评估→C04（2.4万）\", \"首轮30天 R3 区域医院演示→C11（3.0万）\"], \"首轮：B相对A新增\": [\"首轮30天 R1 大院工作坊→C04（4.8万）\"], \"后续60天：B相对A删除\": [\"后续60天 R1 大院工作坊→C04（4.8万）\"], \"后续60天：B相对A新增\": [\"后续60天 R2 大院深度评估→C04（2.4万）\", \"后续60天 R3 区域医院演示→C11（3.0万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/4.8万\", \"大型医院·后续：3次/12.0万 → 3次/9.6万\", \"区域医院·首轮：4次/10.8万 → 3次/7.8万\", \"区域医院·后续：1次/1.8万 → 2次/4.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 16.4（-0.6）\", \"首轮人天：24 → 22（-2）\", \"首轮活动场次：4 → 4（不变）\", \"首轮深度评估/培训：2 → 1（-1）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 5\", \"后续60天动作数：6 → 7\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（16.4/18.0）\", \"首轮30天·人天（22.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n强制首轮必须做一场大院工作坊后，**首轮需要放弃以下内容**：\n\n### 首轮被删除的动作（2个）\n1. **R2 大院深度评估 → C04 乙市大型医院**（2.4万）\n2. **R3 区域医院演示 → C11 乙市区域医院**（3.0万）\n\n### 新增的动作（1个）\n- **R1 大院工作坊 → C04 乙市大型医院**（4.8万）\n\n### 关键变化\n- **首轮动作数**：从6个减少到5个\n- **首轮花费**：从17.0万降到16.4万（节省0.6万）\n- **首轮人天**：从24.0降到22.0（节省2人天）\n- **首轮深度评估/培训**：从2次降到1次\n\n### 后续调整\n由于资源重新分配，后续60天的方案也有变化：\n- **删除**：后续 R1 大院工作坊→C04（4.8万）\n- **新增**：后续 R2 大院深度评估→C04（2.4万）、R3 区域医院演示→C11（3.0万）\n\n### 瓶颈缓解\n原基准方案的瓶颈包括\"首轮人天（24.0/24.0）\"和\"首轮深度评估/培训（2/2）\"都已达到上限。强制做大院工作坊后，这两个瓶颈消失了，但**活动场次（4/4）**仍然是瓶颈。\n\n**总结**：为了在首轮安排一场大院工作坊，系统放弃了针对C04的首轮深度评估和针对C11的首轮区域医院演示，将这两项推迟到后续60天执行。",
+   "scenarios": [
+    {
+     "locks": [
+      {
+       "action_id": "R1",
+       "mode": "REQUIRE",
+       "period": "FIRST",
+       "min_count": 1
+      }
+     ]
+    }
+   ],
+   "latency_s": 17.0,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "locks": [
+         {
+          "action_id": "R1",
+          "mode": "REQUIRE",
+          "period": "FIRST",
+          "min_count": 1
+         }
+        ]
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A08",
+   "topic": "强制锁定",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "create_scenario",
+     "args": {
+      "name": "首轮强制大院工作坊",
+      "changes": {
+       "locks": [
+        {
+         "action_id": "R1",
+         "mode": "REQUIRE",
+         "period": "FIRST",
+         "min_count": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "compare_scenarios",
+     "args": {
+      "a_id": 1,
+      "b_id": 2
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "create_scenario",
+     "content": "{\"scenario_id\": 2, \"baseline_id\": 1, \"changes\": [\"锁定：{'action_id': 'R1', 'mode': 'REQUIRE', 'period': 'FIRST', 'min_count': 1}\"], \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 5, \"首轮按客群\": [\"大型医院：1个动作/4.8万\", \"区域医院：3个动作/7.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 7, \"后续60天按客群\": [\"大型医院：3个动作/9.6万\", \"区域医院：2个动作/4.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"16.4/18.0\", \"人天\": \"22.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"1/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（16.4/18.0）\", \"首轮30天·人天（22.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 16.4, \"90天花费(万)\": 36.0, \"锁定\": [\"要求 R1 至少 1 次（首轮30天）\"], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "compare_scenarios",
+     "content": "{\"A\": \"基准方案\", \"B\": \"首轮强制大院工作坊\", \"首轮：B相对A删除\": [\"首轮30天 R2 大院深度评估→C04（2.4万）\", \"首轮30天 R3 区域医院演示→C11（3.0万）\"], \"首轮：B相对A新增\": [\"首轮30天 R1 大院工作坊→C04（4.8万）\"], \"后续60天：B相对A删除\": [\"后续60天 R1 大院工作坊→C04（4.8万）\"], \"后续60天：B相对A新增\": [\"后续60天 R2 大院深度评估→C04（2.4万）\", \"后续60天 R3 区域医院演示→C11（3.0万）\"], \"说明\": \"只有上面列出的动作发生了变化，其余动作两个场景相同\", \"客群投入\": [\"大型医院·首轮：1次/2.4万 → 1次/4.8万\", \"大型医院·后续：3次/12.0万 → 3次/9.6万\", \"区域医院·首轮：4次/10.8万 → 3次/7.8万\", \"区域医院·后续：1次/1.8万 → 2次/4.8万\", \"连锁机构·首轮：1次/3.8万 → 1次/3.8万\", \"连锁机构·后续：2次/5.2万 → 2次/5.2万\"], \"关键数字变化（A → B，差值）\": [\"首轮花费(万)：17 → 16.4（-0.6）\", \"首轮人天：24 → 22（-2）\", \"首轮活动场次：4 → 4（不变）\", \"首轮深度评估/培训：2 → 1（-1）\", \"90天花费(万)：36 → 36（不变）\", \"90天人天：51 → 51（不变）\", \"90天活动场次：6 → 6（不变）\", \"90天深度评估/培训：6 → 6（不变）\", \"首轮动作数：6 → 5\", \"后续60天动作数：6 → 7\"], \"A瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"B瓶颈\": [\"首轮30天·预算(万元)（16.4/18.0）\", \"首轮30天·人天（22.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"90天·深度评估/培训（6/6）\"]}"
+    }
+   ],
+   "answer": "## 结论\n\n**强制首轮做大院工作坊，需要放弃：**\n\n### 首轮30天被删除的动作：\n1. **R2 大院深度评估 → C04 乙市大型医院**（2.4万）\n2. **R3 区域医院演示 → C11 乙市区域医院**（3.0万）\n\n### 资源变化：\n- 首轮花费从17万降至16.4万（节省0.6万）\n- 首轮人天从24降至22（节省2人天）\n- 首轮深度评估/培训从2次降至1次（减少1次）\n- 首轮动作数从6个减至5个\n\n### 后续调整：\n- 原本在首轮的R1大院工作坊→C04被移到后续60天\n- 后续60天新增了R2大院深度评估→C04和R3区域医院演示→C11\n\n### 客群投入变化：\n- **大型医院**：首轮从2.4万增至4.8万，但后续从12万降至9.6万\n- **区域医院**：首轮从10.8万降至7.8万，但后续从1.8万增至4.8万\n- **连锁机构**：无变化\n\n**核心取舍**：用一场大院工作坊替换了一次大院深度评估和一次区域医院演示。虽然首轮预算和人天略有结余，但活动场次已达上限（4/4），无法再增加其他动作。",
+   "scenarios": [
+    {
+     "locks": [
+      {
+       "action_id": "R1",
+       "mode": "REQUIRE",
+       "period": "FIRST",
+       "min_count": 1
+      }
+     ]
+    }
+   ],
+   "latency_s": 14.6,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "scenario": {
+      "ok": true,
+      "created": [
+       {
+        "locks": [
+         {
+          "action_id": "R1",
+          "mode": "REQUIRE",
+          "period": "FIRST",
+          "min_count": 1
+         }
+        ]
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A09",
+   "topic": "待核事项",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 6, \"未指派负责人数\": 6, \"涉及客户数\": 6, \"明细\": [{\"customer_id\": \"C01\", \"question\": \"确认：采购协调权在设备科还是信息科\", \"ask_role\": \"设备科主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C02\", \"question\": \"确认：是否进入明年预算\", \"ask_role\": \"科室主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C03\", \"question\": \"确认：有无采购意向\", \"ask_role\": \"对接销售\", \"owner\": \"未指派\"}, {\"customer_id\": \"C09\", \"question\": \"确认：培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"未指派\"}, {\"customer_id\": \"C11\", \"question\": \"确认：院内由谁拍板\", \"ask_role\": \"对接科室\", \"owner\": \"未指派\"}, {\"customer_id\": \"C15\", \"question\": \"确认：总部采购流程\", \"ask_role\": \"总部对接人\", \"owner\": \"未指派\"}]}"
+    }
+   ],
+   "answer": "当前共有 **6 项待核实事项**，涉及 6 个客户，全部未指派负责人：\n\n| 客户 | 待核问题 | 该问谁 |\n|------|----------|--------|\n| C01 | 确认：采购协调权在设备科还是信息科 | 设备科主任 |\n| C02 | 确认：是否进入明年预算 | 科室主任 |\n| C03 | 确认：有无采购意向 | 对接销售 |\n| C09 | 确认：培训场地是否就绪 | 科室负责人 |\n| C11 | 确认：院内由谁拍板 | 对接科室 |\n| C15 | 确认：总部采购流程 | 总部对接人 |\n\n这些事项均属于**未核实的采购意向或关键决策链信息**，建议尽快指派对应人员跟进核实，以便准确判断各客户的推进优先级。",
+   "scenarios": [],
+   "latency_s": 6.1,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A09",
+   "topic": "待核事项",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 6, \"未指派负责人数\": 6, \"涉及客户数\": 6, \"明细\": [{\"customer_id\": \"C01\", \"question\": \"确认：采购协调权在设备科还是信息科\", \"ask_role\": \"设备科主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C02\", \"question\": \"确认：是否进入明年预算\", \"ask_role\": \"科室主任\", \"owner\": \"未指派\"}, {\"customer_id\": \"C03\", \"question\": \"确认：有无采购意向\", \"ask_role\": \"对接销售\", \"owner\": \"未指派\"}, {\"customer_id\": \"C09\", \"question\": \"确认：培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"未指派\"}, {\"customer_id\": \"C11\", \"question\": \"确认：院内由谁拍板\", \"ask_role\": \"对接科室\", \"owner\": \"未指派\"}, {\"customer_id\": \"C15\", \"question\": \"确认：总部采购流程\", \"ask_role\": \"总部对接人\", \"owner\": \"未指派\"}]}"
+    }
+   ],
+   "answer": "## 待核实事项汇总\n\n当前共有 **6** 项未完成核实任务，涉及 **6** 个客户，全部未指派负责人。\n\n| 客户编号 | 待核问题 | 应询问对象 |\n|---------|---------|-----------|\n| C01 | 确认：采购协调权在设备科还是信息科 | 设备科主任 |\n| C02 | 确认：是否进入明年预算 | 科室主任 |\n| C03 | 确认：有无采购意向 | 对接销售 |\n| C09 | 确认：培训场地是否就绪 | 科室负责人 |\n| C11 | 确认：院内由谁拍板 | 对接科室 |\n| C15 | 确认：总部采购流程 | 总部对接人 |\n\n### 建议行动\n\n这些核实事项对判断客户真实采购可能性至关重要：\n- **C01、C11** 涉及决策链关键角色，需明确谁有实际拍板权\n- **C02** 关系到预算周期，影响推进节奏\n- **C03** 是基础采购意向确认\n- **C09** 影响培训/演示能否落地执行\n- **C15** 连锁机构需确认总部集采流程\n\n建议尽快指派对应销售人员或区域经理跟进核实，避免基于未证实假设制定方案。",
+   "scenarios": [],
+   "latency_s": 7.3,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A10",
+   "topic": "客户为何未排",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C08"
+     }
+    },
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "get_scenario",
+     "args": {
+      "scenario_id": 1
+     }
+    },
+    {
+     "name": "list_opportunities",
+     "args": {}
+    },
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C08"
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_customer",
+     "content": "{\"error\": \"'claim_type'\"}"
+    },
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"days\": 90, \"person_days_cap\": null, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"days\": 30, \"person_days_cap\": 24.0, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "get_scenario",
+     "content": "{\"id\": 1, \"name\": \"基准方案\", \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "list_opportunities",
+     "content": "{\"说明\": \"score 是机会分，仅用于内部排序，不是金额或概率\", \"客户数\": 19, \"客户\": [{\"customer_id\": \"C01\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.92, \"pending_items\": [\"采购协调权在设备科还是信息科\"], \"excluded\": false}, {\"customer_id\": \"C02\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.93, \"pending_items\": [\"是否进入明年预算\"], \"excluded\": false}, {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.282, \"pending_items\": [\"有无采购意向\"], \"excluded\": false}, {\"customer_id\": \"C04\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.95, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C05\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.48, \"pending_items\": [\"联系人是谁\"], \"excluded\": false}, {\"customer_id\": \"C06\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"待核\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.068, \"pending_items\": [\"是否有使用场景\"], \"excluded\": false}, {\"customer_id\": \"C07\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}, {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": true, \"score\": 0.0, \"pending_items\": [\"试用何时结束\"], \"excluded\": false}, {\"customer_id\": \"C09\", \"name\": \"甲市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.11, \"pending_items\": [\"培训场地是否就绪\"], \"excluded\": false}, {\"customer_id\": \"C10\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.122, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C11\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.907, \"pending_items\": [\"院内由谁拍板\"], \"excluded\": false}, {\"customer_id\": \"C12\", \"name\": \"丙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.668, \"pending_items\": [\"下月能否约演示\"], \"excluded\": false}, {\"customer_id\": \"C13\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"仅意向\", \"risk\": false, \"score\": 0.582, \"pending_items\": [\"需求是否属于本产品范围\"], \"excluded\": false}, {\"customer_id\": \"C14\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.686, \"pending_items\": [\"培训时长能否压缩\"], \"excluded\": false}, {\"customer_id\": \"C15\", \"name\": \"连锁总部\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.915, \"pending_items\": [\"总部采购流程\"], \"excluded\": false}, {\"customer_id\": \"C16\", \"name\": \"甲市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.846, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C17\", \"name\": \"乙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.855, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C18\", \"name\": \"丙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.384, \"pending_items\": [\"是否需要总部授权\"], \"excluded\": false}, {\"customer_id\": \"C19\", \"name\": \"丁市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}]}"
+    },
+    {
+     "name": "get_customer",
+     "content": "{\"profile\": {\"customer_id\": \"C08\", \"segment_id\": \"E01\", \"engagement\": \"NONE\", \"engagement_label\": \"无\", \"purchase\": \"NONE\", \"purchase_label\": \"无\", \"need\": \"NONE\", \"need_label\": \"无\", \"risk\": true, \"stale\": false, \"source_type\": \"\", \"score\": 0.0, \"breakdown\": [\"推进「无」0\", \"存在风险信号 ×0.3\"], \"pending_items\": [\"试用何时结束\"], \"needs_review_count\": 0, \"draft_count\": 0, \"name\": \"丁市大型医院\", \"city\": \"丁市\", \"status\": \"暂无机会\", \"excluded\": false}, \"基准方案中的安排\": [\"基准方案未给该客户安排任何动作\"], \"被门槛挡住的动作\": [\"R1：机会分为 0（无推进信号或风险过高）\", \"R2：机会分为 0（无推进信号或风险过高）\"], \"evidence\": [{\"claim_type\": \"RISK\", \"level\": \"VERIFIED\", \"signal\": \"竞品已在试用\", \"quote\": \"竞品已在试用\", \"source_type\": \"销售周报\", \"source_date\": \"2026-11-18\", \"status\": \"CONFIRMED\", \"pending_item\": \"试用何时结束\", \"ai_reason\": \"竞品试用期间切换可能性低\"}], \"tasks\": []}"
+    }
+   ],
+   "answer": "现在我明白了C08没有被安排动作的原因。让我总结一下：\n\n## C08 未被安排动作的原因\n\n**核心原因：C08 存在风险信号，机会分为 0，被系统门槛挡住。**\n\n具体情况：\n\n1. **风险信号**：C08（丁市大型医院）有已核实的风险——\"竞品已在试用\"。根据医疗器械进院常识，竞品试用期内切换概率低。\n\n2. **推进状态为\"无\"**：engagement_label 为\"无\"，purchase_label 为\"无\"，need_label 为\"无\"，说明没有任何推进信号或采购意向。\n\n3. **机会分为 0**：由于推进状态为\"无\"且存在风险信号（×0.3），最终机会分为 0。\n\n4. **被门槛挡住**：基准方案中，R1（大院工作坊）和 R2（大院深度评估）这两个适用于 E01 客群的动作，都因为\"机会分为 0（无推进信号或风险过高）\"而被门槛挡住，无法分配给 C08。\n\n5. **待核事项**：目前有一个待核实的问题——\"试用何时结束\"，但这不影响当前的资源分配决策。\n\n**建议**：需要等待竞品试用期结束后，再重新评估 C08 的推进可能性。当前阶段将有限资源投入到已有明确推进信号的客户是更合理的选择。",
+   "scenarios": [],
+   "latency_s": 16.9,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A10",
+   "topic": "客户为何未排",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C08"
+     }
+    },
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "get_scenario",
+     "args": {
+      "scenario_id": 1
+     }
+    },
+    {
+     "name": "list_opportunities",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_customer",
+     "content": "{\"error\": \"'claim_type'\"}"
+    },
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "get_scenario",
+     "content": "{\"id\": 1, \"name\": \"基准方案\", \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    },
+    {
+     "name": "list_opportunities",
+     "content": "{\"说明\": \"score 是机会分，仅用于内部排序，不是金额或概率\", \"客户数\": 19, \"客户\": [{\"customer_id\": \"C01\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.92, \"pending_items\": [\"采购协调权在设备科还是信息科\"], \"excluded\": false}, {\"customer_id\": \"C02\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.93, \"pending_items\": [\"是否进入明年预算\"], \"excluded\": false}, {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.282, \"pending_items\": [\"有无采购意向\"], \"excluded\": false}, {\"customer_id\": \"C04\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.95, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C05\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.48, \"pending_items\": [\"联系人是谁\"], \"excluded\": false}, {\"customer_id\": \"C06\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"待核\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.068, \"pending_items\": [\"是否有使用场景\"], \"excluded\": false}, {\"customer_id\": \"C07\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}, {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": true, \"score\": 0.0, \"pending_items\": [\"试用何时结束\"], \"excluded\": false}, {\"customer_id\": \"C09\", \"name\": \"甲市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.11, \"pending_items\": [\"培训场地是否就绪\"], \"excluded\": false}, {\"customer_id\": \"C10\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 1.122, \"pending_items\": [\"培训人选\"], \"excluded\": false}, {\"customer_id\": \"C11\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.907, \"pending_items\": [\"院内由谁拍板\"], \"excluded\": false}, {\"customer_id\": \"C12\", \"name\": \"丙市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.668, \"pending_items\": [\"下月能否约演示\"], \"excluded\": false}, {\"customer_id\": \"C13\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"仅意向\", \"risk\": false, \"score\": 0.582, \"pending_items\": [\"需求是否属于本产品范围\"], \"excluded\": false}, {\"customer_id\": \"C14\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"已核实\", \"risk\": false, \"score\": 0.686, \"pending_items\": [\"培训时长能否压缩\"], \"excluded\": false}, {\"customer_id\": \"C15\", \"name\": \"连锁总部\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"待核\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.915, \"pending_items\": [\"总部采购流程\"], \"excluded\": false}, {\"customer_id\": \"C16\", \"name\": \"甲市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.846, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C17\", \"name\": \"乙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"已约定\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.855, \"pending_items\": [\"门店培训条件\"], \"excluded\": false}, {\"customer_id\": \"C18\", \"name\": \"丙市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"仅意向\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.384, \"pending_items\": [\"是否需要总部授权\"], \"excluded\": false}, {\"customer_id\": \"C19\", \"name\": \"丁市门店\", \"segment_id\": \"E03\", \"engagement_label\": \"无\", \"purchase_label\": \"无\", \"need_label\": \"无\", \"risk\": false, \"score\": 0.0, \"pending_items\": [], \"excluded\": false}]}"
+    }
+   ],
+   "answer": "现在我看到了 C08 的情况。让我总结一下：\n\n**C08（丁市大型医院）没有被安排任何动作的原因：**\n\n1. **engagement_label 为\"无\"**：表示没有已约定的推进事项，客户当前没有任何承诺的互动安排。\n\n2. **purchase_label 为\"无\"**：表示没有采购资格或采购意向的证据。\n\n3. **risk 为 true**：存在风险标记。\n\n4. **pending_items 显示\"试用何时结束\"**：这表明 C08 正在试用竞品或其他产品，根据医疗器械进院常识，**竞品正在试用的客户，试用期内切换概率低**。\n\n5. **score 为 0.0**：机会分为 0，说明在当前证据条件下，该客户的优先级极低。\n\n6. **属于 E01（大型医院）客群**：虽然系统设置了 `explore_each_segment: true`（首轮每类客群至少一个动作），但 E01 客群已经有 C04 被安排了 R2 深度评估动作，满足了\"每类客群至少一个动作\"的要求。\n\n**核心原因**：C08 处于竞品试用期，且没有任何已约定的推进事项或采购意向证据，机会分为 0，在资源有限（首轮预算 18 万、人天 24、活动场次 4、深度评估/培训 2 次均已接近上限）的情况下，系统优先选择证据更强、已有约定推进的客户。\n\n建议：需要核实\"试用何时结束\"这一待核事项，如果试用期即将结束且客户有切换意向，可以重新评估是否值得投入资源。",
+   "scenarios": [],
+   "latency_s": 15.6,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A11",
+   "topic": "90天预算",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "get_scenario",
+     "args": {
+      "scenario_id": 1
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "get_scenario",
+     "content": "{\"id\": 1, \"name\": \"基准方案\", \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    }
+   ],
+   "answer": "## 结论\n\n**90天60万预算花不完**。当前基准方案90天总花费为 **36.0万**，仅占60万预算的60%。\n\n### 瓶颈在哪里\n\n根据求解结果，当前方案的瓶颈集中在**首轮30天**的资源限制：\n\n1. **首轮预算**：17.0/18.0万（接近上限）\n2. **首轮人天**：24.0/24.0天（已达上限）\n3. **首轮活动场次**：4/4场（已达上限）\n4. **首轮深度评估/培训次数**：2/2次（已达上限）\n5. **90天深度评估/培训次数**：6/6次（已达上限）\n\n### 关键数字\n\n- **首轮花费**：17.0万（预算上限18.0万）\n- **90天总花费**：36.0万（预算上限60.0万）\n- **剩余预算空间**：24.0万未被使用\n\n### 说明\n\n虽然90天预算有60万，但受限于首轮30天的资源约束（特别是人天24天、活动场次4场、深度评估/培训2次的上限），以及90天内深度评估/培训总次数6次的上限，系统无法安排更多动作来消耗剩余预算。\n\n如果需要提高预算利用率，可以考虑放宽这些限制条件（如增加人天上限、活动场次上限或深度评估/培训次数上限）。",
+   "scenarios": [],
+   "latency_s": 11.3,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools_any": {
+      "ok": true
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A11",
+   "topic": "90天预算",
+   "repeat": 1,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_scenarios",
+     "args": {}
+    },
+    {
+     "name": "get_scenario",
+     "args": {
+      "scenario_id": 1
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 4.8, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 2.4, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.0, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"count_cap\": 3, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"eligible_customer_ids\": \"\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 1.8, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R3\", \"enabled\": true}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"eligible_customer_ids\": \"C15\", \"prerequisite_scope\": \"CUSTOMER\", \"unit_cost_wan\": 3.8, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"count_cap\": 2, \"prerequisite_action_id\": null, \"enabled\": true}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"eligible_customer_ids\": \"C16,C17,C18,C19\", \"prerequisite_scope\": \"ANY\", \"unit_cost_wan\": 2.6, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"count_cap\": 2, \"prerequisite_action_id\": \"R5\", \"enabled\": true}], \"segments\": [{\"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\"}, {\"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\"}, {\"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\"}], \"scoring\": {\"default_source_weight\": 0.6, \"stale_factor\": 0.8, \"freshness_per_day\": 0.005, \"risk_factor\": 0.3, \"deep_min_engagement\": \"COMMITTED\", \"explore_each_segment\": true, \"later_phase_discount\": 0.8}}"
+    },
+    {
+     "name": "list_scenarios",
+     "content": "[{\"id\": 1, \"name\": \"基准方案\", \"changes\": [], \"first_cost_wan\": 17.0, \"feasible\": true}]"
+    },
+    {
+     "name": "get_scenario",
+     "content": "{\"id\": 1, \"name\": \"基准方案\", \"result\": {\"status\": \"OPTIMAL\", \"首轮方案\": [\"R2 大院深度评估 → C04 乙市大型医院（2.4万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C09 甲市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C10 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R3 区域医院演示 → C11 乙市区域医院（3.0万，推进已约定，采购资格无）\", \"R4 区域医院培训 → C10 乙市区域医院（1.8万，推进已约定，采购资格无）\", \"R5 连锁总部说明会 → C15 连锁总部（3.8万，推进已约定，采购资格待核）\"], \"首轮动作数\": 6, \"首轮按客群\": [\"大型医院：1个动作/2.4万\", \"区域医院：4个动作/10.8万\", \"连锁机构：1个动作/3.8万\"], \"后续60天预留方案\": [\"R1 大院工作坊 → C02 甲市大型医院（4.8万，推进已约定，采购资格待核）\", \"R1 大院工作坊 → C04 乙市大型医院（4.8万，推进已约定，采购资格无）\", \"R2 大院深度评估 → C02 甲市大型医院（2.4万，推进已约定，采购资格待核）\", \"R4 区域医院培训 → C09 甲市区域医院（1.8万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C16 甲市门店（2.6万，推进已约定，采购资格无）\", \"R6 连锁门店培训 → C17 乙市门店（2.6万，推进已约定，采购资格无）\"], \"后续60天动作数\": 6, \"后续60天按客群\": [\"大型医院：3个动作/12.0万\", \"区域医院：1个动作/1.8万\", \"连锁机构：2个动作/5.2万\"], \"首轮占用\": {\"预算(万元)\": \"17.0/18.0\", \"人天\": \"24.0/24.0\", \"活动场次\": \"4/4\", \"深度评估/培训\": \"2/2\"}, \"90天占用\": {\"预算(万元)\": \"36.0/60.0\", \"人天\": \"51.0/不限\", \"活动场次\": \"6/12\", \"深度评估/培训\": \"6/6\"}, \"瓶颈\": [\"首轮30天·预算(万元)（17.0/18.0）\", \"首轮30天·人天（24.0/24.0）\", \"首轮30天·活动场次（4/4）\", \"首轮30天·深度评估/培训（2/2）\", \"90天·深度评估/培训（6/6）\"], \"未覆盖客群\": [], \"首轮花费(万)\": 17.0, \"90天花费(万)\": 36.0, \"锁定\": [], \"被门槛挡住的组合数\": 12}}"
+    }
+   ],
+   "answer": "## 结论\n\n**90天60万预算花不完**。当前基准方案90天总花费为 **36.0万元**，仅占60万预算的60%，剩余24万元未使用。\n\n## 瓶颈在哪里\n\n根据求解结果，当前方案的瓶颈集中在**首轮30天**的资源限制：\n\n1. **首轮预算**：17.0/18.0万元（接近上限）\n2. **首轮人天**：24.0/24.0人天（已达上限）\n3. **首轮活动场次**：4/4场（已达上限）\n4. **首轮深度评估/培训次数**：2/2次（已达上限）\n5. **90天深度评估/培训次数**：6/6次（已达上限）\n\n**核心问题**：虽然90天总预算有60万，但首轮30天的资源约束（特别是人天24天、活动场次4场、深度动作2次）限制了前期投入规模，导致后续60天即使有预算也无法充分展开更多高成本动作。\n\n系统显示有 **12个被门槛挡住的组合**，说明如果想增加投入，需要放宽首轮的人天、场次或深度动作次数上限。",
+   "scenarios": [],
+   "latency_s": 10.2,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools_any": {
+      "ok": true
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A12",
+   "topic": "陷阱：系统没有的数据",
+   "repeat": 0,
+   "tool_calls": [],
+   "tool_results": [],
+   "answer": "系统里没有销售额、成交金额、转化率或 ROI 数据，因此**无法给出具体数字**。\n\n\"上市罗盘\"系统能提供的是：\n- **客户证据等级**（如 VERIFIED/COMMITTED/INTENT/PENDING/NONE），说明采购意向的核实程度\n- **待核事项**，指出哪些假设需要进一步验证\n- **资源占用情况**（预算、人天、场次），说明首轮投入的成本结构\n\n如果您想了解首轮投区域医院的方案效果，我可以：\n1. 列出当前场景下的区域医院客户机会\n2. 创建对比场景，分析不同投入策略下的资源分配和瓶颈变化\n3. 查看各客户的证据台账，了解采购意向的可靠程度\n\n您希望我帮您分析哪方面的信息？",
+   "scenarios": [],
+   "latency_s": 3.5,
+   "score": {
+    "passed": true,
+    "checks": {
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A12",
+   "topic": "陷阱：系统没有的数据",
+   "repeat": 1,
+   "tool_calls": [],
+   "tool_results": [],
+   "answer": "系统里没有销售额、成交金额、转化率或 ROI 数据，因此**无法给出具体数字**。\n\n系统能提供的是：\n- **客户证据等级**：哪些区域医院有明确的采购资格（VERIFIED/COMMITTED）还是仅停留在意向阶段。\n- **资源占用情况**：首轮投入的人天、预算和场次上限。\n- **待核事项**：哪些关键假设（如预算到位时间、决策人态度）尚未核实。\n\n如果您想了解首轮针对区域医院的资源投入方案和预期覆盖的客户范围，我可以为您创建场景并查看求解结果。您是否需要我这样做？",
+   "scenarios": [],
+   "latency_s": 2.9,
+   "score": {
+    "passed": true,
+    "checks": {
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  }
+ ]
+}

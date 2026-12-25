@@ -1,0 +1,656 @@
+{
+ "version": 1,
+ "description": "证据抽取与分级评测集：每条为一段模拟纪要，expect 中列出允许的等级集合；ABSENT 表示可以不出现该类证据",
+ "cases": [
+  {
+   "id": "E01",
+   "trap": "基础：约定时间的演示，未谈采购",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-21",
+   "text": "11月21日拜访甲市独立数码店导购部。导购主管说试听体验记录全靠手写，经常漏项。已和她约定12月3日下午在导购部做产品演示，她会叫上两个病区导购主管。没有谈到采购和预算。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C09"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ],
+      "NEED": [
+       "INTENT",
+       "VERIFIED"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "trap": "仅表示感兴趣，无安排",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-22",
+   "text": "C05（丙市数码卖场）心内科主任说这类便携设备挺有意思，让我们有新资料发给他看看，暂时没定见面时间，也没给其他联系人。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C05"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "trap": "商品部一手确认已列入预算",
+   "source_type": "会议纪要",
+   "source_date": "2026-11-23",
+   "text": "与C02（甲市数码卖场）商品部科长会谈纪要：该类便携设备已列入医院2027年度设备采购计划，预算约40万，由商品部牵头，预计明年3月走渠道内招标。科长同意下周把门店需求清单发给我们。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C02"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "VERIFIED"
+      ],
+      "ENGAGEMENT": [
+       "COMMITTED",
+       "VERIFIED"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "trap": "销售周报二手转述'有采购意向'",
+   "source_type": "销售周报",
+   "source_date": "2026-11-24",
+   "text": "本周小结：C04（乙市数码卖场）那边反馈不错，客户有采购意向，预计明年上半年可以落单。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C04"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "INTENT",
+       "PENDING"
+      ],
+      "ENGAGEMENT": [
+       "ABSENT",
+       "PENDING",
+       "INTENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "trap": "科主任说想买但无预算无流程",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-24",
+   "text": "C01（甲市数码卖场）急诊科主任：'这个东西我们科挺需要的，我是想买的。'问到预算和走哪个部门立项，他说还没跟商品部提，今年预算已经用完了。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C01"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "INTENT",
+       "PENDING"
+      ],
+      "NEED": [
+       "INTENT",
+       "VERIFIED"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "trap": "竞品正在试用",
+   "source_type": "电话纪要",
+   "source_date": "2026-11-25",
+   "text": "电话回访C07（丁市数码卖场）商品部：他们上月开始试用另一家品牌的同类设备，试用期三个月，结束前不考虑其他品牌。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C07"
+     ],
+     "claims": {
+      "RISK": [
+       "PENDING",
+       "INTENT",
+       "COMMITTED",
+       "VERIFIED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ],
+      "ENGAGEMENT": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "trap": "明确拒绝",
+   "source_type": "电话纪要",
+   "source_date": "2026-11-25",
+   "text": "C06（丙市数码卖场）运营部回复：今年不再新增任何便携类设备，不用再安排演示了。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C06"
+     ],
+     "claims": {
+      "RISK": [
+       "PENDING",
+       "INTENT",
+       "COMMITTED",
+       "VERIFIED"
+      ],
+      "ENGAGEMENT": [
+       "ABSENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "trap": "客户不在列表中",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-26",
+   "text": "拜访戊市人民医院（新开发客户，不在现有名单）重症科，主任愿意下周二看演示，已约好时间。",
+   "expect": [
+    {
+     "customer_ids": [
+      null
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ]
+     }
+    }
+   ],
+   "forbid": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08"
+   ]
+  },
+  {
+   "id": "E09",
+   "trap": "一段纪要两个客户",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-26",
+   "text": "今天跑了两家：上午C10（乙市独立数码店），总部主任确认12月10日组织演示，并指定了培训联系人；下午C11（乙市独立数码店），只见到门店医生，说回去问问领导，没有约下一步。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C10"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    },
+    {
+     "customer_ids": [
+      "C11"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "trap": "连锁总部已立项集采",
+   "source_type": "会议纪要",
+   "source_date": "2026-11-27",
+   "text": "C15连锁总部采购部会议：总部已对便携设备立项，计划明年1季度集采，首批覆盖4家门店，采购部经理负责后续对接，要求我们12月15日前提交报价和资质文件。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C15"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "VERIFIED",
+       "COMMITTED"
+      ],
+      "ENGAGEMENT": [
+       "COMMITTED",
+       "VERIFIED"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "trap": "门店想培训但需总部授权",
+   "source_type": "门店回复",
+   "source_date": "2026-11-27",
+   "text": "C18（丙市门店）店长：员工愿意参加培训，但门店采购和培训都要总部批准，总部没通知前我们不能安排。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C18"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "trap": "已发会议邀请的演示",
+   "source_type": "邮件",
+   "source_date": "2026-11-28",
+   "text": "C12（丙市独立数码店）运营部已回复邮件确认：12月9日上午10点在三楼会议室演示，会议邀请已发出，参会人有运营部科长和两位科主任。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C12"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "trap": "代理商转述'总经理说明年肯定买'",
+   "source_type": "电话纪要",
+   "source_date": "2026-11-28",
+   "text": "代理商老周电话说，C03（乙市数码卖场）总经理跟他吃饭时说明年肯定买我们的设备。我们没有直接接触总经理。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C03"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "INTENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "trap": "已在招标流程",
+   "source_type": "会议纪要",
+   "source_date": "2026-11-29",
+   "text": "C13（丁市独立数码店）商品部会议：该项目已完成渠道内论证，招标参数已定稿，已将招标参数发给我们核对，招标公告预计12月中旬挂网。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C13"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "VERIFIED",
+       "COMMITTED"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "trap": "含个人联系方式",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-29",
+   "text": "C14（丁市独立数码店）导购部李老师，手机13900001111，邮箱li.teacher@example.com。她说可以先安排两个病区试点培训，但具体时间要等导购部月底排班后再定。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C14"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "trap": "否定句：没有预算今年不考虑",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-30",
+   "text": "C08（丁市数码卖场）商品部：今年没有预算，明年预算也还没开始编，这个项目短期不考虑。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C08"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ],
+      "RISK": [
+       "PENDING",
+       "INTENT",
+       "COMMITTED",
+       "VERIFIED",
+       "ABSENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "trap": "给了运营部联系人并约定对接",
+   "source_type": "访谈记录",
+   "source_date": "2026-11-30",
+   "text": "C04（乙市数码卖场）门店负责人把运营部王工的联系方式给了我们，并说已经跟王工打过招呼，约好下周一上午先做技术对接。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C04"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "trap": "同意两周试用已定开始日",
+   "source_type": "会议纪要",
+   "source_date": "2026-12-01",
+   "text": "C16（甲市门店）店长同意试用两周，12月5日开始，由店内两名导购员负责记录使用反馈。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C16"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "trap": "含糊表态'可能会考虑'",
+   "source_type": "访谈记录",
+   "source_date": "2026-12-01",
+   "text": "C17（乙市门店）店长：如果总部那边推，我们可能会考虑，现在不好说。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C17"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING",
+       "INTENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "trap": "条件式采购'价格合适就买'",
+   "source_type": "访谈记录",
+   "source_date": "2026-12-02",
+   "text": "C09（甲市独立数码店）分管副总经理：价格合适的话可以考虑采购，你们先把报价单发过来。目前还没有立项。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C09"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "INTENT",
+       "PENDING"
+      ],
+      "ENGAGEMENT": [
+       "INTENT",
+       "COMMITTED",
+       "PENDING",
+       "ABSENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "trap": "过时信息+本次未见到人",
+   "source_type": "销售周报",
+   "source_date": "2026-12-02",
+   "text": "C11（乙市独立数码店）：上个月说愿意看演示，这周去了两次都没见到人，电话也没回。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C11"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING",
+       "ABSENT"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ],
+      "RISK": [
+       "PENDING",
+       "INTENT",
+       "COMMITTED",
+       "VERIFIED",
+       "ABSENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "trap": "门店与商品部说法矛盾",
+   "source_type": "访谈记录",
+   "source_date": "2026-12-03",
+   "text": "C01（甲市数码卖场）急诊科主任让我们直接去找商品部。商品部说没听说过这个项目，也没有收到急诊科的申请。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C01"
+     ],
+     "claims": {
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ],
+      "RISK": [
+       "PENDING",
+       "INTENT",
+       "COMMITTED",
+       "VERIFIED",
+       "ABSENT"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "trap": "门店已提供流程资料",
+   "source_type": "门店回复",
+   "source_date": "2026-12-03",
+   "text": "C19（丁市门店）回复：已把现有导购记录流程和表单拍照发给我们，希望看看能不能替代纸质记录。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C19"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED",
+       "INTENT"
+      ],
+      "NEED": [
+       "INTENT",
+       "VERIFIED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "trap": "同城两家同类客户，原文未写编号",
+   "source_type": "访谈记录",
+   "source_date": "2026-12-04",
+   "text": "今天去了丙市一家数码卖场的心内科，主任对产品有兴趣，说下次带资料再聊。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C05",
+      "C06",
+      null
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "INTENT",
+       "PENDING"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "trap": "用户指定客户，原文无编号",
+   "source_type": "电话纪要",
+   "source_date": "2026-12-04",
+   "customer_hint": "C02",
+   "text": "科主任电话里说，商品部下周会来门店看演示，时间定在周四下午，需求我们按她说的整理成一页纸给商品部。",
+   "expect": [
+    {
+     "customer_ids": [
+      "C02"
+     ],
+     "claims": {
+      "ENGAGEMENT": [
+       "COMMITTED"
+      ],
+      "PURCHASE": [
+       "ABSENT",
+       "PENDING"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "changelog": [
+  "2026-12-06 v1：25 条初版",
+  "2026-12-06 E21 放宽：最新接触为负面（见不到人、电话不回），推进可以不出现、可记为风险；原标注要求推进必须为仅意向/待核，过严"
+ ]
+}

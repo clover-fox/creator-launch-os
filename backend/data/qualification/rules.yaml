@@ -1,0 +1,366 @@
+# 客户分级规则（docs/customer-qualification-rules.md 定稿，提交 ad6b7bf）
+# 只改这里即可调整维度、等级名、有效期、关卡、行动、时钟、客群规则，不改代码。
+# 编码：0 未知（默认）；正向维度 -1 否、1–3 等级（P、D 只到 2）；竞争 C：1 / 0 / -1 / -2 / -3。
+version: "2026-11-18.1"
+
+settings:
+  replay_date: "2026-11-18"     # 第 9 节回放日
+  timezone: Asia/Shanghai       # 业务时区：真实时钟模式的“今天”、预留到期和补录期都按此计算
+  task_due_days: 7              # 核实任务默认期限
+  reserve_days: 7               # 预留最长 7 天
+  m2_backfill_days: 3           # M2 约定日后只留 3 天补录执行结果
+  week_days: 7                  # 驾驶舱“本周”窗口
+  cohort_review_days: 30
+
+# ---------- 第 2 节：八个维度 ----------
+dimensions:
+  - id: N
+    name: 需求匹配
+    kind: positive
+    max: 3
+    levels: {"-1": 否（不需要或超出范围）, "0": 未知, "1": 泛泛的流程需求, "2": 点出具体环节, "3": 用途规则逐项对上}
+    validity: {default: 60}
+    dual_levels: [2, 3]
+    fields: [scene]
+  - id: K
+    name: 关键人角色
+    kind: positive
+    max: 3
+    levels: {"-1": 否（没人接手）, "0": 未知, "1": 有可联系的职务或联系人, "2": 当事人确认负责, "3": 有权方确认可批准}
+    validity: {default: 60}
+    dual_levels: [2, 3]
+    fields: [role, role_level, referral, self_responsible, authority_confirm]
+  - id: M
+    name: 下一步承诺
+    kind: positive
+    max: 3
+    scope: action                 # 按“客户 + 动作”记
+    levels: {"-1": 否（拒绝该动作）, "0": 未知, "1": 口头愿意, "2": 已约定对接人和日期, "3": 已完成}
+    validity: {default: 30, "2": agreed_date, "3": none}
+    dual_levels: [2]
+    fields: [action, accept, contact, date]
+  - id: P
+    name: 决策路径
+    kind: positive
+    max: 2
+    levels: {"-1": 否（有权方说走不通）, "0": 未知, "1": 知道候选归口或拍板人, "2": 流程全清楚}
+    validity: {default: 90}
+    dual_levels: []
+    fields: [dept, approver, nodes, escalation, method]
+  - id: A
+    name: 组织授权
+    kind: positive
+    max: 3
+    levels: {"-1": 否（有权方拒绝）, "0": 未知, "1": 同意沟通或门店推荐, "2": 同意具体动作, "3": 有覆盖范围的文件}
+    validity: {default: 30, "3": 90}
+    dual_levels: [2, 3]
+    fields: [specific_action, document_scope, covers]
+  - id: B
+    name: 预算采购
+    kind: positive
+    max: 3
+    scope: project_period         # 按“项目 + 预算周期”记
+    levels: {"-1": 否（本周期无预算）, "0": 未知, "1": 拟申报, "2": 已上报, "3": 已批准}
+    validity: {default: 30, "2": 90, "3": 90}
+    dual_levels: []
+    fields: [project, period]
+  - id: D
+    name: 落地条件
+    kind: positive
+    max: 2
+    levels: {"-1": 否（条件无法满足）, "0": 未知, "1": 有顾虑或部分落实, "2": 人选场地时长已确认}
+    validity: {default: 30}
+    dual_levels: [2]
+    fields: [person, venue, duration]
+  - id: C
+    name: 竞争与限制
+    kind: risk
+    max: 1
+    min: -3
+    levels: {"1": 一手确认无竞品, "0": 未知, "-1": 竞品接触或二手线索, "-2": 竞品试用无排他, "-3": 动作受排他或档期限制}
+    validity: {default: 30, until_field: end_date}
+    dual_levels: [-3]
+    fields: [competitor_status, credibility, end_date, restricted_action]
+
+# 第 2 节：客户得分 = 八个维度等级直接相加，不设权重；排方案和核实任务排序都用它，不替代关卡。
+
+# ---------- 第 3 节：自动校验 ----------
+validation:
+  # 每一级必备的机器可查要素；缺要素的降到要素齐全的最高一级，一级都不够记 0
+  elements:
+    N: {"2": [scene], "3": [scene, usage_match]}
+    K: {"1": [role_or_referral], "2": [role_or_referral, self_responsible], "3": [role_or_referral, authority_confirm]}
+    M: {"1": [action], "2": [action, accept, contact, date], "3": [action, done]}
+    P: {"1": [dept_or_approver], "2": [dept, approver, nodes, escalation]}
+    A: {"1": [], "2": [specific_action], "3": [document_scope]}
+    B: {"1": [project, period], "2": [project, period], "3": [project, period]}
+    D: {"1": [], "2": [person, venue, duration]}
+    C: {"1": [no_competitor], "-1": [], "-2": [competitor_status, nonexclusive], "-3": [restricted_action, end_date, restriction]}
+  first_hand_only:              # 这些取值必须来自一手，二手一律降为 0
+    positive: [-1]
+    risk: [1]
+  second_hand_abs_cap: 1        # 二手来源各维度绝对值最多为 1
+  quote_separators: ["…", "..."]                   # 引文不得用省略号拼接
+  tense: {"M:3": past, "M:2": planned}
+  role_vocab:                   # 职务词表 → 职务层级（标签）与权限序
+    总经理: {level: 经营管理层, authority: 3}
+    副总经理: {level: 经营管理层, authority: 3}
+    总部: {level: 总部, authority: 3}
+    总部对接人: {level: 总部, authority: 3}
+    采购总监: {level: 总部, authority: 3}
+    品类采购经理: {level: 归口部门, authority: 2}
+    运营部主任: {level: 归口部门, authority: 2}
+    采购办主任: {level: 归口部门, authority: 2}
+    门店负责人: {level: 门店, authority: 1}
+    导购主管: {level: 门店, authority: 1}
+    店长: {level: 门店, authority: 1}
+  negation_vocab:               # -1 必须对上否定词表
+    N: [不需要, 用不上, 没有这个需求, 超出范围]
+    K: [没人接手, 无人负责, 没人负责]
+    M: [不参加, 不用来了, 不安排, 拒绝]
+    P: [不能申报, 走不通, 不能采购]
+    A: [不批准, 不同意, 不授权]
+    B: [没有预算, 无预算, 预算已用完]
+    D: [无法安排, 没有场地, 抽不出人]
+  reported_terms: [转述, 据说, 听说, 销售周报]
+  # 客户明细「证据来源」→ 这条拜访记录是一手还是转述。可以改；不在表里的来源按转述算。
+  source_channels:
+    oral: [访谈记录, 会议纪要, 电话纪要, 电话]     # 在场听到：一手口头
+    written: [邮件, 门店回复]                      # 书面答复：一手书面
+    reported: [销售周报]                           # 转述：二手
+  correction_terms: [更正, 原定取消, 撤回原答复]
+  # 暂缓说法没写具体日期时，按下面的规则推出再问日期（我们补的假设，题目没给；页面写明“按规则”）。
+  # 例：C12 原文“本月排不出时间”→ 按规则下月 1 日再问。不在这里的说法，期限必须能从原文读出日期。
+  defer_rules:
+    - {terms: [本月, 排不出], until: next_month_first, label: 下月初}
+  minimum_authority: {"P:-1": 2, "A:-1": 2, "B:-1": 2}
+  intent_terms: [愿意, 能约, 愿约, 想约, 希望, 只要, 同意, 接受, 已约定, 确认]
+  completed_terms: [已完成, 已交付, 已提供, 提供了, 已举行, 已举办]
+  fact_terms:
+    demo_script:
+      "1": [[已登记用途], [标准脚本], [模拟数据]]
+    device_use:
+      "1": [[涉及器械操作, 涉及器械实操, 涉及产品体验使用]]
+      "-1": [[仅访谈, 只访谈, 不涉及器械操作, 不涉及产品体验使用]]
+    agenda_clear:
+      "1": [[议题], [参会职务, 参会人员]]
+  affirmation_vocab:
+    accept: [同意, 确认, 定于, 已约定, 接受]
+    self_responsible: [我负责, 本人负责, 由我负责]
+    authority_confirm: [我批准, 我可以批准, 本人批准, 有权批准]
+    no_competitor: [无竞品, 没有竞品, 未接触竞品]
+    nonexclusive: [无排他, 不排他, 无排他约束]
+    restriction: [排他, 不能安排, 档期限制, 准入限制]
+  # 第 12 节问题 4：注册证用途规则由产品与合规团队维护（带版本号）。
+  # 尚未取得，留空；因此 N3 暂时达不到，涉及器械操作的 R1、R2 与培训类 R4、R6 暂时不能锁定。
+  usage_rules: []
+  usage_rules_version: ""       # 待产品与合规团队提供
+  authority_default: 0
+
+# 下一步动作词表：M 按“客户 + 动作”记；抽取给的是动作说法，系统映射到本客群的目录动作
+m_actions:
+  评估: {catalog: {E01: R2}}
+  深度评估: {catalog: {E01: R2}}
+  工作坊: {catalog: {E01: R1}}
+  演示: {catalog: {E02: R3}}
+  看演示: {catalog: {E02: R3}, method: 低成本远程介绍（数码卖场没有演示动作）}
+  培训: {catalog: {E02: R4, E03: R6}}
+  说明会: {catalog: {E03: R5}}
+  远程会谈: {method: 远程会谈}
+  收培训方案: {leads_to: {E01: R1}, method: 先发培训方案换反馈, quote_terms: [培训方案]}
+  交流程资料: {method: 应用团队远程分析流程, quote_terms: [流程]}
+  资料: {low_cost: true, method: 发资料}
+  听介绍: {low_cost: true, method: 远程介绍}
+
+# 客户侧事实（三态：1 是 / 0 未知 / -1 否），未登记一律 0
+facts:
+  demo_script: {name: 演示限已登记用途标准脚本和模拟数据, question: 核实演示脚本的已登记用途及模拟数据, team: 应用团队}
+  device_use: {name: 是否涉及器械操作或产品体验使用, question: 是否涉及器械操作, team: 应用团队}
+  agenda_clear: {name: 议题和参会职务都清楚, question: 说明会议题和参会职务, team: 销售}
+  alt_scene: {name: 有替代场景, question: 是否有替代场景, team: 应用团队}
+  alt_route: {name: 有合规可行的替代路线, question: 是否有替代路线, team: 销售}
+  alt_contact: {name: 有合规的替代对象或渠道, question: 有合规替代时换人或换渠道, team: 销售}
+  refuse_contact: {name: 明确拒绝联系, question: "", team: 销售}
+  compliance_block: {name: 合规阻断, question: "", team: 产品与合规团队}
+
+organizations:                  # 第 3 节第 6 条：总部答复只由明确授权覆盖的门店继承
+  - id: C15
+    members: [C16, C17, C18, C19]
+    shared: [A, chain_done]     # 门店授权、总部说明会是整个客群共有的缺口，只派给总部一次
+
+# ---------- 第 4 节：动作关卡 ----------
+# 条件写法：维度 比较 数值（M 自动取本动作的 M）；fact:事实；done:动作（同一客户已完成）；
+# chain_done:动作（同一连锁已完成）；org:hq（是总部）/ org:store（是门店）；{if: 条件, then: [条件...]} 为附加条件。
+# 动作的适用对象只看客群和 org: 条件：org: 按上面 organizations 的总部—门店关系判断，不满足的客户不列这个动作。
+# 新增门店只要加进总部的 members，不用改任何动作。前置动作也只写在关卡里（done: / chain_done:）。
+lock_common: ["C!=-3"]          # 另需：方案版本已审批、双方确认的日期（M2 带日期）
+actions:
+  R1:
+    name: 旗舰卖场体验日
+    short: 工作坊
+    reserve: [K>=1, M>=1]
+    lock: [N>=2, K>=2, M>=2, A>=2, "fact:device_use!=0", {if: "fact:device_use==1", then: [N>=3]}]
+    follow: []
+  R2:
+    name: 旗舰卖场试销辅导
+    short: 评估
+    reserve: [K>=1, M>=1]
+    lock: [N>=2, K>=2, M>=2, "fact:device_use!=0", {if: "fact:device_use==1", then: [N>=3, A>=2]}]
+    follow: []
+  R3:
+    name: 独立门店试听会
+    short: 演示
+    reserve: [N>=1, M>=1]
+    lock: [N>=2, N!=-1, K>=2, M>=2, "fact:demo_script==1"]
+    follow: [R4]
+  R4:
+    name: 独立门店导购培训
+    short: 培训
+    reserve: ["done:R3", N>=2]
+    lock: [N>=3, A>=2, D>=2, K>=2, M>=2]
+    prepare: [N>=3, {if: N>=2, then: [A>=2]}, D>=2]  # 场景明确后再核实培训许可人
+    follow: []
+  R5:
+    name: 连锁渠道选品会
+    short: 说明会
+    reserve: ["org:hq", K>=2, P>=1]
+    lock: ["org:hq", K>=2, M>=2, "fact:agenda_clear==1"]
+    prepare: [K>=2, P>=1]
+    follow: [R6]
+  R6:
+    name: 连锁门店动销培训
+    short: 门店培训
+    reserve: ["org:store", "chain_done:R5", N>=2]
+    lock: ["org:store", N>=3, A>=2, K>=2, D>=2, M>=2]
+    follow: []
+
+paths:                          # 没有可预留动作时，客户默认走的路径（按顺序）
+  E01: [R2, R1]
+  E02: [R3, R4]
+  E03: [R5, R6]
+  stores: [R6]
+
+stages:                         # 只作展示标签，自上而下取第一个满足的
+  - {id: S5, name: 有预算或采购依据, all: [N>=2, M>=2, P>=2, A>=2, B>=2], m_actions: [R2, R3]}
+  - {id: S4, name: 路径和授权已放行, all: [N>=2, M>=2, P>=2, A>=2], m_actions: [R2, R3]}
+  - {id: S3, name: 场景对上且已约评估或演示, all: [N>=2, M>=2], m_actions: [R2, R3]}
+  - {id: S2, name: 有具体场景, all: [N>=2]}
+  - {id: S1, name: 有反馈, any_positive: [N, K, M, P, A, B, D]}
+  - {id: S0, name: 未见反馈}
+
+# ---------- 第 5、7 节：行动与核实任务 ----------
+decision_order: [合规阻断, 归档, 转向, 暂停, 加码, 核实, 维持]
+no_response:                    # 第 12 节问题 3
+  window_days: 30
+  min_contacts: 3
+  min_gap_days: 7
+  require_switch_when_alt: true
+  remind_after_days: 60
+  remind_times: 1
+teams:                          # 第 7 节分工
+  K: 销售
+  M: 销售
+  P: 销售
+  A: 销售
+  B: 销售
+  C: 销售
+  N: 应用团队
+  D: 应用团队
+  usage: 应用团队
+  contact_log: 销售
+ask_roles:
+  default: {N: 零售门店使用者, K: 门店负责人, M: 对接人, P: 采购归口部门, A: 有权批准的负责人, B: 归口部门, D: 门店负责人, C: 一手来源（门店负责人）, usage: 零售门店使用者}
+  E01: {M: 品类采购经理或门店负责人, P: 商品部或运营部}
+  E03: {K: 总部对接人, P: 总部采购负责人, A: 总部对接人, N: 店长, D: 店长}
+pending_vocab:                  # 销售写的待核事项 → 维度
+  P: [采购协调权, 拍板, 采购流程]
+  B: [预算, 采购意向]
+  D: [培训人选, 场地, 培训时长, 培训条件]
+  K: [联系人]
+  N: [使用场景, 产品范围]
+  C: [试用]
+  M: [能否约]
+  A: [授权]
+low_priority_pending: [是否进入明年预算]   # 排在后面
+scope_doubt_keywords: [产品范围]            # 销售待核事项含这些词时，N 记“范围存疑”，先问清范围再约下一步
+keep_star_with_sales: [K, M, C]             # 销售已写同一维度的待核事项时，这些维度仍另派系统补出的缺口（问的要素不同）
+questions:                      # 缺口 → 核实任务的问法；{short} 动作简称，{scene} 场景
+  N:
+    "0": 使用场景（N2）
+    "1": 具体是哪个环节（N2）
+    "3": "{scene}场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据"
+    scope_doubt: 由应用团队向客户问清具体流程，再由系统按注册证用途规则比对
+    workflow_given: 从流程里找出真实痛点（N2）
+    workflow_missing: 现有工作流程
+  K:
+    "1": 一手联系人和职务
+    "2": "{short}牵头人的职务和职责（K2）"
+    referral: 被引荐人的职务和职责（K2）
+    contact_first: "联系人的职务，以及是否负责{short}（K2）"
+  M:
+    "1": "能否约{short}"
+    "2": "双方确认的{short}日期（M2）"
+    referred_date: "下一轮的具体日期"
+  KM: "{short}对接人（K2）和双方确认的日期（M2）"
+  P:
+    "1": 采购归口部门或拍板人（P1）
+    "2": 采购流程节点和是否需要上级授权（P2）
+  A:
+    "1": 有权方是否同意沟通（A1）
+    "2": "{short}许可人（A2）"
+    shared: 门店授权覆盖哪些门店、哪些动作和金额（共享缺口，只在总部派一次）
+    shared_ref: 共享授权缺口（只派给 {hq}）
+  B:
+    "1": 是否拟申报预算（B1）
+  D:
+    "2": "{short}人选、场地和时长（D2）"
+    prepare: "{short}场地和人选"
+  C:
+    "-1": 向一手来源确认是否排他
+    "-2": 竞品试用结束日期和是否排他
+  contact_log: [补记有效触达日志, 有合规替代时换人或换渠道]
+  expired: "证据已过期，重新核实{dim}"
+  prepare_suffix: "（为 {action} 准备）"
+
+# ---------- 第 8 节：客群第 30 天规则 ----------
+cohorts:
+  E02:
+    enrolled: [C09, C10, C11]
+    suggest_add: {min_done: {action: R3, count: 2}, all: [D>=2]}
+    lock_add: {all: [A>=2, N>=3, M>=2]}
+    pause: {rule: all_enrolled, any_of: [{lock_blocked: R3}, {dim: N, eq: -1}]}
+    covers: [R3, R4]
+  E01:
+    enrolled: [C01, C02, C03, C04, C05, C06, C07, C08]
+    suggest_add: {min_count: {dim: M, gte: 2, actions: [R1, R2], all: [N>=2]}, count: 2}
+    lock_add: {by_action_lock: true}
+    pause: {rule: ratio, ratio: 0.5, dim: P, eq: -1}
+    covers: [R1, R2]
+  E03:
+    enrolled: [C15]               # 连锁按总部决策单元统计
+    suggest_add: {hq: C15, all: [A>=2]}
+    lock_add: {stores_meeting_lock: {action: R6, count: 2}}
+    pause: {rule: hq, hq: C15, any_of: [{dim: B, eq: -1}, {dim: A, eq: -1}]}
+    covers: [R5, R6]
+allocation:
+  concentration_ratio: 0.5      # 单个客群参考上限 = 可分配余额 × 0.5
+  # 第 12 节问题 1：后 60 天演示、培训名额以后通过配置追加，例如 {action: R3, extra: 1}；目前不追加
+  quota_additions: []
+
+# ---------- 方案分析：动作分两步、三种目标 ----------
+# 每轮分析选一个目标：筛选意向只排第一步动作；推进商机、促成成交只排第二步动作（仍受各自关卡，包括 done:R3、chain_done:R5）。
+analysis:
+  first_step: [R1, R3, R5]        # 工作坊、演示、说明会
+  second_step: [R2, R4, R6]       # 评估、培训、门店培训
+  close_requires: ["B>=2", "A>=2"]  # 促成成交：预算采购到「已上报」、组织授权到「同意具体动作」
+  verify_dims: [N, P, B, M, K]    # 筛选意向附的核实问题：需求、采购、意向、关键人
+
+# ---------- 第 3 节第 6 条：组织继承用的客户名称对照表 ----------
+# 门店名 → 客户编号。用于识别纪要提到的是哪家客户，不替换原文，不脱敏：
+# 模型拿到的仍是纪要原文，对照表随提示词给模型；抽取结果里的门店名按此换成编号，校验时原文里的门店名也按此识别。
+# 名称取自样本“客户明细_补充.csv”的城市栏，演示先用这些；拿到真实门店名后在这里登记（真实名称尚未取得）。
+customer_names:
+  甲市门店: C16
+  乙市门店: C17
+  丙市门店: C18
+  丁市门店: C19

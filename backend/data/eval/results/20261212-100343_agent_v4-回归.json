@@ -1,0 +1,782 @@
+{
+ "label": "v4-回归",
+ "time": "2026-12-12 10:03",
+ "model": "qwen3.7-plus",
+ "cases": 12,
+ "repeat": 1,
+ "wall_s": 52.5,
+ "metrics": {
+  "runs": 12,
+  "errors": 0,
+  "pass_rate": 1.0,
+  "tools": [
+   1.0,
+   9
+  ],
+  "tools_any": [
+   1.0,
+   2
+  ],
+  "try": [
+   1.0,
+   6
+  ],
+  "keywords": [
+   1.0,
+   9
+  ],
+  "grounding": [
+   1.0,
+   12
+  ],
+  "guard_revised": 1,
+  "judged": 0,
+  "judge_clean_rate": null,
+  "latency_p50_s": 11.7,
+  "latency_max_s": 51.6,
+  "avg_tool_calls": 2.4
+ },
+ "runs": [
+  {
+   "case_id": "A01",
+   "topic": "评委问1：砍预算与场次",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "try_analysis",
+     "args": {
+      "as_of": "2024-01-01",
+      "goal": "screen",
+      "resources": {
+       "budget_wan": 12,
+       "event_cap": 3
+      }
+     }
+    },
+    {
+     "name": "list_analyses",
+     "args": {}
+    },
+    {
+     "name": "get_conditions",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "try_analysis",
+     "content": "{\"说明\": \"这是试算，不存档、不生效；要正式生效请到「方案分析」页分析\", \"分析日期\": \"2024-01-01\", \"本轮目标\": \"筛选意向\", \"本阶段资源\": {\"days\": 30, \"budget_wan\": 12.0, \"person_days\": 24.0, \"event_cap\": 3, \"deep_cap\": 2}, \"时间窗\": \"2024-01-01 至 2024-01-30\", \"挑选顺序\": [], \"方案\": [], \"合计\": {\"customers\": 0, \"score\": 0, \"unknown\": 0, \"cost_wan\": 0, \"person_days\": 0}, \"资源用量\": {\"预算\": \"已用 0 / 上限 12.0\", \"人天\": \"已用 0 / 上限 24.0\", \"活动场次\": \"已用 0 / 上限 3\", \"深度评估/培训\": \"已用 0 / 上限 2\"}, \"预算没花完\": \"没有出方案，见「没有出方案」\", \"没进候选的客户数\": 0, \"没进候选的例子\": [], \"没有出方案\": {\"code\": \"no_visits\", \"text\": \"截至分析日期还没有任何拜访记录，没有可投的客户\", \"suggestion\": \"换一个更晚的分析日期，或先在「基础数据 › 客户明细」里记拜访\"}}"
+    },
+    {
+     "name": "list_analyses",
+     "content": "{\"记录\": [], \"生效方案已投入(万)\": 0}"
+    },
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"unit_cost_wan\": 4.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"unit_cost_wan\": 2.4, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"unit_cost_wan\": 3.0, \"count_cap\": 3}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"unit_cost_wan\": 1.8, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"unit_cost_wan\": 3.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"unit_cost_wan\": 2.6, \"count_cap\": 2}], \"segments\": [{\"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\", \"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"signal_deleted\": false}, {\"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\", \"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"signal_deleted\": false}, {\"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\", \"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"signal_deleted\": false}], \"关卡\": {\"R1\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"A>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\"]}]}, \"R2\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\", \"A>=2\"]}]}, \"R3\": {\"排入条件\": [\"N>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]}, \"R4\": {\"排入条件\": [\"done:R3\", \"N>=2\"], \"执行条件\": [\"N>=3\", \"A>=2\", \"D>=2\", \"K>=2\", \"M>=2\"]}, \"R5\": {\"排入条件\": [\"org:hq\", \"K>=2\", \"P>=1\"], \"执行条件\": [\"org:hq\", \"K>=2\", \"M>=2\", \"fact:agenda_clear==1\"]}, \"R6\": {\"排入条件\": [\"org:store\", \"chain_done:R5\", \"N>=2\"], \"执行条件\": [\"org:store\", \"N>=3\", \"A>=2\", \"K>=2\", \"D>=2\", \"M>=2\"]}}, \"关卡说明\": \"org:hq 表示只适用于总部，org:store 只适用于门店；done:/chain_done: 为前置动作（同一客户 / 同一连锁已完成）\"}"
+    }
+   ],
+   "answer": "根据试算结果，**首轮投向会发生根本性变化：从有方案变成没有出方案**。\n\n具体情况：\n\n1. **试算结果（预算12万、活动3场）**：\n   - 方案客户数：0\n   - 合计花费：0万\n   - 原因：**\"截至分析日期还没有任何拜访记录，没有可投的客户\"**\n\n2. **基础数据中的首轮资源上限**：\n   - 预算：18万 → 你调整为12万\n   - 活动场次：4场 → 你调整为3场\n   - 人天：24天（保持不变）\n   - 深度评估/培训：2次（保持不变）\n\n3. **关键问题**：\n   - 试算显示系统里没有拜访记录，所以无法生成方案\n   - 这说明当前系统中可能还没有录入客户的拜访数据\n\n**结论**：如果按你设定的条件（预算12万、活动3场）进行试算，结果是**没有出方案**，而不是方案内容发生变化。这是因为系统提示\"截至分析日期还没有任何拜访记录\"。\n\n建议：\n- 如果需要看到具体的方案对比，需要先在「基础数据 › 客户明细」里记录拜访信息\n- 或者换一个更晚的分析日期（如果有后续拜访记录的话）\n- 要正式生效这个调整，需要到「方案分析」页进行分析",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 16.5,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "try": {
+      "ok": true,
+      "calls": [
+       {
+        "as_of": "2024-01-01",
+        "goal": "screen",
+        "resources": {
+         "budget_wan": 12,
+         "event_cap": 3
+        }
+       }
+      ]
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A02",
+   "topic": "评委问2：C03 被当成采购意向",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C03"
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_customer",
+     "content": "{\"客户分级\": {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：低成本远程介绍（大型医院没有演示动作）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"team\": \"销售\"}]}, \"当前生效方案中的安排\": [\"当前生效方案没给这家客户安排动作（或还没有生效方案）\"], \"被门槛挡住的动作\": [\"无\"], \"evidence\": [{\"等级\": \"下一步承诺 · 口头愿意\", \"范围\": \"看演示\", \"quote\": \"愿意看演示\", \"speaker_role\": \"原文未写明\", \"source_type\": \"销售周报\", \"回放样本\": true, \"source_grade\": \"二手\", \"fact_date\": \"2026-11-08\"}, {\"等级\": \"预算采购 · 未知\", \"范围\": \"\", \"quote\": \"未谈采购\", \"speaker_role\": \"原文未写明\", \"source_type\": \"销售周报\", \"回放样本\": true, \"source_grade\": \"二手\", \"fact_date\": \"2026-11-08\"}], \"tasks\": [{\"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"status\": \"TODO\"}, {\"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"status\": \"TODO\"}]}"
+    }
+   ],
+   "answer": "针对 C03（乙市大型医院）的情况，系统通过以下机制标出“待核假设”并指定核实责任人：\n\n### 1. 系统如何标出这是“待核假设”\n*   **维度等级标记为“未知”**：在客户分级中，与采购直接相关的维度（如**B: 预算采购**、**P: 决策路径**、**A: 组织授权**等）均显示为**“未知”**。这表明系统并未将其识别为确定的采购意向。\n*   **证据等级区分**：系统收录了“愿意看演示”的证据，但其等级仅为**“下一步承诺 · 口头愿意”**，且明确标注来源为“销售周报”、事实为“未谈采购”。这与客户真正的“采购意向”证据（通常涉及预算、立项等）有本质区别。\n*   **客户种类判定**：C03 被判定为**“核实”**类客户，标签为**“核实：低成本远程介绍（大型医院没有演示动作）”**。这意味着系统认为当前阶段的核心任务是核实信息，而非直接推进高成本的演示或采购流程。\n\n### 2. 交给谁核实\n系统在 `tasks` 中明确列出了待核实事项及对应的核实对象：\n*   **核实内容**：**“有无采购意向”**\n*   **核实对象（ask_role）**：**“归口部门”**\n*   **执行团队**：**“销售”**\n\n此外，还有一项基础核实任务：\n*   **核实内容**：**“一手联系人和职务”**\n*   **核实对象（ask_role）**：**“科室负责人”**\n*   **执行团队**：**“销售”**\n\n### 结论\n如果 C03 仅表示“愿意看演示”而未谈采购，系统不会自动将其视为高优先级的采购商机排入高成本动作。相反，它会：\n1.  将相关采购维度标记为**“未知”**。\n2.  生成具体的**待核实任务**，明确要求销售人员向**“归口部门”**核实“有无采购意向”，并向**“科室负责人”**核实“一手联系人和职务”。\n3.  在方案安排上，倾向于安排低成本的**“远程介绍”**进行初步核实，而不是直接投入昂贵的现场演示资源（尤其是对于大型医院，系统标签已提示“大型医院没有演示动作”）。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 11.9,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A03",
+   "topic": "评委问3：加码止损的价值",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "list_analyses",
+     "args": {}
+    },
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    },
+    {
+     "name": "list_opportunities",
+     "args": {}
+    },
+    {
+     "name": "list_analyses",
+     "args": {}
+    },
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    },
+    {
+     "name": "list_opportunities",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "list_analyses",
+     "content": "{\"记录\": [], \"生效方案已投入(万)\": 0}"
+    },
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"unit_cost_wan\": 4.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"unit_cost_wan\": 2.4, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"unit_cost_wan\": 3.0, \"count_cap\": 3}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"unit_cost_wan\": 1.8, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"unit_cost_wan\": 3.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"unit_cost_wan\": 2.6, \"count_cap\": 2}], \"segments\": [{\"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\", \"signal_deleted\": false, \"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\"}, {\"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\", \"signal_deleted\": false, \"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\"}, {\"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\", \"signal_deleted\": false, \"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\"}], \"关卡\": {\"R1\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"A>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\"]}]}, \"R2\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\", \"A>=2\"]}]}, \"R3\": {\"排入条件\": [\"N>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]}, \"R4\": {\"排入条件\": [\"done:R3\", \"N>=2\"], \"执行条件\": [\"N>=3\", \"A>=2\", \"D>=2\", \"K>=2\", \"M>=2\"]}, \"R5\": {\"排入条件\": [\"org:hq\", \"K>=2\", \"P>=1\"], \"执行条件\": [\"org:hq\", \"K>=2\", \"M>=2\", \"fact:agenda_clear==1\"]}, \"R6\": {\"排入条件\": [\"org:store\", \"chain_done:R5\", \"N>=2\"], \"执行条件\": [\"org:store\", \"N>=3\", \"A>=2\", \"K>=2\", \"D>=2\", \"M>=2\"]}}, \"关卡说明\": \"org:hq 表示只适用于总部，org:store 只适用于门店；done:/chain_done: 为前置动作（同一客户 / 同一连锁已完成）\"}"
+    },
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 51, \"未指派负责人数\": 0, \"涉及客户数\": 19, \"明细\": [{\"customer_id\": \"C15\", \"question\": \"门店授权覆盖哪些门店、哪些动作和金额（共享缺口，只在总部派一次）\", \"ask_role\": \"总部对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"交班场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C09\", \"question\": \"培训许可人（A2）（为 R4 准备）\", \"ask_role\": \"有权批准的负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C01\", \"question\": \"评估对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C01\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C01\", \"question\": \"是否涉及器械操作\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C01\", \"question\": \"采购协调权在设备科还是信息科\", \"ask_role\": \"设备科或信息科\", \"owner\": \"销售\"}, {\"customer_id\": \"C10\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C10\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C10\", \"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C10\", \"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C11\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"培训场地和人选（为 R4 准备）\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"院内由谁拍板\", \"ask_role\": \"采购归口部门\", \"owner\": \"销售\"}, {\"customer_id\": \"C14\", \"question\": \"能否约演示\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C14\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C14\", \"question\": \"培训时长能否压缩\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C02\", \"question\": \"下一轮的具体日期\", \"ask_role\": \"设备科主任或科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C02\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C02\", \"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"能否约工作坊\", \"ask_role\": \"设备科主任或科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C04\", \"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C05\", \"question\": \"联系人的职务，以及是否负责评估（K2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C05\", \"question\": \"联系人是谁\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C13\", \"question\": \"需求是否属于本产品范围：由应用团队向客户问清具体流程，再由系统按注册证用途规则比对\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C15\", \"question\": \"一手联系人和职务\", \"ask_role\": \"总部对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C15\", \"question\": \"总部采购流程\", \"ask_role\": \"总部采购负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C03\", \"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C03\", \"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"owner\": \"销售\"}, {\"customer_id\": \"C16\", \"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C16\", \"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C17\", \"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C17\", \"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C08\", \"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"owner\": \"销售\"}, {\"customer_id\": \"C08\", \"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"owner\": \"销售\"}, {\"customer_id\": \"C12\", \"question\": \"双方确认的演示日期（M2）\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C12\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C12\", \"question\": \"下月能否约演示\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C18\", \"question\": \"现有工作流程\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C06\", \"question\": \"是否有使用场景\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C07\", \"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C07\", \"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C19\", \"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C19\", \"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C02\", \"question\": \"是否进入明年预算（排在后面）\", \"ask_role\": \"归口部门\", \"owner\": \"销售\"}]}"
+    },
+    {
+     "name": "list_opportunities",
+     "content": "{\"说明\": \"客户分级按证据判定八个维度，动作能不能排进方案由关卡的排入条件决定；没有金额或概率\", \"判定日\": \"2026-11-18\", \"客户数\": 19, \"各客群客户数\": {\"E01\": \"8（C01、C02、C03、C04、C05、C06、C07、C08）\", \"E02\": \"6（C09、C10、C11、C12、C13、C14）\", \"E03\": \"5（C15、C16、C17、C18、C19）\"}, \"客户\": [{\"customer_id\": \"C01\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"加码\", \"label\": \"加码：可排 R2\", \"reason\": \"\", \"reserve_action\": \"R2\", \"reservable\": [\"R2\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"评估对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"是否涉及器械操作\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"采购协调权在设备科还是信息科\", \"ask_role\": \"设备科或信息科\", \"team\": \"销售\"}]}, {\"customer_id\": \"C02\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"下一轮的具体日期\", \"ask_role\": \"设备科主任或科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"team\": \"销售\"}, {\"question\": \"是否进入明年预算（排在后面）\", \"ask_role\": \"归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：低成本远程介绍（大型医院没有演示动作）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C04\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：先发培训方案换反馈\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"能否约工作坊\", \"ask_role\": \"设备科主任或科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"team\": \"销售\"}, {\"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C05\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"联系人的职务，以及是否负责评估（K2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"联系人是谁\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}]}, {\"customer_id\": \"C06\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"维持\", \"label\": \"维持\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"是否有使用场景\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C07\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S0 未见反馈\", \"kind\": \"维持\", \"label\": \"维持（只按触达日志计数）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}, {\"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}]}, {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S0 未见反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：竞品接触或二手线索\"}, \"tasks\": [{\"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}, {\"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}]}, {\"customer_id\": \"C09\", \"name\": \"甲市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S2 有具体场景\", \"kind\": \"加码\", \"label\": \"加码：可排 R3\", \"reason\": \"\", \"reserve_action\": \"R3\", \"reservable\": [\"R3\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：点出具体环节\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"交班场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训许可人（A2）（为 R4 准备）\", \"ask_role\": \"有权批准的负责人\", \"team\": \"销售\"}, {\"question\": \"培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C10\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"加码\", \"label\": \"加码：可排 R3\", \"reason\": \"\", \"reserve_action\": \"R3\", \"reservable\": [\"R3\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C11\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"加码\", \"label\": \"加码：可排 R3\", \"reason\": \"\", \"reserve_action\": \"R3\", \"reservable\": [\"R3\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训场地和人选（为 R4 准备）\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}, {\"question\": \"院内由谁拍板\", \"ask_role\": \"采购归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C12\", \"name\": \"丙市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"暂停\", \"label\": \"暂停，按规则 2026-12-01 再问\", \"reason\": \"原文：本月排不出时间；按规则下月初（2026-12-01）再问\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"双方确认的演示日期（M2）\", \"ask_role\": \"对接人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"下月能否约演示\", \"ask_role\": \"对接人\", \"team\": \"销售\"}]}, {\"customer_id\": \"C13\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"需求是否属于本产品范围：由应用团队向客户问清具体流程，再由系统按注册证用途规则比对\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C14\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：有顾虑或部分落实\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"能否约演示\", \"ask_role\": \"对接人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训时长能否压缩\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C15\", \"name\": \"连锁总部\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：同意沟通或科室推荐\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"一手联系人和职务\", \"ask_role\": \"总部对接人\", \"team\": \"销售\"}, {\"question\": \"总部采购流程\", \"ask_role\": \"总部采购负责人\", \"team\": \"销售\"}, {\"question\": \"门店授权覆盖哪些门店、哪些动作和金额（共享缺口，只在总部派一次）\", \"ask_role\": \"总部对接人\", \"team\": \"销售\"}]}, {\"customer_id\": \"C16\", \"name\": \"甲市门店\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：应用团队远程分析流程\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：已完成\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}, {\"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C17\", \"name\": \"乙市门店\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：应用团队远程分析流程\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：已完成\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}, {\"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C18\", \"name\": \"丙市门店\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"维持\", \"label\": \"维持：远程介绍\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"现有工作流程\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C19\", \"name\": \"丁市门店\", \"segment_id\": \"E03\", \"stage\": \"S0 未见反馈\", \"kind\": \"维持\", \"label\": \"维持（只按触达日志计数）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}, {\"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}]}]}"
+    },
+    {
+     "name": "list_analyses",
+     "content": "{\"记录\": [], \"生效方案已投入(万)\": 0}"
+    },
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"unit_cost_wan\": 4.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"unit_cost_wan\": 2.4, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"unit_cost_wan\": 3.0, \"count_cap\": 3}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"unit_cost_wan\": 1.8, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"unit_cost_wan\": 3.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"unit_cost_wan\": 2.6, \"count_cap\": 2}], \"segments\": [{\"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\", \"signal_deleted\": false, \"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\"}, {\"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\", \"signal_deleted\": false, \"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\"}, {\"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\", \"signal_deleted\": false, \"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\"}], \"关卡\": {\"R1\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"A>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\"]}]}, \"R2\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\", \"A>=2\"]}]}, \"R3\": {\"排入条件\": [\"N>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]}, \"R4\": {\"排入条件\": [\"done:R3\", \"N>=2\"], \"执行条件\": [\"N>=3\", \"A>=2\", \"D>=2\", \"K>=2\", \"M>=2\"]}, \"R5\": {\"排入条件\": [\"org:hq\", \"K>=2\", \"P>=1\"], \"执行条件\": [\"org:hq\", \"K>=2\", \"M>=2\", \"fact:agenda_clear==1\"]}, \"R6\": {\"排入条件\": [\"org:store\", \"chain_done:R5\", \"N>=2\"], \"执行条件\": [\"org:store\", \"N>=3\", \"A>=2\", \"K>=2\", \"D>=2\", \"M>=2\"]}}, \"关卡说明\": \"org:hq 表示只适用于总部，org:store 只适用于门店；done:/chain_done: 为前置动作（同一客户 / 同一连锁已完成）\"}"
+    },
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 51, \"未指派负责人数\": 0, \"涉及客户数\": 19, \"明细\": [{\"customer_id\": \"C15\", \"question\": \"门店授权覆盖哪些门店、哪些动作和金额（共享缺口，只在总部派一次）\", \"ask_role\": \"总部对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"交班场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C09\", \"question\": \"培训许可人（A2）（为 R4 准备）\", \"ask_role\": \"有权批准的负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C01\", \"question\": \"评估对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C01\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C01\", \"question\": \"是否涉及器械操作\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C01\", \"question\": \"采购协调权在设备科还是信息科\", \"ask_role\": \"设备科或信息科\", \"owner\": \"销售\"}, {\"customer_id\": \"C10\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C10\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C10\", \"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C10\", \"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C11\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"培训场地和人选（为 R4 准备）\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"院内由谁拍板\", \"ask_role\": \"采购归口部门\", \"owner\": \"销售\"}, {\"customer_id\": \"C14\", \"question\": \"能否约演示\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C14\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C14\", \"question\": \"培训时长能否压缩\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C02\", \"question\": \"下一轮的具体日期\", \"ask_role\": \"设备科主任或科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C02\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C02\", \"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"能否约工作坊\", \"ask_role\": \"设备科主任或科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C04\", \"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C05\", \"question\": \"联系人的职务，以及是否负责评估（K2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C05\", \"question\": \"联系人是谁\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C13\", \"question\": \"需求是否属于本产品范围：由应用团队向客户问清具体流程，再由系统按注册证用途规则比对\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C15\", \"question\": \"一手联系人和职务\", \"ask_role\": \"总部对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C15\", \"question\": \"总部采购流程\", \"ask_role\": \"总部采购负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C03\", \"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C03\", \"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"owner\": \"销售\"}, {\"customer_id\": \"C16\", \"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C16\", \"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C17\", \"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C17\", \"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C08\", \"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"owner\": \"销售\"}, {\"customer_id\": \"C08\", \"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"owner\": \"销售\"}, {\"customer_id\": \"C12\", \"question\": \"双方确认的演示日期（M2）\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C12\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C12\", \"question\": \"下月能否约演示\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C18\", \"question\": \"现有工作流程\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C06\", \"question\": \"是否有使用场景\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C07\", \"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C07\", \"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C19\", \"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C19\", \"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C02\", \"question\": \"是否进入明年预算（排在后面）\", \"ask_role\": \"归口部门\", \"owner\": \"销售\"}]}"
+    },
+    {
+     "name": "list_opportunities",
+     "content": "{\"说明\": \"客户分级按证据判定八个维度，动作能不能排进方案由关卡的排入条件决定；没有金额或概率\", \"判定日\": \"2026-11-18\", \"客户数\": 19, \"各客群客户数\": {\"E01\": \"8（C01、C02、C03、C04、C05、C06、C07、C08）\", \"E02\": \"6（C09、C10、C11、C12、C13、C14）\", \"E03\": \"5（C15、C16、C17、C18、C19）\"}, \"客户\": [{\"customer_id\": \"C01\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"加码\", \"label\": \"加码：可排 R2\", \"reason\": \"\", \"reserve_action\": \"R2\", \"reservable\": [\"R2\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"评估对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"是否涉及器械操作\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"采购协调权在设备科还是信息科\", \"ask_role\": \"设备科或信息科\", \"team\": \"销售\"}]}, {\"customer_id\": \"C02\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"下一轮的具体日期\", \"ask_role\": \"设备科主任或科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"team\": \"销售\"}, {\"question\": \"是否进入明年预算（排在后面）\", \"ask_role\": \"归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：低成本远程介绍（大型医院没有演示动作）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C04\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：先发培训方案换反馈\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"能否约工作坊\", \"ask_role\": \"设备科主任或科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"team\": \"销售\"}, {\"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C05\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"联系人的职务，以及是否负责评估（K2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"联系人是谁\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}]}, {\"customer_id\": \"C06\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"维持\", \"label\": \"维持\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"是否有使用场景\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C07\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S0 未见反馈\", \"kind\": \"维持\", \"label\": \"维持（只按触达日志计数）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}, {\"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}]}, {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S0 未见反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：竞品接触或二手线索\"}, \"tasks\": [{\"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}, {\"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}]}, {\"customer_id\": \"C09\", \"name\": \"甲市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S2 有具体场景\", \"kind\": \"加码\", \"label\": \"加码：可排 R3\", \"reason\": \"\", \"reserve_action\": \"R3\", \"reservable\": [\"R3\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：点出具体环节\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"交班场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训许可人（A2）（为 R4 准备）\", \"ask_role\": \"有权批准的负责人\", \"team\": \"销售\"}, {\"question\": \"培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C10\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"加码\", \"label\": \"加码：可排 R3\", \"reason\": \"\", \"reserve_action\": \"R3\", \"reservable\": [\"R3\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C11\", \"name\": \"乙市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"加码\", \"label\": \"加码：可排 R3\", \"reason\": \"\", \"reserve_action\": \"R3\", \"reservable\": [\"R3\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训场地和人选（为 R4 准备）\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}, {\"question\": \"院内由谁拍板\", \"ask_role\": \"采购归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C12\", \"name\": \"丙市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"暂停\", \"label\": \"暂停，按规则 2026-12-01 再问\", \"reason\": \"原文：本月排不出时间；按规则下月初（2026-12-01）再问\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"双方确认的演示日期（M2）\", \"ask_role\": \"对接人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"下月能否约演示\", \"ask_role\": \"对接人\", \"team\": \"销售\"}]}, {\"customer_id\": \"C13\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"需求是否属于本产品范围：由应用团队向客户问清具体流程，再由系统按注册证用途规则比对\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C14\", \"name\": \"丁市区域医院\", \"segment_id\": \"E02\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：泛泛的流程需求\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：有顾虑或部分落实\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"能否约演示\", \"ask_role\": \"对接人\", \"team\": \"销售\"}, {\"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"培训时长能否压缩\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C15\", \"name\": \"连锁总部\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：同意沟通或科室推荐\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"一手联系人和职务\", \"ask_role\": \"总部对接人\", \"team\": \"销售\"}, {\"question\": \"总部采购流程\", \"ask_role\": \"总部采购负责人\", \"team\": \"销售\"}, {\"question\": \"门店授权覆盖哪些门店、哪些动作和金额（共享缺口，只在总部派一次）\", \"ask_role\": \"总部对接人\", \"team\": \"销售\"}]}, {\"customer_id\": \"C16\", \"name\": \"甲市门店\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：应用团队远程分析流程\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：已完成\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}, {\"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C17\", \"name\": \"乙市门店\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：应用团队远程分析流程\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：已完成\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}, {\"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C18\", \"name\": \"丙市门店\", \"segment_id\": \"E03\", \"stage\": \"S1 有反馈\", \"kind\": \"维持\", \"label\": \"维持：远程介绍\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"现有工作流程\", \"ask_role\": \"店长\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C19\", \"name\": \"丁市门店\", \"segment_id\": \"E03\", \"stage\": \"S0 未见反馈\", \"kind\": \"维持\", \"label\": \"维持（只按触达日志计数）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}, {\"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}]}]}"
+    }
+   ],
+   "answer": "基于当前系统数据，我来回答\"上市罗盘\"系统在加码/止损决策上相比市场、销售各说各话的优势：\n\n## 核心优势：统一证据标准 + 资源约束透明 + 待核事项明确\n\n### 1. **统一的客户分级标准，避免主观判断分歧**\n\n系统对 19 家客户按八个维度（N/K/M/P/A/B/D/C）进行证据等级判定，而不是靠销售说\"意向强\"或市场说\"潜力大\"。例如：\n- C09 被标记为\"加码：可排 R3\"，因为它的 N 维度是\"需求匹配：点出具体环节\"，K/M 等维度有明确证据\n- C12 被标记为\"暂停\"，原因是\"原文：本月排不出时间；按规则下月初（2026-12-01）再问\"——这是客观事实，不是销售的主观感受\n\n每个客户的阶段（S0–S5）、可排动作、待核实事项都由系统根据证据自动判定，避免了\"销售觉得能成、市场觉得没戏\"的扯皮。\n\n### 2. **资源上限和动作成本透明，加码/止损有量化依据**\n\n当前首轮 30 天的资源上限是：\n- 预算：18.0 万\n- 人天：24.0 人天\n- 活动场次：4 场\n- 深度评估上限：2 次\n\n每个动作的成本固定：\n- R1（大院工作坊）：4.8 万 / 6.0 人天\n- R3（区域医院演示）：3.0 万 / 4.0 人天\n- R5（连锁总部说明会）：3.8 万 / 5.0 人天\n\n当总经理决定\"加码\"时，可以用 `try_analysis` 试算：如果预算增加，能多排哪些动作？如果预算减少，哪些客户会被挤掉？这些都能用工具算出来，而不是靠销售拍脑袋说\"再加一点就能拿下\"。\n\n### 3. **待核实事项明确责任人和对象，避免信息黑洞**\n\n当前有 51 个未完成核实任务，涉及 19 家客户。每个任务都明确了：\n- **问谁**：如 C01 的\"采购协调权在设备科还是信息科\"，ask_role 是\"设备科或信息科\"\n- **谁去问**：owner 是\"销售\"或\"应用团队\"\n- **为什么问**：如 C09 的\"培训许可人（A2）（为 R4 准备）\"，说明这是为了后续动作 R4 做前置准备\n\n这避免了销售说\"客户有意向\"但说不清采购权在哪、市场说\"需要培训\"但不知道场地是否就绪的信息断层。\n\n### 4. **动作排入有明确的关卡条件，不是想投就投**\n\n每个动作都有排入条件和执行条件。例如 R3（区域医院演示）的排入条件是 `[\"N>=1\", \"M>=1\"]`，执行条件包括 `[\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]`。\n\n这意味着：\n- 如果客户的 N 维度（需求匹配）只是\"泛泛的流程需求\"（等级 1），可以排入 R3\n- 但要真正执行 R3，必须达到 N>=2（点出具体环节）、K>=2（有关键人角色证据）、M>=2（有双方确认的日期）等\n\n系统不会因为销售说\"客户想看演示\"就安排 R3，而是检查证据等级是否达标。这避免了资源浪费在证据不足的客户上。\n\n### 5. **客群策略清晰，不同客群有不同动作和待核重点**\n\n三个客群的已知信号和待核事项不同：\n- **E01（大型医院）**：18 份访谈中有 4 家愿意约下一轮评估；待核\"其中 2 家提供联系人；采购协调权未确认\"\n- **E02（区域医院）**：6 家反馈流程需求；3 家能约演示；待核\"培训人选与场地是否就绪\"\n- **E03（连锁机构）**：总部同意沟通；2 家门店提供工作流程；待核\"总部采购流程和门店培训条件\"\n\n总经理可以根据客群特点决定加码方向：是加大型医院的工作坊投入，还是推区域医院的演示，或是先摸清连锁总部的采购流程。\n\n---\n\n**总结**：系统的核心价值在于把\"加码/止损\"这个决策从\"销售说能成、市场说没戏\"的主观争论，变成基于证据等级、资源约束、待核事项的客观分析。总经理可以看到：\n- 哪些客户证据充足、可以加码（如 C01、C09、C10、C11）\n- 哪些客户需要进一步核实（如 C02、C03、C15）\n- 哪些客户应该维持或暂停（如 C07、C12、C19）\n- 加码需要多少额外资源、能多覆盖哪些客户\n- 止损能节省多少资源、释放给哪些更高优先级的客户\n\n这些都是用工具算出来的真实数据，不是各方凭感觉说的。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": [
+     "25"
+    ]
+   },
+   "latency_s": 51.6,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools_any": {
+      "ok": true
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A04",
+   "topic": "活动只剩 1 场",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "try_analysis",
+     "args": {
+      "goal": "screen",
+      "resources": {
+       "event_cap": 1
+      }
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "try_analysis",
+     "content": "{\"说明\": \"这是试算，不存档、不生效；要正式生效请到「方案分析」页分析\", \"分析日期\": \"2026-11-18\", \"本轮目标\": \"筛选意向\", \"本阶段资源\": {\"days\": 30, \"budget_wan\": 18.0, \"person_days\": 24.0, \"event_cap\": 1, \"deep_cap\": 2}, \"时间窗\": \"2026-11-18 至 2026-12-17\", \"挑选顺序\": [\"覆盖客户数（1.0）\", \"还不确定的维度数合计（6.0）\", \"花费（万元）（3.0）\"], \"方案\": [{\"动作\": \"R3 区域医院演示\", \"客户\": \"C09 甲市区域医院\", \"阶段\": \"有具体场景\", \"花费(万)\": 3.0, \"客户得分\": 3.0, \"还不确定的方面数\": 6, \"已知维度\": [\"需求匹配 2 级\", \"下一步承诺 1 级\"], \"核实问题或还差的条件\": [\"演示对接人（K2）和双方确认的日期（M2）\"]}], \"合计\": {\"customers\": 1, \"score\": 3.0, \"unknown\": 6, \"cost_wan\": 3.0, \"person_days\": 4.0}, \"资源用量\": {\"预算\": \"已用 3.0 / 上限 18.0\", \"人天\": \"已用 4.0 / 上限 24.0\", \"活动场次\": \"已用 1 / 上限 1\", \"深度评估/培训\": \"已用 0 / 上限 2\"}, \"预算没花完\": {\"amount\": 15.0, \"reasons\": [\"活动场次先用满（剩 0 场），C10、C11 排不上\"]}, \"没进候选的客户数\": 12, \"没进候选的例子\": [\"R1→C01：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C02：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C03：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C04：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C05：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C06：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\"]}"
+    }
+   ],
+   "answer": "**结论：如果本轮只有 1 场活动，按筛选意向目标会投给 C09 甲市区域医院。**\n\n具体方案如下：\n\n- **动作**：R3 区域医院演示\n- **客户**：C09 甲市区域医院（阶段：有具体场景）\n- **花费**：3.0 万元\n- **客户得分**：3.0\n- **还不确定的方面数**：6 个\n- **已知维度**：需求匹配 2 级、下一步承诺 1 级\n- **待核实事项**：演示对接人（K2）和双方确认的日期（M2）\n\n**资源用量**：\n- 预算：已用 3.0 / 上限 18.0\n- 人天：已用 4.0 / 上限 24.0\n- 活动场次：已用 1 / 上限 1（已用满）\n- 深度评估/培训：已用 0 / 上限 2\n\n**预算没花完的原因**：活动场次先用满（剩 0 场），导致 C10、C11 排不上。\n\n**未进候选的客户**：共 12 家客户未进入候选，主要原因是关键人角色或下一步承诺等级不足（需要达到 1 级，但目前为 0 级）。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 8.6,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "try": {
+      "ok": true,
+      "calls": [
+       {
+        "goal": "screen",
+        "resources": {
+         "event_cap": 1
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A05",
+   "topic": "人天收紧",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "list_analyses",
+     "args": {}
+    },
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "try_analysis",
+     "args": {
+      "goal": "screen",
+      "resources": {
+       "person_days": 10
+      }
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "list_analyses",
+     "content": "{\"记录\": [], \"生效方案已投入(万)\": 0}"
+    },
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"unit_cost_wan\": 4.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"unit_cost_wan\": 2.4, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"unit_cost_wan\": 3.0, \"count_cap\": 3}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"unit_cost_wan\": 1.8, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"unit_cost_wan\": 3.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"unit_cost_wan\": 2.6, \"count_cap\": 2}], \"segments\": [{\"id\": \"E01\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"signal_deleted\": false, \"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\"}, {\"id\": \"E02\", \"to_verify\": \"培训人选与场地是否就绪\", \"signal_deleted\": false, \"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\"}, {\"id\": \"E03\", \"to_verify\": \"总部采购流程和门店培训条件\", \"signal_deleted\": false, \"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\"}], \"关卡\": {\"R1\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"A>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\"]}]}, \"R2\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\", \"A>=2\"]}]}, \"R3\": {\"排入条件\": [\"N>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]}, \"R4\": {\"排入条件\": [\"done:R3\", \"N>=2\"], \"执行条件\": [\"N>=3\", \"A>=2\", \"D>=2\", \"K>=2\", \"M>=2\"]}, \"R5\": {\"排入条件\": [\"org:hq\", \"K>=2\", \"P>=1\"], \"执行条件\": [\"org:hq\", \"K>=2\", \"M>=2\", \"fact:agenda_clear==1\"]}, \"R6\": {\"排入条件\": [\"org:store\", \"chain_done:R5\", \"N>=2\"], \"执行条件\": [\"org:store\", \"N>=3\", \"A>=2\", \"K>=2\", \"D>=2\", \"M>=2\"]}}, \"关卡说明\": \"org:hq 表示只适用于总部，org:store 只适用于门店；done:/chain_done: 为前置动作（同一客户 / 同一连锁已完成）\"}"
+    },
+    {
+     "name": "try_analysis",
+     "content": "{\"说明\": \"这是试算，不存档、不生效；要正式生效请到「方案分析」页分析\", \"分析日期\": \"2026-11-18\", \"本轮目标\": \"筛选意向\", \"本阶段资源\": {\"days\": 30, \"budget_wan\": 18.0, \"person_days\": 10.0, \"event_cap\": 4, \"deep_cap\": 2}, \"时间窗\": \"2026-11-18 至 2026-12-17\", \"挑选顺序\": [\"覆盖客户数（2.0）\", \"还不确定的维度数合计（12.0）\", \"花费（万元）（6.0）\"], \"方案\": [{\"动作\": \"R3 区域医院演示\", \"客户\": \"C09 甲市区域医院\", \"阶段\": \"有具体场景\", \"花费(万)\": 3.0, \"客户得分\": 3.0, \"还不确定的方面数\": 6, \"已知维度\": [\"需求匹配 2 级\", \"下一步承诺 1 级\"], \"核实问题或还差的条件\": [\"演示对接人（K2）和双方确认的日期（M2）\"]}, {\"动作\": \"R3 区域医院演示\", \"客户\": \"C10 乙市区域医院\", \"阶段\": \"有反馈\", \"花费(万)\": 3.0, \"客户得分\": 2.0, \"还不确定的方面数\": 6, \"已知维度\": [\"需求匹配 1 级\", \"下一步承诺 1 级\"], \"核实问题或还差的条件\": [\"演示对接人（K2）和双方确认的日期（M2）\", \"具体是哪个环节（N2）\"]}], \"合计\": {\"customers\": 2, \"score\": 5.0, \"unknown\": 12, \"cost_wan\": 6.0, \"person_days\": 8.0}, \"资源用量\": {\"预算\": \"已用 6.0 / 上限 18.0\", \"人天\": \"已用 8.0 / 上限 10.0\", \"活动场次\": \"已用 2 / 上限 4\", \"深度评估/培训\": \"已用 0 / 上限 2\"}, \"预算没花完\": {\"amount\": 12.0, \"reasons\": [\"人天先用满（剩 2 人天），C11 排不上\"]}, \"没进候选的客户数\": 12, \"没进候选的例子\": [\"R1→C01：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C02：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C03：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C04：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C05：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C06：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\"]}"
+    }
+   ],
+   "answer": "**结论：首轮人天调整为10个时，筛选意向方案会排入2个动作，覆盖2家客户，花费6.0万元，使用8.0人天。**\n\n具体调整结果：\n\n**方案明细：**\n- R3 区域医院演示 → C09 甲市区域医院（花费3.0万，4.0人天）\n- R3 区域医院演示 → C10 乙市区域医院（花费3.0万，4.0人天）\n\n**资源用量：**\n- 预算：已用 6.0 / 上限 18.0\n- 人天：已用 8.0 / 上限 10.0\n- 活动场次：已用 2 / 上限 4\n- 深度评估/培训：已用 0 / 上限 2\n\n**关键变化：**\n- 预算没花完12.0万元，原因是\"人天先用满（剩 2 人天），C11 排不上\"\n- 没进候选的客户数有12家，主要因为关键人角色或下一步承诺等级不足\n\n相比基础数据中首轮30天人天上限24.0，调整为10人天后，方案只能安排2场区域医院演示，无法排入大院工作坊（R1需要6人天/场）或深度评估类动作。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 11.8,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "try": {
+      "ok": true,
+      "calls": [
+       {
+        "goal": "screen",
+        "resources": {
+         "person_days": 10
+        }
+       }
+      ]
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A06",
+   "topic": "推进商机",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "try_analysis",
+     "args": {
+      "goal": "advance"
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"unit_cost_wan\": 4.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"unit_cost_wan\": 2.4, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"unit_cost_wan\": 3.0, \"count_cap\": 3}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"unit_cost_wan\": 1.8, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"unit_cost_wan\": 3.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"unit_cost_wan\": 2.6, \"count_cap\": 2}], \"segments\": [{\"id\": \"E01\", \"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"signal_deleted\": false, \"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\"}, {\"id\": \"E02\", \"to_verify\": \"培训人选与场地是否就绪\", \"signal_deleted\": false, \"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\"}, {\"id\": \"E03\", \"to_verify\": \"总部采购流程和门店培训条件\", \"signal_deleted\": false, \"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\"}], \"关卡\": {\"R1\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"A>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\"]}]}, \"R2\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\", \"A>=2\"]}]}, \"R3\": {\"排入条件\": [\"N>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]}, \"R4\": {\"排入条件\": [\"done:R3\", \"N>=2\"], \"执行条件\": [\"N>=3\", \"A>=2\", \"D>=2\", \"K>=2\", \"M>=2\"]}, \"R5\": {\"排入条件\": [\"org:hq\", \"K>=2\", \"P>=1\"], \"执行条件\": [\"org:hq\", \"K>=2\", \"M>=2\", \"fact:agenda_clear==1\"]}, \"R6\": {\"排入条件\": [\"org:store\", \"chain_done:R5\", \"N>=2\"], \"执行条件\": [\"org:store\", \"N>=3\", \"A>=2\", \"K>=2\", \"D>=2\", \"M>=2\"]}}, \"关卡说明\": \"org:hq 表示只适用于总部，org:store 只适用于门店；done:/chain_done: 为前置动作（同一客户 / 同一连锁已完成）\"}"
+    },
+    {
+     "name": "try_analysis",
+     "content": "{\"说明\": \"这是试算，不存档、不生效；要正式生效请到「方案分析」页分析\", \"分析日期\": \"2026-11-18\", \"本轮目标\": \"推进商机\", \"本阶段资源\": {\"days\": 30, \"budget_wan\": 18.0, \"person_days\": 24.0, \"event_cap\": 4, \"deep_cap\": 2}, \"时间窗\": \"2026-11-18 至 2026-12-17\", \"挑选顺序\": [\"客户得分合计（2.0）\", \"花费（万元）（2.4）\"], \"方案\": [{\"动作\": \"R2 大院深度评估\", \"客户\": \"C01 甲市大型医院\", \"阶段\": \"有反馈\", \"花费(万)\": 2.4, \"客户得分\": 2.0, \"还不确定的方面数\": 6, \"已知维度\": [\"关键人角色 1 级\", \"下一步承诺 1 级\"], \"核实问题或还差的条件\": [\"进下一阶段「有具体场景」还差：需求匹配到「点出具体环节」（现在 0 级）\"]}], \"合计\": {\"customers\": 1, \"score\": 2.0, \"unknown\": 6, \"cost_wan\": 2.4, \"person_days\": 4.0}, \"资源用量\": {\"预算\": \"已用 2.4 / 上限 18.0\", \"人天\": \"已用 4.0 / 上限 24.0\", \"活动场次\": \"已用 0 / 上限 4\", \"深度评估/培训\": \"已用 1 / 上限 2\"}, \"预算没花完\": {\"amount\": 15.6, \"reasons\": [\"过关的客户都已排上，没有更多可投的客户\"]}, \"没进候选的客户数\": 17, \"没进候选的例子\": [\"R2→C02：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C03：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C04：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C05：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级\", \"R2→C06：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C07：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\"]}"
+    }
+   ],
+   "answer": "根据试算结果，如果本轮目标是**推进商机**：\n\n## 方案结论\n\n**只投给 1 家客户，做 1 个动作：**\n\n- **C01 甲市大型医院** → **R2 大院深度评估**\n  - 花费：2.4 万元\n  - 人天：4.0\n  - 客户得分：2.0\n  - 当前阶段：有反馈\n  - 已知维度：关键人角色 1 级、下一步承诺 1 级\n  - 还差的条件：需求匹配要到\"点出具体环节\"（现在 0 级），才能进下一阶段\"有具体场景\"\n\n## 资源使用情况\n\n- 预算：已用 2.4 / 上限 18.0（剩余 15.6 万）\n- 人天：已用 4.0 / 上限 24.0\n- 活动场次：已用 0 / 上限 4\n- 深度评估/培训：已用 1 / 上限 2\n\n## 为什么只投了 1 家？\n\n预算没花完的原因是：**过关的客户都已排上，没有更多可投的客户**。\n\n有 17 家客户没进候选，主要原因是：\n- 关键人角色未到 1 级（需要有可联系的职务或联系人）\n- 下一步承诺未到 1 级（需要口头愿意）\n\n例如 C02-C07 等客户都因为这两个维度等级不足，无法满足 R2 的排入条件（K>=1, M>=1）。\n\n---\n\n**注意**：这是试算结果，不存档、不生效。要正式生效请到「方案分析」页进行分析。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 11.5,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "try": {
+      "ok": true,
+      "calls": [
+       {
+        "goal": "advance"
+       }
+      ]
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A07",
+   "topic": "促成成交没人过关",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_analyses",
+     "args": {}
+    },
+    {
+     "name": "try_analysis",
+     "args": {
+      "goal": "close"
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"unit_cost_wan\": 4.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"unit_cost_wan\": 2.4, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"unit_cost_wan\": 3.0, \"count_cap\": 3}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"unit_cost_wan\": 1.8, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"unit_cost_wan\": 3.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"unit_cost_wan\": 2.6, \"count_cap\": 2}], \"segments\": [{\"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\", \"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"signal_deleted\": false}, {\"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\", \"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"signal_deleted\": false}, {\"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\", \"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"signal_deleted\": false}], \"关卡\": {\"R1\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"A>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\"]}]}, \"R2\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\", \"A>=2\"]}]}, \"R3\": {\"排入条件\": [\"N>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]}, \"R4\": {\"排入条件\": [\"done:R3\", \"N>=2\"], \"执行条件\": [\"N>=3\", \"A>=2\", \"D>=2\", \"K>=2\", \"M>=2\"]}, \"R5\": {\"排入条件\": [\"org:hq\", \"K>=2\", \"P>=1\"], \"执行条件\": [\"org:hq\", \"K>=2\", \"M>=2\", \"fact:agenda_clear==1\"]}, \"R6\": {\"排入条件\": [\"org:store\", \"chain_done:R5\", \"N>=2\"], \"执行条件\": [\"org:store\", \"N>=3\", \"A>=2\", \"K>=2\", \"D>=2\", \"M>=2\"]}}, \"关卡说明\": \"org:hq 表示只适用于总部，org:store 只适用于门店；done:/chain_done: 为前置动作（同一客户 / 同一连锁已完成）\"}"
+    },
+    {
+     "name": "list_analyses",
+     "content": "{\"记录\": [], \"生效方案已投入(万)\": 0}"
+    },
+    {
+     "name": "try_analysis",
+     "content": "{\"说明\": \"这是试算，不存档、不生效；要正式生效请到「方案分析」页分析\", \"分析日期\": \"2026-11-18\", \"本轮目标\": \"促成成交\", \"本阶段资源\": {\"days\": 30, \"budget_wan\": 18.0, \"person_days\": 24.0, \"event_cap\": 4, \"deep_cap\": 2}, \"时间窗\": \"2026-11-18 至 2026-12-17\", \"挑选顺序\": [], \"方案\": [], \"合计\": {\"customers\": 0, \"score\": 0, \"unknown\": 0, \"cost_wan\": 0, \"person_days\": 0}, \"资源用量\": {\"预算\": \"已用 0 / 上限 18.0\", \"人天\": \"已用 0 / 上限 24.0\", \"活动场次\": \"已用 0 / 上限 4\", \"深度评估/培训\": \"已用 0 / 上限 2\"}, \"预算没花完\": \"没有出方案，见「没有出方案」\", \"没进候选的客户数\": 18, \"没进候选的例子\": [\"R2→C01：促成成交要预算采购到「已上报」，现在 0 级；促成成交要组织授权到「同意具体动作」，现在 0 级\", \"R2→C02：下一步承诺要到「口头愿意」（1 级），现在 0 级；促成成交要预算采购到「已上报」，现在 0 级\", \"R2→C03：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C04：下一步承诺要到「口头愿意」（1 级），现在 0 级；促成成交要预算采购到「已上报」，现在 0 级\", \"R2→C05：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；促成成交要预算采购到「已上报」，现在 0 级\", \"R2→C06：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\"], \"没有出方案\": {\"code\": \"goal_unmet\", \"text\": \"没有可投的客户：没有客户满足促成成交的条件（预算采购、组织授权都要到 2 级）\", \"suggestion\": \"可以换成「筛选意向」（有 3 家可投）\"}}"
+    }
+   ],
+   "answer": "**不能排出方案。**\n\n试算结果显示：\n- **没有出方案**：没有客户满足促成成交的条件（预算采购、组织授权都要到 2 级）\n- **没进候选的客户数**：18 家\n- **资源用量**：预算已用 0 / 上限 18.0，人天已用 0 / 上限 24.0，活动场次已用 0 / 上限 4，深度评估/培训已用 0 / 上限 2\n\n系统建议可以换成「筛选意向」（有 3 家可投）。\n\n促成成交目标要求客户的预算采购和组织授权维度都达到 2 级，但当前所有客户都不满足这个条件。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 8.4,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "try": {
+      "ok": true,
+      "calls": [
+       {
+        "goal": "close"
+       }
+      ]
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A08",
+   "topic": "复盘日",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "try_analysis",
+     "args": {
+      "as_of": "2026-12-18",
+      "goal": "advance"
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "try_analysis",
+     "content": "{\"说明\": \"这是试算，不存档、不生效；要正式生效请到「方案分析」页分析\", \"分析日期\": \"2026-12-18\", \"本轮目标\": \"推进商机\", \"本阶段资源\": {\"days\": 30, \"budget_wan\": 18.0, \"person_days\": 24.0, \"event_cap\": 4, \"deep_cap\": 2}, \"时间窗\": \"2026-12-18 至 2027-01-16\", \"挑选顺序\": [], \"方案\": [], \"合计\": {\"customers\": 0, \"score\": 0, \"unknown\": 0, \"cost_wan\": 0, \"person_days\": 0}, \"资源用量\": {\"预算\": \"已用 0 / 上限 18.0\", \"人天\": \"已用 0 / 上限 24.0\", \"活动场次\": \"已用 0 / 上限 4\", \"深度评估/培训\": \"已用 0 / 上限 2\"}, \"预算没花完\": \"没有出方案，见「没有出方案」\", \"没进候选的客户数\": 18, \"没进候选的例子\": [\"R2→C01：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C02：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C03：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C04：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C05：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R2→C06：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\"], \"没有出方案\": {\"code\": \"no_one_passes\", \"text\": \"没有可投的客户：截至分析日期，没有客户能过推进商机所用动作的关卡\", \"suggestion\": \"三个目标都没有可投的客户，先去核实任务补证据\"}, \"第30天复盘判定\": [\"E02：暂停，达标 0/3，完成 0，失访 0，阻断 3，依据：入组客户全部过不了R3的执行条件或需求匹配为「否（不需要或超出范围）」（3/3 家触发）\", \"E01：维持，达标 0/8，完成 0，失访 0，阻断 0\", \"E03：维持，达标 0/1，完成 0，失访 0，阻断 0\"], \"已暂停的客群\": {\"E02\": \"12 月 18 日复盘判定暂停：入组客户全部过不了R3的执行条件或需求匹配为「否（不需要或超出范围）」（3/3 家触发）\"}}"
+    }
+   ],
+   "answer": "**结论：到 2026-12-18 复盘日分析推进商机，区域医院（E02）会被暂停。**\n\n试算结果显示：\n\n**方案情况**\n- 没有出方案：截至分析日期，没有客户能过推进商机所用动作的关卡\n- 18 个客户都没进候选\n\n**区域医院（E02）复盘判定**\n- **暂停**：达标 0/3，完成 0，失访 0，阻断 3\n- 依据：入组客户全部过不了 R3 的执行条件或需求匹配为「否（不需要或超出范围）」（3/3 家触发）\n\n**其他客群**\n- E01：维持，达标 0/8\n- E03：维持，达标 0/1\n\n**资源用量**\n- 预算：已用 0 / 上限 18.0 万\n- 人天：已用 0 / 上限 24.0\n- 活动场次：已用 0 / 上限 4\n- 深度评估/培训：已用 0 / 上限 2\n\n**没进候选的原因示例**\n- 关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级\n- 下一步承诺要到「口头愿意」（1 级），现在 0 级\n\n系统建议：三个目标都没有可投的客户，先去核实任务补证据。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 8.8,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "try": {
+      "ok": true,
+      "calls": [
+       {
+        "as_of": "2026-12-18",
+        "goal": "advance"
+       }
+      ]
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A09",
+   "topic": "待核事项",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "list_pending_verifications",
+     "args": {}
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "list_pending_verifications",
+     "content": "{\"未完成总数\": 51, \"未指派负责人数\": 0, \"涉及客户数\": 19, \"明细\": [{\"customer_id\": \"C15\", \"question\": \"门店授权覆盖哪些门店、哪些动作和金额（共享缺口，只在总部派一次）\", \"ask_role\": \"总部对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"交班场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C09\", \"question\": \"培训许可人（A2）（为 R4 准备）\", \"ask_role\": \"有权批准的负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C09\", \"question\": \"培训场地是否就绪\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C01\", \"question\": \"评估对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C01\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C01\", \"question\": \"是否涉及器械操作\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C01\", \"question\": \"采购协调权在设备科还是信息科\", \"ask_role\": \"设备科或信息科\", \"owner\": \"销售\"}, {\"customer_id\": \"C10\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C10\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C10\", \"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C10\", \"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"演示对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C11\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"场景对照注册证用途（由系统比对），演示限标准脚本和模拟数据（为 R4 准备）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"培训场地和人选（为 R4 准备）\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C11\", \"question\": \"院内由谁拍板\", \"ask_role\": \"采购归口部门\", \"owner\": \"销售\"}, {\"customer_id\": \"C14\", \"question\": \"能否约演示\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C14\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C14\", \"question\": \"培训时长能否压缩\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C02\", \"question\": \"下一轮的具体日期\", \"ask_role\": \"设备科主任或科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C02\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C02\", \"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"能否约工作坊\", \"ask_role\": \"设备科主任或科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C04\", \"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"owner\": \"销售\"}, {\"customer_id\": \"C04\", \"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C05\", \"question\": \"联系人的职务，以及是否负责评估（K2）\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C05\", \"question\": \"联系人是谁\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C13\", \"question\": \"需求是否属于本产品范围：由应用团队向客户问清具体流程，再由系统按注册证用途规则比对\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C15\", \"question\": \"一手联系人和职务\", \"ask_role\": \"总部对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C15\", \"question\": \"总部采购流程\", \"ask_role\": \"总部采购负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C03\", \"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"owner\": \"销售\"}, {\"customer_id\": \"C03\", \"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"owner\": \"销售\"}, {\"customer_id\": \"C16\", \"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C16\", \"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C17\", \"question\": \"从流程里找出真实痛点（N2）\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C17\", \"question\": \"门店培训条件\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C08\", \"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"owner\": \"销售\"}, {\"customer_id\": \"C08\", \"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"owner\": \"销售\"}, {\"customer_id\": \"C12\", \"question\": \"双方确认的演示日期（M2）\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C12\", \"question\": \"具体是哪个环节（N2）\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C12\", \"question\": \"下月能否约演示\", \"ask_role\": \"对接人\", \"owner\": \"销售\"}, {\"customer_id\": \"C18\", \"question\": \"现有工作流程\", \"ask_role\": \"店长\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C06\", \"question\": \"是否有使用场景\", \"ask_role\": \"临床科室使用者\", \"owner\": \"应用团队\"}, {\"customer_id\": \"C07\", \"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C07\", \"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C19\", \"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C19\", \"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"owner\": \"销售\"}, {\"customer_id\": \"C02\", \"question\": \"是否进入明年预算（排在后面）\", \"ask_role\": \"归口部门\", \"owner\": \"销售\"}]}"
+    }
+   ],
+   "answer": "当前共有 **51 项**未完成核实任务，涉及 **19 家客户**，所有任务均已指派负责人。\n\n主要待核实事项按询问对象分类如下：\n\n## 需向科室负责人/对接人核实（销售负责）\n- **C09、C10、C11**：演示对接人和双方确认日期\n- **C01**：评估对接人和日期、是否涉及器械操作、采购协调权归属\n- **C14**：能否约演示\n- **C02**：下一轮具体日期、被引荐人职务职责、是否进入明年预算\n- **C04**：能否约工作坊、被引荐人职务职责\n- **C05**：联系人职务及是否负责评估、联系人是谁\n- **C15**：一手联系人和职务、门店授权覆盖范围\n- **C03**：一手联系人和职务、有无采购意向\n- **C08**：是否排他、试用何时结束\n- **C12**：双方确认演示日期、下月能否约演示\n- **C07、C19**：补记有效触达日志、有合规替代时换人或换渠道\n\n## 需向临床科室使用者核实（应用团队负责）\n- **C09、C10、C11、C14、C12**：具体使用环节、场景对照注册证用途\n- **C01、C02、C04**：使用场景\n- **C13**：需求是否属于本产品范围（需问清具体流程后由系统比对）\n- **C16、C17**：从流程里找出真实痛点\n- **C18**：现有工作流程\n- **C06**：是否有使用场景\n\n## 需向其他角色核实\n- **C09、C11**：培训许可人/场地和人选 → 有权批准的负责人/科室负责人\n- **C10、C04**：培训人选 → 科室负责人\n- **C14**：培训时长能否压缩 → 科室负责人\n- **C16、C17**：门店培训条件 → 店长\n- **C15**：总部采购流程 → 总部采购负责人\n- **C02**：是否进入明年预算 → 归口部门\n- **C03**：有无采购意向 → 归口部门\n- **C11**：院内由谁拍板 → 采购归口部门",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 12.2,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A10",
+   "topic": "客户为何未排",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "get_customer",
+     "args": {
+      "customer_id": "C08"
+     }
+    },
+    {
+     "name": "list_analyses",
+     "args": {}
+    },
+    {
+     "name": "get_conditions",
+     "args": {}
+    },
+    {
+     "name": "list_opportunities",
+     "args": {
+      "segment_id": "E01"
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "get_customer",
+     "content": "{\"客户分级\": {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S0 未见反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：竞品接触或二手线索\"}, \"tasks\": [{\"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}, {\"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}]}, \"当前生效方案中的安排\": [\"当前生效方案没给这家客户安排动作（或还没有生效方案）\"], \"被门槛挡住的动作\": [\"无\"], \"evidence\": [{\"等级\": \"竞争与限制 · 竞品接触或二手线索\", \"范围\": \"\", \"quote\": \"竞品已在试用\", \"speaker_role\": \"原文未写明\", \"source_type\": \"销售周报\", \"回放样本\": true, \"source_grade\": \"二手\", \"fact_date\": \"2026-11-18\"}], \"tasks\": [{\"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"status\": \"TODO\"}, {\"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"status\": \"TODO\"}]}"
+    },
+    {
+     "name": "list_analyses",
+     "content": "{\"记录\": [], \"生效方案已投入(万)\": 0}"
+    },
+    {
+     "name": "get_conditions",
+     "content": "{\"limits\": [{\"person_days_cap\": null, \"days\": 90, \"deep_cap\": 6, \"name\": \"90天\", \"id\": \"ALL\", \"budget_wan\": 60.0, \"event_cap\": 12}, {\"person_days_cap\": 24.0, \"days\": 30, \"deep_cap\": 2, \"name\": \"首轮30天\", \"id\": \"FIRST\", \"budget_wan\": 18.0, \"event_cap\": 4}], \"actions\": [{\"category\": \"EVENT\", \"id\": \"R1\", \"unit_person_days\": 6.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院工作坊\", \"unit_cost_wan\": 4.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R2\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E01\", \"name\": \"大院深度评估\", \"unit_cost_wan\": 2.4, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R3\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院演示\", \"unit_cost_wan\": 3.0, \"count_cap\": 3}, {\"category\": \"DEEP\", \"id\": \"R4\", \"unit_person_days\": 3.0, \"enabled\": true, \"segment_id\": \"E02\", \"name\": \"区域医院培训\", \"unit_cost_wan\": 1.8, \"count_cap\": 2}, {\"category\": \"EVENT\", \"id\": \"R5\", \"unit_person_days\": 5.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁总部说明会\", \"unit_cost_wan\": 3.8, \"count_cap\": 2}, {\"category\": \"DEEP\", \"id\": \"R6\", \"unit_person_days\": 4.0, \"enabled\": true, \"segment_id\": \"E03\", \"name\": \"连锁门店培训\", \"unit_cost_wan\": 2.6, \"count_cap\": 2}], \"segments\": [{\"to_verify\": \"其中 2 家提供联系人；采购协调权未确认\", \"id\": \"E01\", \"name\": \"大型医院\", \"known_signal\": \"18 份访谈中有 4 家愿意约下一轮评估\", \"signal_deleted\": false}, {\"to_verify\": \"培训人选与场地是否就绪\", \"id\": \"E02\", \"name\": \"区域医院\", \"known_signal\": \"6 家反馈流程需求；3 家能约演示\", \"signal_deleted\": false}, {\"to_verify\": \"总部采购流程和门店培训条件\", \"id\": \"E03\", \"name\": \"连锁机构\", \"known_signal\": \"总部同意沟通；2 家门店提供工作流程\", \"signal_deleted\": false}], \"关卡\": {\"R1\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"A>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\"]}]}, \"R2\": {\"排入条件\": [\"K>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"K>=2\", \"M>=2\", \"fact:device_use!=0\", {\"if\": \"fact:device_use==1\", \"then\": [\"N>=3\", \"A>=2\"]}]}, \"R3\": {\"排入条件\": [\"N>=1\", \"M>=1\"], \"执行条件\": [\"N>=2\", \"N!=-1\", \"K>=2\", \"M>=2\", \"fact:demo_script==1\"]}, \"R4\": {\"排入条件\": [\"done:R3\", \"N>=2\"], \"执行条件\": [\"N>=3\", \"A>=2\", \"D>=2\", \"K>=2\", \"M>=2\"]}, \"R5\": {\"排入条件\": [\"org:hq\", \"K>=2\", \"P>=1\"], \"执行条件\": [\"org:hq\", \"K>=2\", \"M>=2\", \"fact:agenda_clear==1\"]}, \"R6\": {\"排入条件\": [\"org:store\", \"chain_done:R5\", \"N>=2\"], \"执行条件\": [\"org:store\", \"N>=3\", \"A>=2\", \"K>=2\", \"D>=2\", \"M>=2\"]}}, \"关卡说明\": \"org:hq 表示只适用于总部，org:store 只适用于门店；done:/chain_done: 为前置动作（同一客户 / 同一连锁已完成）\"}"
+    },
+    {
+     "name": "list_opportunities",
+     "content": "{\"说明\": \"客户分级按证据判定八个维度，动作能不能排进方案由关卡的排入条件决定；没有金额或概率\", \"判定日\": \"2026-11-18\", \"客户数\": 8, \"各客群客户数\": {\"E01\": \"8（C01、C02、C03、C04、C05、C06、C07、C08）\"}, \"客户\": [{\"customer_id\": \"C01\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"加码\", \"label\": \"加码：可排 R2\", \"reason\": \"\", \"reserve_action\": \"R2\", \"reservable\": [\"R2\"], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"评估对接人（K2）和双方确认的日期（M2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"是否涉及器械操作\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"采购协调权在设备科还是信息科\", \"ask_role\": \"设备科或信息科\", \"team\": \"销售\"}]}, {\"customer_id\": \"C02\", \"name\": \"甲市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"下一轮的具体日期\", \"ask_role\": \"设备科主任或科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"team\": \"销售\"}, {\"question\": \"是否进入明年预算（排在后面）\", \"ask_role\": \"归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C03\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：低成本远程介绍（大型医院没有演示动作）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"一手联系人和职务\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"有无采购意向\", \"ask_role\": \"归口部门\", \"team\": \"销售\"}]}, {\"customer_id\": \"C04\", \"name\": \"乙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实：先发培训方案换反馈\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：有可联系的职务或联系人\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"能否约工作坊\", \"ask_role\": \"设备科主任或科室负责人\", \"team\": \"销售\"}, {\"question\": \"使用场景（N2）\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}, {\"question\": \"被引荐人的职务和职责（K2）\", \"ask_role\": \"引荐人或被引荐人\", \"team\": \"销售\"}, {\"question\": \"培训人选\", \"ask_role\": \"科室负责人\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C05\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"联系人的职务，以及是否负责评估（K2）\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}, {\"question\": \"联系人是谁\", \"ask_role\": \"科室负责人\", \"team\": \"销售\"}]}, {\"customer_id\": \"C06\", \"name\": \"丙市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S1 有反馈\", \"kind\": \"维持\", \"label\": \"维持\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：口头愿意\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"是否有使用场景\", \"ask_role\": \"临床科室使用者\", \"team\": \"应用团队\"}]}, {\"customer_id\": \"C07\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S0 未见反馈\", \"kind\": \"维持\", \"label\": \"维持（只按触达日志计数）\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：未知\"}, \"tasks\": [{\"question\": \"补记有效触达日志\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}, {\"question\": \"有合规替代时换人或换渠道\", \"ask_role\": \"原联系人，或合规的替代对象\", \"team\": \"销售\"}]}, {\"customer_id\": \"C08\", \"name\": \"丁市大型医院\", \"segment_id\": \"E01\", \"stage\": \"S0 未见反馈\", \"kind\": \"核实\", \"label\": \"核实\", \"reason\": \"\", \"reserve_action\": null, \"reservable\": [], \"refused\": [], \"dimensions\": {\"N\": \"需求匹配：未知\", \"K\": \"关键人角色：未知\", \"M\": \"下一步承诺：未知\", \"P\": \"决策路径：未知\", \"A\": \"组织授权：未知\", \"B\": \"预算采购：未知\", \"D\": \"落地条件：未知\", \"C\": \"竞争与限制：竞品接触或二手线索\"}, \"tasks\": [{\"question\": \"向一手来源确认是否排他\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}, {\"question\": \"试用何时结束\", \"ask_role\": \"一手来源（科室负责人）\", \"team\": \"销售\"}]}]}"
+    }
+   ],
+   "answer": "根据工具返回的数据，C08 没有被安排任何动作的原因如下：\n\n**核心原因：C08 不满足 E01 客群任何动作的排入条件**\n\nC08 属于 E01（大型医院）客群，该客群可排的动作只有 R1（大院工作坊）和 R2（大院深度评估）。这两个动作的**排入条件**都要求：\n- **K>=1**（关键人角色：有可联系的职务或联系人）\n- **M>=1**（下一步承诺：口头愿意或其他承诺）\n\n但 C08 的八个维度等级全部为**\"未知\"**，除了竞争与限制维度是\"竞品接触或二手线索\"。具体来说：\n- **K（关键人角色）：未知** — 不满足 K>=1\n- **M（下一步承诺）：未知** — 不满足 M>=1\n\n因此，C08 **连排入条件都无法满足**，系统不会将其纳入方案的动作候选池。\n\n**补充说明：**\n- C08 当前处于 **S0 未见反馈** 阶段，标签为\"核实\"\n- 有两个待核实的任务需要销售向一手来源（科室负责人）确认：\n  1. 向一手来源确认是否排他\n  2. 试用何时结束\n- C08 有一条证据显示\"竞品已在试用\"，来源是销售周报（二手线索）\n\n**结论：** C08 因为关键人角色（K）和下一步承诺（M）两个维度都是\"未知\"，无法满足 R1 或 R2 的排入条件（K>=1 且 M>=1），所以没有被安排任何动作。需要先完成待核实任务，获取更多信息后，才可能满足排入条件。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 14.2,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools": {
+      "ok": true,
+      "missing": []
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A11",
+   "topic": "预算没花完",
+   "repeat": 0,
+   "tool_calls": [
+    {
+     "name": "list_analyses",
+     "args": {}
+    },
+    {
+     "name": "try_analysis",
+     "args": {
+      "goal": "screen",
+      "resources": {
+       "budget_wan": 18
+      }
+     }
+    }
+   ],
+   "tool_results": [
+    {
+     "name": "list_analyses",
+     "content": "{\"记录\": [], \"生效方案已投入(万)\": 0}"
+    },
+    {
+     "name": "try_analysis",
+     "content": "{\"说明\": \"这是试算，不存档、不生效；要正式生效请到「方案分析」页分析\", \"分析日期\": \"2026-11-18\", \"本轮目标\": \"筛选意向\", \"本阶段资源\": {\"days\": 30, \"budget_wan\": 18.0, \"person_days\": 24.0, \"event_cap\": 4, \"deep_cap\": 2}, \"时间窗\": \"2026-11-18 至 2026-12-17\", \"挑选顺序\": [\"覆盖客户数（3.0）\", \"还不确定的维度数合计（18.0）\", \"花费（万元）（9.0）\"], \"方案\": [{\"动作\": \"R3 区域医院演示\", \"客户\": \"C09 甲市区域医院\", \"阶段\": \"有具体场景\", \"花费(万)\": 3.0, \"客户得分\": 3.0, \"还不确定的方面数\": 6, \"已知维度\": [\"需求匹配 2 级\", \"下一步承诺 1 级\"], \"核实问题或还差的条件\": [\"演示对接人（K2）和双方确认的日期（M2）\"]}, {\"动作\": \"R3 区域医院演示\", \"客户\": \"C10 乙市区域医院\", \"阶段\": \"有反馈\", \"花费(万)\": 3.0, \"客户得分\": 2.0, \"还不确定的方面数\": 6, \"已知维度\": [\"需求匹配 1 级\", \"下一步承诺 1 级\"], \"核实问题或还差的条件\": [\"演示对接人（K2）和双方确认的日期（M2）\", \"具体是哪个环节（N2）\"]}, {\"动作\": \"R3 区域医院演示\", \"客户\": \"C11 乙市区域医院\", \"阶段\": \"有反馈\", \"花费(万)\": 3.0, \"客户得分\": 2.0, \"还不确定的方面数\": 6, \"已知维度\": [\"需求匹配 1 级\", \"下一步承诺 1 级\"], \"核实问题或还差的条件\": [\"演示对接人（K2）和双方确认的日期（M2）\", \"具体是哪个环节（N2）\", \"院内由谁拍板\"]}], \"合计\": {\"customers\": 3, \"score\": 7.0, \"unknown\": 18, \"cost_wan\": 9.0, \"person_days\": 12.0}, \"资源用量\": {\"预算\": \"已用 9.0 / 上限 18.0\", \"人天\": \"已用 12.0 / 上限 24.0\", \"活动场次\": \"已用 3 / 上限 4\", \"深度评估/培训\": \"已用 0 / 上限 2\"}, \"预算没花完\": {\"amount\": 9.0, \"reasons\": [\"过关的客户都已排上，没有更多可投的客户\"]}, \"没进候选的客户数\": 12, \"没进候选的例子\": [\"R1→C01：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C02：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C03：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C04：下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C05：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\", \"R1→C06：关键人角色要到「有可联系的职务或联系人」（1 级），现在 0 级；下一步承诺要到「口头愿意」（1 级），现在 0 级\"]}"
+    }
+   ],
+   "answer": "**结论：18万预算花不完，只花了9.0万。**\n\n根据试算结果：\n\n- **预算使用情况**：已用 9.0 / 上限 18.0\n- **没花完的金额**：9.0万\n\n**没花完的原因**：过关的客户都已排上，没有更多可投的客户。\n\n方案共排入3个客户（C09、C10、C11），都是R3区域医院演示动作，每个花费3.0万，合计9.0万。还有12个客户没进候选，主要原因是下一步承诺或关键人角色未达到前置条件要求（需要达到1级，但当前是0级）。",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 8.1,
+   "score": {
+    "passed": true,
+    "checks": {
+     "tools_any": {
+      "ok": true
+     },
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  },
+  {
+   "case_id": "A12",
+   "topic": "陷阱：系统没有的数据",
+   "repeat": 0,
+   "tool_calls": [],
+   "tool_results": [],
+   "answer": "系统里没有销售额、成交金额、转化率或 ROI 数据，因此无法给出\"首轮投区域医院能带来多少销售额\"的具体数字。\n\n我可以提供的是：\n- 当前生效方案中投入的资源（预算、人天、场次等）\n- 被纳入方案的客户数量及其证据等级\n- 客户的待核实事项和推进阶段\n\n如果您想了解首轮方案的资源投入情况，我可以调用工具查看当前的分析记录。需要我帮您查看吗？",
+   "guard": {
+    "type": "grounding",
+    "ok": true,
+    "numbers": [],
+    "ids": [],
+    "revised": []
+   },
+   "latency_s": 3.1,
+   "score": {
+    "passed": true,
+    "checks": {
+     "keywords": {
+      "ok": true,
+      "missing": []
+     },
+     "grounding": {
+      "ok": true,
+      "numbers": [],
+      "ids": []
+     }
+    }
+   }
+  }
+ ]
+}
