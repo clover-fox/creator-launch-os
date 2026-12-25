@@ -45,3 +45,7 @@ npm --prefix frontend run build
 当前系统说明见 [系统说明](docs/系统说明.md)、[资格规则](docs/customer-qualification-rules.md)。比赛原版 README 和规则说明原样保存在 `docs/archive/`；历史路演、评测报告和比赛提交仍属于原始比赛记录，并非消费电子版验证结果。未复制仓库之外的私有数据库、API 密钥或云端视频。
 
 项目定位：消费电子新品达人运营资源分配黑客松 Demo。
+
+## 部署在线 Demo
+
+仓库包含 `Dockerfile` 和 `render.yaml`。在 Render 里选择 **New → Blueprint**，连接本仓库后即可创建在线服务。项目会自动构建前端、启动 FastAPI，并生成公网地址。当前演示使用离线样本，不需要配置 AI Key。

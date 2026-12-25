@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: creator-launch-os
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/status
+    dockerfilePath: ./Dockerfile

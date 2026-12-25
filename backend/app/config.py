@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import Any
 
@@ -95,4 +96,6 @@ def get_config() -> AppConfig:
             f"配置文件不存在：{path}。请参考 config/dev.example.yaml 创建。"
         )
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if os.getenv("PORT"):
+        data.setdefault("server", {})["port"] = int(os.environ["PORT"])
     return AppConfig.model_validate(data)
